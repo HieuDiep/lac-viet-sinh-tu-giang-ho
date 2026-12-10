@@ -21,7 +21,7 @@ Mỗi milestone chỉ đóng khi toàn bộ tiêu chí có bằng chứng kiểm
 - Scene kiểm thử `M1_Movement` (sàn, dốc, bậc thang, tường, khe hẹp, bục cao).
 - Nhân vật người thứ ba; camera xoay 360°; bàn phím, chuột, cảm ứng.
 - Chạy, nhảy, né; collision chính xác.
-- **Tiêu chí**: PlayMode test di chuyển/nhảy/né/không xuyên tường qua; camera không xuyên tường; điều khiển cảm ứng chạy trong Device Simulator và trên 1 máy Android thật; bản Web build chạy được trên Chrome desktop (thử nghiệm, xem ADR-008).
+- **Tiêu chí**: PlayMode test di chuyển/nhảy/né/không xuyên tường qua; camera không xuyên tường; điều khiển cảm ứng chạy trong Device Simulator và trên 1 máy Android thật; bản Web build (Unity, ADR-008) chạy được trên Chrome desktop.
 
 ## M2 — Chiến đấu
 Vũ khí; nhặt/đổi; animation chiến đấu; sát thương, combo, đỡ, phản đòn; khinh công; bot đối kháng 1v1.

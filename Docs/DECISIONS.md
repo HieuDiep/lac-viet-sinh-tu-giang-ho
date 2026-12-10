@@ -3,14 +3,17 @@
 Chủ sở hữu: architect (kỹ thuật), director (quy trình). Trạng thái: `PROPOSED`, `ACCEPTED`, `SUPERSEDED`, `REJECTED`.
 
 ## Chờ chủ dự án phê duyệt
-| ID | Nội dung | Đề xuất | Ghi chú |
-|---|---|---|---|
-| D-001 | Phiên bản Unity | Unity 6 LTS mới nhất đã cài trên máy | Chốt sau T-001 |
-| D-002 | Thiết bị Android tầm trung dùng để đo FPS | Chủ dự án chọn máy có sẵn | Cần để đo hiệu năng thật |
-| D-003 | Nguồn nhân vật/animation placeholder cho M1 | Asset miễn phí có giấy phép thương mại (ví dụ Starter Assets của Unity, Mixamo) | Kiểm tra điều khoản trước khi dùng |
-| D-004 | Framework mạng (M5) | Quyết định ở M5 | Kèm ước tính chi phí hạ tầng |
-| D-005 | Build iOS | Cần máy Mac + Xcode + tài khoản Apple Developer (có phí) | Hoãn: chủ dự án ưu tiên Android + Web trước (ADR-007) |
-| D-006 | Công nghệ cho bản Web | Đề xuất: build Web từ cùng dự án Unity (WebGL2, thử WebGPU), không viết lại bằng thư viện web 3D riêng | Chủ dự án muốn cân nhắc thư viện web (three.js, Babylon.js, PlayCanvas...) và "web3"; xem ADR-008. Nếu "web3" nghĩa là blockchain/NFT thì là quyết định riêng, cần duyệt |
+(Không có. Chủ dự án đồng ý toàn bộ đề xuất ngày 2026-12-11, xem bảng dưới.)
+
+## Đã duyệt ngày 2026-12-11 (chủ dự án: "đồng ý hết")
+| ID | Nội dung | Kết quả |
+|---|---|---|
+| D-001 | Phiên bản Unity | Dùng Unity 6 bản đang cài trên máy (6000.1.8f1), xác nhận lại ở T-001 |
+| D-002 | Thiết bị Android đo FPS | Dùng máy Android chủ dự án có sẵn; ghi tên máy khi đo |
+| D-003 | Placeholder M1 | Asset miễn phí có giấy phép thương mại (Unity Starter Assets, Mixamo); kiểm tra điều khoản và ghi ASSET_REGISTER |
+| D-004 | Framework mạng | Vẫn chốt ở M5, kèm ước tính chi phí (chi phí phát sinh vẫn phải hỏi lại) |
+| D-005 | iOS | Hoãn tới khi có Mac (ADR-007) |
+| D-006 | Công nghệ bản Web | Unity Web build (ADR-008 ACCEPTED). Không làm blockchain/NFT |
 
 ## Đã chốt
 
@@ -23,10 +26,10 @@ Mọi nhiệm vụ đi qua nhánh tính năng và pull request; chủ dự án m
 ### ADR-003: Thông số cân bằng trong ScriptableObject — ACCEPTED (2026-12-10)
 Cho phép chỉnh không sửa code và chuẩn bị dữ liệu dùng chung với server.
 
-### ADR-004: Nhân vật dùng CharacterController + motor tự viết — PROPOSED
+### ADR-004: Nhân vật dùng CharacterController + motor tự viết — ACCEPTED (2026-12-11)
 Lý do: collision ổn định, bước bậc và dốc có sẵn, dễ dự đoán cho mạng hơn Rigidbody. Thay thế: Rigidbody kinematic. Chốt ở T-003.
 
-### ADR-005: Input System + Cinemachine — PROPOSED
+### ADR-005: Input System + Cinemachine — ACCEPTED (2026-12-11)
 Một Input Actions asset cho bàn phím/chuột/gamepad/cảm ứng; Cinemachine cho camera có xử lý va chạm. Cả hai miễn phí.
 
 ### ADR-006: Repo GitHub `HieuDiep/lac-viet-sinh-tu-giang-ho`, Git LFS cho asset nhị phân — ACCEPTED (2026-12-10)
@@ -38,7 +41,7 @@ Quyết định: mọi milestone kiểm thử trên Editor (Windows), Android v�
 Hệ quả: input cảm ứng vẫn thiết kế chung cho mobile; Web cần thêm hồ sơ chất lượng riêng (bộ nhớ, kích thước tải, không có đa luồng đầy đủ).
 Môi trường đã kiểm tra: các dự án Unity cũ trên máy dùng Unity 6000.1.8f1 với URP.
 
-### ADR-008: Bản Web build từ Unity hay dùng thư viện web 3D riêng — PROPOSED
+### ADR-008: Bản Web build từ Unity hay dùng thư viện web 3D riêng — ACCEPTED: Unity Web build (2026-12-11)
 Lựa chọn:
 1. **Unity Web build (WebGL2, WebGPU thử nghiệm)** — một codebase cho Android + Web, giữ toàn bộ agent/quy trình. Nhược: tải lần đầu lớn (cần nén Brotli, tách Addressables), hiệu năng thấp hơn native, trình duyệt mobile hạn chế bộ nhớ.
 2. **Viết riêng bằng three.js / Babylon.js / PlayCanvas** — nhẹ, tải nhanh, hợp web. Nhược: phải viết lại toàn bộ gameplay, combat, bot; hai codebase; multiplayer server-authoritative phải làm lại.
