@@ -33,6 +33,7 @@ namespace LacViet.AI
         private float _avoidSign = 1f;
         private Vector3 _avoidDir;
         private float _avoidCommitLeft;
+        private float _sinceBlocked = float.PositiveInfinity;
 
         // IInputSource
         public Vector2 Move { get; private set; }
@@ -245,6 +246,8 @@ namespace LacViet.AI
 
             Vector3 normal;
             bool directBlocked = Probe(dir, out normal);
+            bool newEpisode = _sinceBlocked > config.avoidCommitTime; // first contact with this obstacle
+            _sinceBlocked = directBlocked ? 0f : _sinceBlocked + dt;
             if (_avoidCommitLeft > 0f)
             {
                 _avoidCommitLeft -= dt;
@@ -259,7 +262,9 @@ namespace LacViet.AI
             {
                 Vector3 tangent = Vector3.Cross(Vector3.up, normal.normalized);
                 float side = Vector3.Dot(tangent, dir);
-                float sign = Mathf.Abs(side) > 0.2f ? Mathf.Sign(side) : _avoidSign;
+                // Choose the side once per obstacle; re-deciding every frame made the bot swing back and forth
+                // in front of a wall as the angle to the target changed (Unity PlayMode TC-M2-17).
+                float sign = newEpisode && Mathf.Abs(side) > 0.2f ? Mathf.Sign(side) : _avoidSign;
                 for (int s = 0; s < 2; s++)
                 {
                     Vector3 t = tangent * (s == 0 ? sign : -sign);

@@ -95,6 +95,8 @@ namespace LacViet.Tests
             var b = _w.SpawnBot("BotB", new Vector3(4f, 0.05f, 0f), _w.BotConfig(BotDifficulty.Easy), 6, new[] { _w.Sword });
             yield return null;
 
+            var ra = Record(a.Fighter);
+            var rb = Record(b.Fighter);
             float t = 0f;
             while (a.Fighter.IsAlive && b.Fighter.IsAlive && t < 90f)
             {
@@ -102,7 +104,34 @@ namespace LacViet.Tests
                 t += 30 * M2TestWorld.Dt;
             }
             Assert.IsTrue(!a.Fighter.IsAlive || !b.Fighter.IsAlive,
-                $"no winner after {t:F0} s. A hp={a.Fighter.Health.Current} B hp={b.Fighter.Health.Current}. A: {a.Bot.DescribePerception()}");
+                $"no winner after {t:F0} s. A hp={a.Fighter.Health.Current} B hp={b.Fighter.Health.Current}.\nA {ra}\nB {rb}\nA: {a.Bot.DescribePerception()}");
+        }
+
+        /// <summary>Counts what a fighter did and suffered (diagnostics for failure messages).</summary>
+        private sealed class FightRecord
+        {
+            public int Attacks, ActiveFrames;
+            public readonly System.Collections.Generic.Dictionary<LacViet.Core.DamageResult, int> Dealt = new System.Collections.Generic.Dictionary<LacViet.Core.DamageResult, int>();
+            public readonly System.Collections.Generic.Dictionary<LacViet.Core.DamageResult, int> Taken = new System.Collections.Generic.Dictionary<LacViet.Core.DamageResult, int>();
+
+            public override string ToString()
+            {
+                var sb = new System.Text.StringBuilder($"attacks={Attacks} activeBegan={ActiveFrames} dealt:");
+                foreach (var kv in Dealt) sb.Append($" {kv.Key}={kv.Value}");
+                sb.Append(" taken:");
+                foreach (var kv in Taken) sb.Append($" {kv.Key}={kv.Value}");
+                return sb.ToString();
+            }
+        }
+
+        private static FightRecord Record(Fighter f)
+        {
+            var r = new FightRecord();
+            f.AttackStarted += (a, i, h) => r.Attacks++;
+            f.AttackActiveBegan += () => r.ActiveFrames++;
+            f.HitLanded += (t, res) => r.Dealt[res] = (r.Dealt.TryGetValue(res, out int n) ? n : 0) + 1;
+            f.DamageTaken += o => r.Taken[o.Result] = (r.Taken.TryGetValue(o.Result, out int n) ? n : 0) + 1;
+            return r;
         }
     }
 }
