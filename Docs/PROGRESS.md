@@ -2,6 +2,18 @@
 
 Chủ sở hữu: director. Ghi theo phiên, mới nhất ở trên. Chỉ ghi điều đã kiểm chứng; điều chưa kiểm chứng ghi rõ "chưa kiểm tra".
 
+## Phiên 2026-12-11 — M2 kiểm thử trong Unity trên máy anh Hiếu (T-030)
+
+- Unity 6000.3.30f1, clone `D:\Claude code\lacviet-m2`, commit `56f01f9`.
+- Compile: 0 lỗi. **EditMode 78/78 qua. PlayMode 39/39 qua** (M1 + M2). Bằng chứng: `Docs/Evidence/2026-12-11_m2_editmode.xml`, `Docs/Evidence/2026-12-11_m2_playmode.xml` (commit `5c156cd` trên máy, chờ push).
+- Scene `M2_Combat` dựng bằng `M2SceneBuilder.BuildFromCommandLine` (-quit), exit 0.
+- 6 vòng chạy trên máy (vòng sửa 5/5 theo giới hạn). Lỗi tìm ra và đã sửa:
+  1. Scene builder crash khi gọi `EditorApplication.Exit` cùng `-quit` → bỏ Exit.
+  2. Bot bị kẹt rung qua lại trước tường → bám tường, giữ một phía cho mỗi lần gặp vật cản.
+  3. Bot phản ứng muộn với đòn đã kết thúc rồi phản đòn sai → bỏ phản ứng muộn.
+  4. **Bot không bao giờ đánh trúng nhau**: `Physics.OverlapSphere` không thấy CharacterController do motor điều khiển → dò đòn qua danh sách `Fighter.All` + toán nón đòn + raycast tường; `Center`/`BodyRadius` tính từ transform.
+- Chưa làm: chơi thử tay TC-M2-21→24, build Android/Web có M2, đo FPS trên điện thoại (chưa đo, không tuyên bố FPS).
+
 ## Phiên 2026-12-10 (tối) — Milestone 2: chiến đấu, vũ khí, khinh công, bot (T-020 → T-025), nhánh `feature/T-020-m2-combat-bots`
 
 ### Agent đã dùng
