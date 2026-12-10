@@ -1,0 +1,58 @@
+# DECISIONS (ADR)
+
+Chủ sở hữu: architect (kỹ thuật), director (quy trình). Trạng thái: `PROPOSED`, `ACCEPTED`, `SUPERSEDED`, `REJECTED`.
+
+## Chờ chủ dự án phê duyệt
+(Không có. Chủ dự án đồng ý toàn bộ đề xuất ngày 2026-12-11, xem bảng dưới.)
+
+## Đã duyệt ngày 2026-12-11 (chủ dự án: "đồng ý hết")
+| ID | Nội dung | Kết quả |
+|---|---|---|
+| D-001 | Phiên bản Unity | Dùng Unity 6 bản đang cài trên máy (6000.1.8f1), xác nhận lại ở T-001 |
+| D-002 | Thiết bị Android đo FPS | Dùng máy Android chủ dự án có sẵn; ghi tên máy khi đo |
+| D-003 | Placeholder M1 | Asset miễn phí có giấy phép thương mại (Unity Starter Assets, Mixamo); kiểm tra điều khoản và ghi ASSET_REGISTER |
+| D-004 | Framework mạng | Vẫn chốt ở M5, kèm ước tính chi phí (chi phí phát sinh vẫn phải hỏi lại) |
+| D-005 | iOS | Hoãn tới khi có Mac (ADR-007) |
+| D-006 | Công nghệ bản Web | Unity Web build (ADR-008 ACCEPTED). Không làm blockchain/NFT |
+
+## Đã chốt
+
+### ADR-001: Dùng Unity URP cho iOS/Android — ACCEPTED (2026-12-10)
+Yêu cầu của chủ dự án. URP phù hợp mobile.
+
+### ADR-002: Quy trình PLAN→COMMIT, tối đa 5 vòng sửa, không auto-merge main — ACCEPTED (2026-12-10)
+Mọi nhiệm vụ đi qua nhánh tính năng và pull request; chủ dự án merge.
+
+### ADR-003: Thông số cân bằng trong ScriptableObject — ACCEPTED (2026-12-10)
+Cho phép chỉnh không sửa code và chuẩn bị dữ liệu dùng chung với server.
+
+### ADR-004: Nhân vật dùng CharacterController + motor tự viết — ACCEPTED (2026-12-11)
+Lý do: collision ổn định, bước bậc và dốc có sẵn, dễ dự đoán cho mạng hơn Rigidbody. Thay thế: Rigidbody kinematic. Chốt ở T-003.
+
+### ADR-005: Input System + Cinemachine — ACCEPTED (2026-12-11)
+Một Input Actions asset cho bàn phím/chuột/gamepad/cảm ứng; Cinemachine cho camera có xử lý va chạm. Cả hai miễn phí.
+
+### ADR-006: Repo GitHub `HieuDiep/lac-viet-sinh-tu-giang-ho`, Git LFS cho asset nhị phân — ACCEPTED (2026-12-10)
+Repo do chủ dự án tạo. Lưu ý: repo hiện đang ở chế độ **Public**; nếu muốn giữ mã nguồn và asset kín, chủ dự án chuyển sang Private trong Settings của repo.
+
+### ADR-007: Ưu tiên nền tảng Android + Web trước, iOS sau — ACCEPTED (2026-12-10)
+Bối cảnh: build iOS bắt buộc có máy Mac + Xcode, hiện chưa có. Chủ dự án yêu cầu làm Android và Web trước.
+Quyết định: mọi milestone kiểm thử trên Editor (Windows), Android và Web build. iOS chuyển sang M6, khi có Mac.
+Hệ quả: input cảm ứng vẫn thiết kế chung cho mobile; Web cần thêm hồ sơ chất lượng riêng (bộ nhớ, kích thước tải, không có đa luồng đầy đủ).
+Môi trường đã kiểm tra: các dự án Unity cũ trên máy dùng Unity 6000.1.8f1 với URP.
+
+### ADR-008: Bản Web build từ Unity hay dùng thư viện web 3D riêng — ACCEPTED: Unity Web build (2026-12-11)
+Lựa chọn:
+1. **Unity Web build (WebGL2, WebGPU thử nghiệm)** — một codebase cho Android + Web, giữ toàn bộ agent/quy trình. Nhược: tải lần đầu lớn (cần nén Brotli, tách Addressables), hiệu năng thấp hơn native, trình duyệt mobile hạn chế bộ nhớ.
+2. **Viết riêng bằng three.js / Babylon.js / PlayCanvas** — nhẹ, tải nhanh, hợp web. Nhược: phải viết lại toàn bộ gameplay, combat, bot; hai codebase; multiplayer server-authoritative phải làm lại.
+3. **Web3 (blockchain, ví, NFT)** — không thuộc công nghệ hiển thị; liên quan pháp lý, phí giao dịch, rủi ro lừa đảo. Chỉ cân nhắc khi chủ dự án xác nhận đây là ý muốn và duyệt riêng.
+Đề xuất: Lựa chọn 1. Tạo nhiệm vụ thử nghiệm build Web sớm ở M1 (T-012) để đo kích thước tải và FPS trình duyệt thật trước khi chốt.
+
+## Mẫu ADR
+```
+### ADR-xxx: <tiêu đề> — <trạng thái> (<ngày>)
+Bối cảnh:
+Quyết định:
+Lựa chọn khác đã cân nhắc:
+Hệ quả:
+```

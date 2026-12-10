@@ -1,0 +1,46 @@
+# TEST PLAN
+
+Chủ sở hữu: qa.
+
+## 1. Loại kiểm thử
+| Loại | Công cụ | Khi nào |
+|---|---|---|
+| EditMode (unit) | Unity Test Framework | Mỗi thay đổi logic thuần (công thức, cấu hình, state machine) |
+| PlayMode (tích hợp) | Unity Test Framework | Di chuyển, va chạm, camera, combat, bot trong scene test |
+| Thủ công | Checklist bên dưới | Mỗi nhiệm vụ có tương tác người chơi |
+| Thiết bị | Android thật (iOS khi có Mac) | Mỗi milestone, và khi chạm hiệu năng/cảm ứng |
+| Soak | Chạy tự động N phút | Bot, Battle Royale |
+| Hiệu năng | Unity Profiler kết nối thiết bị | M3, M4, M6 |
+
+## 2. Lệnh chạy (Windows)
+```powershell
+$UNITY = "C:\Program Files\Unity\Hub\Editor\<version>\Editor\Unity.exe"
+& $UNITY -batchmode -nographics -projectPath . -runTests -testPlatform EditMode -testResults Logs\editmode.xml -logFile Logs\editmode.log
+& $UNITY -batchmode -projectPath . -runTests -testPlatform PlayMode -testResults Logs\playmode.xml -logFile Logs\playmode.log
+```
+Bằng chứng hợp lệ: file `*.xml` kết quả (số test, pass/fail), log, ảnh chụp/video cho kiểm thử thủ công, thông tin thiết bị.
+
+## 3. Quy tắc
+- Không xóa, bỏ qua (`[Ignore]`), hay nới ngưỡng test để test qua. Test sai phải ghi BUG và được director duyệt sửa.
+- Mỗi lỗi đã sửa cần một test hồi quy nếu có thể tự động hóa.
+- Test thất bại → nhiệm vụ về `NEEDS_FIX`, tăng vòng sửa. Vòng 5 thất bại → `BLOCKED`.
+
+## 4. Ca kiểm thử Milestone 1
+| ID | Ca | Loại | Tiêu chí đạt |
+|---|---|---|---|
+| TC-M1-01 | Đi/chạy trên sàn phẳng | PlayMode | Tốc độ đạt giá trị `MovementConfig` ±5% |
+| TC-M1-02 | Nhảy | PlayMode | Độ cao đỉnh ±5%; không nhảy liên tục giữa không trung |
+| TC-M1-03 | Coyote time / jump buffer | PlayMode | Nhảy được trong cửa sổ cấu hình |
+| TC-M1-04 | Né | PlayMode | Quãng đường ±10%; cooldown đúng; i-frame đúng thời lượng |
+| TC-M1-05 | Lao thẳng vào tường 100 lần ở tốc độ tối đa và khi né | PlayMode | 0 lần xuyên tường |
+| TC-M1-06 | Leo dốc 30° được, dốc 50° trượt xuống | PlayMode | Đúng hành vi |
+| TC-M1-07 | Bước bậc 0.3 m | PlayMode | Lên được, không giật |
+| TC-M1-08 | Camera xoay 360° sát tường | PlayMode | Camera không nằm trong collider; không lật quá giới hạn dọc |
+| TC-M1-09 | Bàn phím/chuột | Thủ công | Mọi phím trong GAME_DESIGN hoạt động |
+| TC-M1-10 | Cảm ứng trong Device Simulator 16:9, 19.5:9 | Thủ công | Joystick, vuốt camera, nút Nhảy/Né hoạt động, nằm trong safe area |
+| TC-M1-11 | Cảm ứng trên máy Android thật | Thiết bị | Như TC-M1-10; ghi tên máy |
+| TC-M1-12 | Animator | Thủ công | Không kẹt trạng thái qua mọi chuyển động |
+| TC-M1-13 | Console | Tự động/Thủ công | 0 lỗi, 0 exception khi chơi 5 phút |
+
+## 5. Hiệu năng
+Chỉ báo FPS đo trên thiết bị thật: ghi máy, chip, OS, scene, thời lượng (≥ 5 phút), FPS trung bình và 1% low, cấu hình chất lượng. FPS trong Editor ghi rõ "không đại diện cho mobile".

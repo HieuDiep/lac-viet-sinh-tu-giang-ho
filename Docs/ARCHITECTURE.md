@@ -1,0 +1,86 @@
+# ARCHITECTURE
+
+Chủ sở hữu: architect. Mọi thay đổi lớn cần ADR trong `DECISIONS.md`.
+
+## 1. Công nghệ
+| Thành phần | Lựa chọn | Trạng thái |
+|---|---|---|
+| Engine | Unity 6 (máy đang có 6000.1.8f1), URP | Chốt phiên bản ở T-001 |
+| Nền tảng | Android + Web trước, iOS sau | ADR-007 |
+| Input | Input System (`com.unity.inputsystem`) | Đề xuất |
+| Camera | Cinemachine 3 (`com.unity.cinemachine`) | Đề xuất |
+| Nhân vật | `CharacterController` + motor tự viết | Đề xuất (ADR-004) |
+| UI | uGUI + TextMeshPro (HUD); UI Toolkit cân nhắc cho menu | Đề xuất |
+| AI | NavMesh (`com.unity.ai.navigation`) + FSM tự viết | Đề xuất |
+| Test | Unity Test Framework (EditMode, PlayMode) | Đề xuất |
+| Mạng | Chưa chọn (M5) — ứng viên: Netcode for GameObjects, Mirror, Fish-Net | Chờ ADR + duyệt |
+
+Tất cả package trên miễn phí.
+
+## 2. Cấu trúc thư mục
+```
+Assets/
+  _Project/
+    Scripts/
+      Core/          (LacViet.Core)        interface, event bus, service locator nhẹ, utils
+      Input/         (LacViet.Input)       IInputSource, PlayerInputSource, TouchInputSource
+      Player/        (LacViet.Player)      CharacterMotor, PlayerController, trạng thái di chuyển
+      CameraSystem/  (LacViet.CameraSystem)
+      Combat/        (LacViet.Combat)      logic thuần C# + adapter MonoBehaviour
+      Weapons/       (LacViet.Weapons)
+      AI/            (LacViet.AI)
+      Gameplay/      (LacViet.Gameplay)    game mode, zone, loot, match flow
+      UI/            (LacViet.UI)
+      Network/       (LacViet.Network)     (M5)
+    Config/          ScriptableObject asset: Movement, Combat, Weapons, AI, Zone, Loot
+    Scenes/Test/  Scenes/Maps/
+    Art/  Animations/  Prefabs/  UI/  Settings/
+    Tests/
+      EditMode/  PlayMode/
+  ThirdParty/        asset bên thứ ba, mỗi nguồn một thư mục
+```
+
+## 3. Phụ thuộc giữa assembly (không được tạo vòng)
+```
+Core  <- Input <- Player <- CameraSystem
+Core  <- Combat <- Weapons
+Core  <- AI (dùng Input.IInputSource, Combat interfaces)
+Core  <- Gameplay (dùng Player, Combat, AI qua interface)
+Core  <- UI (chỉ đọc qua event/interface)
+Network (M5) phụ thuộc Core, Combat logic thuần
+Tests.* phụ thuộc module tương ứng
+```
+
+## 4. Interface cốt lõi (khung, chi tiết khi triển khai)
+- `IInputSource`: `Vector2 Move`, `Vector2 Look`, `bool JumpPressed`, `bool DodgePressed`, `bool SprintHeld`, (M2) `AttackPressed`, `BlockHeld`, `Interact`. Người chơi và bot đều cấp input qua interface này.
+- `ICharacterMotor`: `Move(Vector3 dir, float speed)`, `Jump()`, `Dodge(Vector3 dir)`, `IsGrounded`, `Velocity`.
+- `IDamageable`: `ApplyDamage(DamageInfo)`, `IsAlive`.
+- `DamageCalculator` (C# thuần): tính sát thương từ `WeaponConfig`, `CombatConfig`, trạng thái đỡ/phản. Chạy được không cần Unity scene → dùng lại trên server.
+
+## 5. Dữ liệu cấu hình
+Mọi thông số cân bằng là ScriptableObject trong `Assets/_Project/Config/`. Code chỉ giữ tham chiếu. Không có số "ma thuật" về cân bằng trong logic.
+
+## 6. Tham số Animator dùng chung
+| Tên | Kiểu | Ý nghĩa |
+|---|---|---|
+| `Speed` | float | Tốc độ ngang (m/s) |
+| `IsGrounded` | bool | Đứng đất |
+| `VerticalSpeed` | float | Vận tốc dọc |
+| `Jump` | trigger | Bắt đầu nhảy |
+| `Dodge` | trigger | Bắt đầu né |
+(Combat bổ sung ở M2.)
+
+## 7. Ngân sách hiệu năng ban đầu (giả thuyết, sẽ hiệu chỉnh sau khi đo thiết bị thật)
+| Hạng mục | Mục tiêu mobile tầm trung |
+|---|---|
+| FPS | 30 ổn định (sau đó 60) |
+| Draw call / SetPass | ≤ 150 / ≤ 80 |
+| Tam giác trên màn hình | ≤ 300k |
+| Nhân vật | ≤ 15k tam giác, ≤ 2 material |
+| Bộ nhớ | ≤ 1.5 GB |
+| GC alloc mỗi frame trong trận | 0 B ở code nóng |
+
+## 8. Hướng tới multiplayer (M5)
+- Logic chiến đấu, zone, loot viết dạng C# thuần, dữ liệu xác định (deterministic khi có thể).
+- Input tách khỏi hiển thị, để server nhận input và quyết định kết quả.
+- Không để client tự quyết sát thương.
