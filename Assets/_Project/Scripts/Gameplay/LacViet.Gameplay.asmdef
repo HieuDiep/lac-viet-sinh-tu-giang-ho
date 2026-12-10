@@ -1,0 +1,14 @@
+{
+    "name": "LacViet.Gameplay",
+    "rootNamespace": "LacViet.Gameplay",
+    "references": ["LacViet.Core", "LacViet.Input", "LacViet.Player", "LacViet.Combat", "LacViet.Weapons", "LacViet.AI", "Unity.InputSystem"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -40,6 +40,22 @@ namespace LacViet.Player
         public Vector3 Velocity { get; private set; }
         public bool AutoTick { get => autoTick; set => autoTick = value; }
 
+        // ---- Khinh công hooks (T-024). Kept minimal so combat code never needs the motor's internals. ----
+
+        /// <summary>Current vertical speed in m/s (positive = up).</summary>
+        public float VerticalSpeed => _verticalSpeed;
+
+        /// <summary>Fall speed limit while gliding, m/s. 0 = use <see cref="MovementConfig.maxFallSpeed"/>.</summary>
+        public float FallSpeedCap { get; set; }
+
+        /// <summary>Starts an upward launch (air jump) with the given vertical speed.</summary>
+        public void LaunchVertical(float speed)
+        {
+            _verticalSpeed = speed;
+            _grounded = false;
+            _jump?.Reset();
+        }
+
         public void Setup(MovementConfig movementConfig, IInputSource input, Transform view)
         {
             config = movementConfig;
@@ -162,7 +178,8 @@ namespace LacViet.Player
             }
             else
             {
-                _verticalSpeed = MovementMath.ApplyGravity(_verticalSpeed, config.gravity, config.maxFallSpeed, dt);
+                float maxFall = FallSpeedCap > 0f ? Mathf.Min(FallSpeedCap, config.maxFallSpeed) : config.maxFallSpeed;
+                _verticalSpeed = MovementMath.ApplyGravity(_verticalSpeed, config.gravity, maxFall, dt);
             }
 
             displacement.y = _verticalSpeed * dt;
