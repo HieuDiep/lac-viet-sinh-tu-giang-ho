@@ -48,6 +48,18 @@ Lựa chọn:
 3. **Web3 (blockchain, ví, NFT)** — không thuộc công nghệ hiển thị; liên quan pháp lý, phí giao dịch, rủi ro lừa đảo. Chỉ cân nhắc khi chủ dự án xác nhận đây là ý muốn và duyệt riêng.
 Đề xuất: Lựa chọn 1. Tạo nhiệm vụ thử nghiệm build Web sớm ở M1 (T-012) để đo kích thước tải và FPS trình duyệt thật trước khi chốt.
 
+### ADR-009: Camera người thứ ba tự viết thay cho Cinemachine (M1) — ACCEPTED (2026-12-11)
+Bối cảnh: ADR-005 đề xuất Cinemachine. Khi làm T-006 cần camera chống xuyên tường kiểm thử được bằng PlayMode test xác định (bước thời gian cố định), và bản Web cần nhẹ.
+Quyết định: phần camera của ADR-005 được thay bằng `ThirdPersonCamera` tự viết (`LacViet.CameraSystem`). Camera xoay 360°, giới hạn góc dọc, sphere-cast kéo camera lại gần khi bị che, kiểm tra chồng lấn sau cùng. Mọi thông số nằm trong `CameraConfig`. Input System trong ADR-005 giữ nguyên.
+Lựa chọn khác: Cinemachine 3 (Deoccluder/ThirdPersonFollow). Có thể chuyển sang sau nếu cần blend nhiều camera (cutscene, spectator); interface đầu vào (`IInputSource.Look`) không đổi.
+Hệ quả: bớt một package; test camera chạy không cần frame thật (`Tick(look, dt)`).
+Người quyết: Claude theo ủy quyền toàn bộ của chủ dự án ngày 2026-12-11.
+
+### ADR-010: Làm bản offline chơi với bot trước, multiplayer sau — ACCEPTED (2026-12-11)
+Bối cảnh: chủ dự án yêu cầu "làm bản chơi với bot trước".
+Quyết định: ưu tiên M1 → M4 (1 người + 15 bot, offline), phát hành thử trên Web và Android để đo giữ chân người chơi. M5 (multiplayer, server) hoãn tới khi có số liệu từ bản thử.
+Hệ quả: vẫn giữ nguyên tắc ở ARCHITECTURE mục 8 (logic thuần C#, input tách hiển thị) để sau này chuyển lên server không phải viết lại. Bot dùng chung `IInputSource` với người chơi. Không triển khai server, không phát sinh chi phí hạ tầng trong giai đoạn này.
+
 ## Mẫu ADR
 ```
 ### ADR-xxx: <tiêu đề> — <trạng thái> (<ngày>)

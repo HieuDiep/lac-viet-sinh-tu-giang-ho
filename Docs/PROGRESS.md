@@ -2,6 +2,24 @@
 
 Chủ sở hữu: director. Ghi theo phiên, mới nhất ở trên. Chỉ ghi điều đã kiểm chứng; điều chưa kiểm chứng ghi rõ "chưa kiểm tra".
 
+## Phiên 2026-12-11 — Milestone 1: code điều khiển nhân vật (T-003 → T-008), nhánh `feature/T-005-m1-movement`
+
+### Đã làm (đã viết, **chưa biên dịch, chưa chạy**)
+- Input: `IInputSource`, `PlayerInputSource` (bàn phím/chuột, gamepad, cảm ứng gộp chung), joystick nổi, vùng vuốt camera, nút Nhảy/Né/Chạy thật, safe area. Thông số trong `InputConfig`.
+- Nhân vật: `CharacterMotor` trên `CharacterController`: đi, chạy nhanh, nhảy có coyote time và jump buffer, né có cooldown và i-frame, chạm trần dừng nhảy. Thông số trong `MovementConfig`.
+- Camera: `ThirdPersonCamera` xoay 360°, giới hạn góc dọc, chống xuyên tường. Thông số trong `CameraConfig` (ADR-009).
+- Editor: `M1SceneBuilder` dựng scene `M1_Movement` (dốc 30°/50°, bậc 0.3/0.5 m, đường hầm 2.2/1.5 m, khe 1.0/0.6 m, bục 1/2 m, tường mỏng, góc tường thử camera) và UI cảm ứng; `BuildScripts` cho Web, Android, Windows.
+- Test: 22 EditMode + 15 PlayMode (xem TEST_PLAN mục "Test tự động đã viết cho M1").
+- Ghi ADR-009 (camera tự viết), ADR-010 (bản offline với bot trước, multiplayer sau).
+
+### Kiểm thử
+- **Chưa chạy**: máy dev chưa có Unity Editor (đang cài Unity 6000.3 + Android + Web). Chưa có bằng chứng, không task nào DONE.
+
+### Việc tiếp theo
+1. Tạo dự án Unity (URP template) tại gốc repo, thêm `com.unity.inputsystem`, `com.unity.test-framework`.
+2. Biên dịch, chạy `M1SceneBuilder`, chạy EditMode + PlayMode, sửa lỗi (tối đa 5 vòng/nhiệm vụ).
+3. Build Web và Android, ghi kích thước và kết quả thật.
+
 ## Phiên 2026-12-10 — Khởi tạo AI Agent Studio (T-000)
 
 ### Đã làm
