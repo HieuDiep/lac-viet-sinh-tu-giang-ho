@@ -212,6 +212,21 @@ namespace LacViet.AI
             return true;
         }
 
+        /// <summary>Debug text: what the bot can perceive right now (used in test failure messages and the inspector).</summary>
+        public string DescribePerception()
+        {
+            var sb = new System.Text.StringBuilder();
+            sb.Append($"state={State} target={(_target != null ? _target.name : "null")} fighters={Fighter.All.Count} pos={transform.position}");
+            var all = Fighter.All;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Fighter f = all[i];
+                if (f == null) { sb.Append(" | <destroyed>"); continue; }
+                sb.Append($" | {f.name}: d={Vector3.Distance(transform.position, f.transform.position):F1} self={f == fighter} ally={fighter.IsAlly(f)} alive={f.IsAlive} see={(f == fighter ? "-" : CanSee(f).ToString())} center={f.Center}");
+            }
+            return sb.ToString();
+        }
+
         // ---------------- Steering ----------------
 
         private Vector3 Steer(Vector3 desired)

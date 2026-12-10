@@ -37,18 +37,13 @@ namespace LacViet.EditorTools
             Build();
         }
 
+        /// <summary>
+        /// Batchmode entry point; run with -quit. Does not call EditorApplication.Exit: calling it together with -quit
+        /// crashed Unity 6000.3 on exit (0xC0000005) after the scene was saved. An exception makes batchmode exit non-zero.
+        /// </summary>
         public static void BuildFromCommandLine()
         {
-            try
-            {
-                Build();
-                EditorApplication.Exit(0);
-            }
-            catch (System.Exception e)
-            {
-                Debug.LogException(e);
-                EditorApplication.Exit(1);
-            }
+            Build();
         }
 
         public static void Build()

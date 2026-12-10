@@ -25,8 +25,10 @@ namespace LacViet.Tests
             var bot = _w.SpawnBot("Bot", new Vector3(0f, 0.05f, 0f), _w.BotConfig(BotDifficulty.Normal), 1, new[] { _w.Sword });
             yield return null;
 
+            _w.Step(1);
+            string first = bot.Bot.DescribePerception();
             _w.StepSeconds(15f);
-            Assert.AreSame(dummy.Fighter, bot.Bot.Target);
+            Assert.AreSame(dummy.Fighter, bot.Bot.Target, "after 1 tick: " + first + "\nnow: " + bot.Bot.DescribePerception());
             Assert.Less(dummy.Fighter.Health.Current, _w.Combat.maxHealth, "bot dealt damage within 15 s");
         }
 
@@ -77,11 +79,11 @@ namespace LacViet.Tests
             // 0.8 m wall: too high to step over, low enough to see over.
             _w.Box("LowWall", new Vector3(0f, 0.4f, 0f), new Vector3(5f, 0.8f, 0.4f));
             var dummy = _w.SpawnFighter("Dummy", new Vector3(0f, 0f, 5f), 180f);
-            _w.SpawnBot("Bot", new Vector3(0f, 0.05f, -5f), _w.BotConfig(BotDifficulty.Normal), 4, new[] { _w.Sword });
+            var bot = _w.SpawnBot("Bot", new Vector3(0f, 0.05f, -5f), _w.BotConfig(BotDifficulty.Normal), 4, new[] { _w.Sword });
             yield return null;
 
             _w.StepSeconds(20f);
-            Assert.Less(dummy.Fighter.Health.Current, _w.Combat.maxHealth, "bot found a way past the wall and attacked");
+            Assert.Less(dummy.Fighter.Health.Current, _w.Combat.maxHealth, "bot found a way past the wall and attacked. " + bot.Bot.DescribePerception());
         }
 
         [UnityTest] // TC-M2-18
@@ -98,7 +100,8 @@ namespace LacViet.Tests
                 _w.Step(30);
                 t += 30 * M2TestWorld.Dt;
             }
-            Assert.IsTrue(!a.Fighter.IsAlive || !b.Fighter.IsAlive, $"no winner after {t:F0} s");
+            Assert.IsTrue(!a.Fighter.IsAlive || !b.Fighter.IsAlive,
+                $"no winner after {t:F0} s. A hp={a.Fighter.Health.Current} B hp={b.Fighter.Health.Current}. A: {a.Bot.DescribePerception()}");
         }
     }
 }
