@@ -21,6 +21,8 @@ namespace LacViet.AI
         public bool HasTarget;
         public Vector3 TargetPosition;
         public bool TargetWindingUp;
+        /// <summary>Target is in windup or hit frames of a swing (the swing can still be blocked).</summary>
+        public bool TargetAttackCommitted;
         public bool TargetBlocking;
 
         public bool HasPickup;
@@ -287,7 +289,13 @@ namespace LacViet.AI
             if (_reactionPending)
             {
                 _reactionLeft -= dt;
-                if (_reactionLeft <= 0f)
+                if (_reactionLeft <= 0f && !p.TargetAttackCommitted)
+                {
+                    // The swing we reacted to is already over: a late block would only "parry" the NEXT swing by luck
+                    // (found in Unity PlayMode: slow bots parried every combo hit). React to the next telegraph instead.
+                    _reactionPending = false;
+                }
+                else if (_reactionLeft <= 0f)
                 {
                     _reactionPending = false;
                     double roll = _rng.NextDouble();

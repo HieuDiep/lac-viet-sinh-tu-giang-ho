@@ -26,9 +26,10 @@ namespace LacViet.Tests
             yield return null;
 
             _w.Step(1);
-            string first = bot.Bot.DescribePerception();
+            Assert.AreSame(dummy.Fighter, bot.Bot.Target, "sees the enemy at once. " + bot.Bot.DescribePerception());
             _w.StepSeconds(15f);
-            Assert.AreSame(dummy.Fighter, bot.Bot.Target, "after 1 tick: " + first + "\nnow: " + bot.Bot.DescribePerception());
+            // Target becomes null once the dummy dies, so check the damage instead of the target.
+            Assert.Less(dummy.Fighter.Health.Current, _w.Combat.maxHealth, "bot dealt damage within 15 s. " + bot.Bot.DescribePerception());
             Assert.Less(dummy.Fighter.Health.Current, _w.Combat.maxHealth, "bot dealt damage within 15 s");
         }
 

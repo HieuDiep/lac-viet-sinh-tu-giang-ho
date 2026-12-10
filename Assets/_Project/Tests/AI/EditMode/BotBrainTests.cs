@@ -156,6 +156,7 @@ namespace LacViet.Tests
             brain.Tick(Dt, p);
 
             p.TargetWindingUp = true;
+            p.TargetAttackCommitted = true; // windup is part of the committed swing
             float firstBlock = -1f;
             for (int i = 0; i < 30; i++)
             {
@@ -164,6 +165,29 @@ namespace LacViet.Tests
             }
             Assert.Greater(firstBlock, 0f, "blocks with blockChance = 1");
             Assert.AreEqual(0.3f, firstBlock, Dt + 1e-4f, "not before the reaction time (no superhuman bots)");
+        }
+
+        [Test]
+        public void Defence_LateReactionToFinishedSwing_IsDropped()
+        {
+            // Regression (Unity PlayMode, TC-M2-18): a slow bot reacting after the swing ended used to raise its guard
+            // exactly when the attacker's next combo hit landed, parrying every combo.
+            _cfg.blockChance = 1f;
+            _cfg.dodgeChance = 0f;
+            _cfg.reactionTime = 0.5f;
+            _cfg.reactionJitter = 0f;
+            var brain = new BotBrain(_cfg, 12, Vector3.zero);
+            BotPerception p = WithTarget(Vector3.zero, new Vector3(0f, 0f, 1.8f));
+            brain.Tick(Dt, p);
+
+            p.TargetWindingUp = true;
+            p.TargetAttackCommitted = true;
+            for (int i = 0; i < 6; i++) brain.Tick(Dt, p);  // 0.2 s windup
+            p.TargetWindingUp = false;
+            for (int i = 0; i < 3; i++) brain.Tick(Dt, p);  // 0.1 s active
+            p.TargetAttackCommitted = false;                 // recovery: swing over
+            for (int i = 0; i < 30; i++)
+                Assert.IsFalse(brain.Tick(Dt, p).Block, "no block for a swing that already ended");
         }
 
         [Test]

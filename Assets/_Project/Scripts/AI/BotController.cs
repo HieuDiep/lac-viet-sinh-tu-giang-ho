@@ -31,6 +31,8 @@ namespace LacViet.AI
         private float _perceptionTimer;
         private Vector3 _lastPosition;
         private float _avoidSign = 1f;
+        private Vector3 _avoidDir;
+        private float _avoidCommitLeft;
 
         // IInputSource
         public Vector2 Move { get; private set; }
@@ -142,13 +144,14 @@ namespace LacViet.AI
             {
                 p.TargetPosition = _target.transform.position;
                 p.TargetWindingUp = _target.AttackPhase == AttackPhase.Windup;
+                p.TargetAttackCommitted = _target.IsCommitted;
                 p.TargetBlocking = _target.IsBlocking;
             }
             if (_pickup != null) p.PickupPosition = _pickup.transform.position;
 
             BotIntent it = _brain.Tick(dt, p);
 
-            Vector3 move = Steer(it.Move);
+            Vector3 move = Steer(it.Move, dt);
             Move = new Vector2(move.x, move.z);
             SprintHeld = it.Sprint;
             JumpPressed = it.Jump;
@@ -229,13 +232,44 @@ namespace LacViet.AI
 
         // ---------------- Steering ----------------
 
-        private Vector3 Steer(Vector3 desired)
+        /// <summary>
+        /// Obstacle avoidance. When the direct way is blocked the bot follows the wall's tangent and commits to that side
+        /// for a short time, so it walks around a wall instead of oscillating in front of it (found in Unity PlayMode).
+        /// </summary>
+        private Vector3 Steer(Vector3 desired, float dt)
         {
             desired.y = 0f;
             float mag = desired.magnitude;
             if (mag < 1e-3f) return Vector3.zero;
             Vector3 dir = desired / mag;
-            if (IsClear(dir)) return desired;
+
+            Vector3 normal;
+            bool directBlocked = Probe(dir, out normal);
+            if (_avoidCommitLeft > 0f)
+            {
+                _avoidCommitLeft -= dt;
+                if (!directBlocked) _avoidCommitLeft = 0f;
+                else if (!Probe(_avoidDir, out _)) return _avoidDir * mag;
+            }
+            if (!directBlocked) return desired;
+
+            // Wall following: move along the surface we hit, on the side we already chose if possible.
+            normal.y = 0f;
+            if (normal.sqrMagnitude > 1e-4f)
+            {
+                Vector3 tangent = Vector3.Cross(Vector3.up, normal.normalized);
+                float side = Vector3.Dot(tangent, dir);
+                float sign = Mathf.Abs(side) > 0.2f ? Mathf.Sign(side) : _avoidSign;
+                for (int s = 0; s < 2; s++)
+                {
+                    Vector3 t = tangent * (s == 0 ? sign : -sign);
+                    if (Probe(t, out _)) continue;
+                    _avoidSign = s == 0 ? sign : -sign;
+                    _avoidDir = t;
+                    _avoidCommitLeft = config.avoidCommitTime;
+                    return t * mag;
+                }
+            }
 
             for (int i = 0; i < AvoidAngles.Length; i++)
             {
@@ -243,16 +277,20 @@ namespace LacViet.AI
                 {
                     float sign = s == 0 ? _avoidSign : -_avoidSign;
                     Vector3 alt = Quaternion.Euler(0f, AvoidAngles[i] * sign, 0f) * dir;
-                    if (!IsClear(alt)) continue;
-                    _avoidSign = sign; // keep going around the same side
+                    if (Probe(alt, out _)) continue;
+                    _avoidSign = sign;
+                    _avoidDir = alt;
+                    _avoidCommitLeft = config.avoidCommitTime;
                     return alt * mag;
                 }
             }
             return desired; // fully blocked: BotBrain's stuck detection takes over
         }
 
-        private bool IsClear(Vector3 dir)
+        /// <summary>True when an obstacle is within the look-ahead in <paramref name="dir"/>; returns its surface normal.</summary>
+        private bool Probe(Vector3 dir, out Vector3 normal)
         {
+            normal = Vector3.zero;
             Vector3 origin = transform.position + Vector3.up * config.avoidProbeHeight;
             int n = Physics.SphereCastNonAlloc(origin, config.avoidProbeRadius, dir, _hits, config.avoidDistance,
                 fighter.Config.obstacleMask, QueryTriggerInteraction.Ignore);
@@ -262,9 +300,10 @@ namespace LacViet.AI
                 if (c == null || c.transform.IsChildOf(transform)) continue;
                 if (c.GetComponent<Fighter>() != null) continue; // fighters move; do not route around them
                 if (_hits[i].distance <= 0f) continue;            // started inside (e.g. ground contact)
-                return false;
+                normal = _hits[i].normal;
+                return true;
             }
-            return true;
+            return false;
         }
     }
 }
