@@ -77,7 +77,34 @@ namespace LacViet.Combat
         public IActionInputSource ActionInput => _input;
         public bool IsDodging => _motorState != null && _motorState.IsDodging;
         /// <summary>Centre of the hurtbox (falls back to chest height).</summary>
-        public Vector3 Center => _hurtbox != null ? _hurtbox.bounds.center : transform.position + Vector3.up * (config != null ? config.attackHeight : 1f);
+        /// <remarks>Computed from the transform, not Collider.bounds: a motor-driven CharacterController that is toggled
+        /// for teleports can report stale or empty bounds.</remarks>
+        public Vector3 Center
+        {
+            get
+            {
+                var cc = _hurtbox as CharacterController;
+                if (cc != null) return transform.TransformPoint(cc.center);
+                if (_hurtbox != null && _hurtbox.enabled) return _hurtbox.bounds.center;
+                return transform.position + Vector3.up * (config != null ? config.attackHeight : 1f);
+            }
+        }
+
+        /// <summary>Horizontal radius of the body used for melee hit tests.</summary>
+        public float BodyRadius
+        {
+            get
+            {
+                Vector3 s = transform.lossyScale;
+                float scale = Mathf.Max(Mathf.Abs(s.x), Mathf.Abs(s.z));
+                var cc = _hurtbox as CharacterController;
+                if (cc != null) return cc.radius * scale;
+                var cap = _hurtbox as CapsuleCollider;
+                if (cap != null) return cap.radius * scale;
+                if (_hurtbox != null && _hurtbox.enabled) { Bounds b = _hurtbox.bounds; return Mathf.Min(b.extents.x, b.extents.z); }
+                return config != null ? config.maxTargetRadius : 0.4f;
+            }
+        }
 
         public void Setup(CombatConfig combatConfig, WeaponConfig unarmedWeapon, IActionInputSource input)
         {
@@ -209,43 +236,59 @@ namespace LacViet.Combat
         {
             Vector3 origin = AttackOrigin;
             Vector3 forward = transform.forward;
+
+            // 1) Fighters: use the registry, not physics overlap. Physics.OverlapSphere does not reliably report
+            //    motor-driven CharacterControllers (device run 5: bots never saw each other). Registry + math is also
+            //    deterministic and server-friendly.
+            IReadOnlyList<Fighter> all = s_All;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Fighter other = all[i];
+                if (other == null || other == this || !other.isActiveAndEnabled || !other.IsAlive) continue;
+                if (IsAlly(other) || _hitThisSwing.Contains(other)) continue;
+                Vector3 point = other.Center;
+                if (!MeleeHitMath.InAttackCone(origin, forward, point, attack.range, attack.arcDegrees, other.BodyRadius, config.maxHeightDifference))
+                    continue;
+                if (!HasLineOfSight(origin, point, other.transform)) continue;
+                if (!Strike(other, attack, heavy, origin, forward, point)) return;
+            }
+
+            // 2) Other damageables (props, dummies without a Fighter): physics overlap.
             float reach = attack.range + config.maxTargetRadius;
             int count = Physics.OverlapSphereNonAlloc(origin, reach, _overlap, config.hurtboxMask, QueryTriggerInteraction.Collide);
             for (int i = 0; i < count; i++)
             {
                 Collider col = _overlap[i];
                 if (col == null || col == _hurtbox || col.transform.IsChildOf(transform)) continue;
-
                 IDamageable target = col.GetComponentInParent<IDamageable>();
-                if (target == null || !target.IsAlive || _hitThisSwing.Contains(target)) continue;
-
-                var targetFighter = target as Fighter;
-                if (targetFighter != null && targetFighter.Hurtbox != null && targetFighter.Hurtbox != col) continue; // one collider per fighter
-                if (targetFighter != null && IsAlly(targetFighter)) continue;
-
+                if (target == null || target is Fighter || !target.IsAlive || _hitThisSwing.Contains(target)) continue;
                 Bounds b = col.bounds;
                 Vector3 point = b.center;
                 float radius = Mathf.Min(b.extents.x, b.extents.z);
                 if (!MeleeHitMath.InAttackCone(origin, forward, point, attack.range, attack.arcDegrees, radius, config.maxHeightDifference))
                     continue;
-                if (!HasLineOfSight(origin, point, col)) continue;
-
-                _hitThisSwing.Add(target);
-                Vector3 dir = point - origin;
-                dir.y = 0f;
-                dir = dir.sqrMagnitude > 1e-6f ? dir.normalized : forward;
-                var info = new DamageInfo(attack.damage, attack.hitStun, heavy, dir, point, GetInstanceID());
-                DamageResult result = target.ApplyDamage(info);
-
-                if (result == DamageResult.Parried) ApplyStun(config.parryStunSeconds);
-                HitLanded?.Invoke(target, result);
-                if (!IsAttacking) break; // parried: swing is over
+                if (!HasLineOfSight(origin, point, col.transform)) continue;
+                if (!Strike(target, attack, heavy, origin, forward, point)) return;
             }
         }
 
+        /// <summary>Applies one hit. Returns false when the swing is over (parried).</summary>
+        private bool Strike(IDamageable target, AttackData attack, bool heavy, Vector3 origin, Vector3 forward, Vector3 point)
+        {
+            _hitThisSwing.Add(target);
+            Vector3 dir = point - origin;
+            dir.y = 0f;
+            dir = dir.sqrMagnitude > 1e-6f ? dir.normalized : forward;
+            var info = new DamageInfo(attack.damage, attack.hitStun, heavy, dir, point, GetInstanceID());
+            DamageResult result = target.ApplyDamage(info);
+            if (result == DamageResult.Parried) ApplyStun(config.parryStunSeconds);
+            HitLanded?.Invoke(target, result);
+            return IsAttacking;
+        }
+
         /// <summary>
-        /// Debug only (allocates): runs the hit query for the given attack (default: first combo step) from the current
-        /// pose and explains, collider by collider, why each would or would not be hit.
+        /// Debug only (allocates): explains, fighter by fighter, why the given attack (default: first combo step)
+        /// would or would not hit from the current pose. Mirrors <see cref="DetectHits"/>.
         /// </summary>
         public string DescribeHitQuery(AttackData attack = null)
         {
@@ -254,29 +297,24 @@ namespace LacViet.Combat
             var sb = new System.Text.StringBuilder();
             Vector3 origin = AttackOrigin;
             Vector3 forward = transform.forward;
-            sb.Append($"origin={origin} fwd={forward} range={attack.range} arc={attack.arcDegrees}");
-            int count = Physics.OverlapSphereNonAlloc(origin, attack.range + config.maxTargetRadius, _overlap, config.hurtboxMask, QueryTriggerInteraction.Collide);
-            sb.Append($" overlaps={count}");
-            for (int i = 0; i < count; i++)
+            sb.Append($"origin={origin} fwd={forward} range={attack.range} arc={attack.arcDegrees} fighters={s_All.Count}");
+            for (int i = 0; i < s_All.Count; i++)
             {
-                Collider col = _overlap[i];
-                sb.Append($" | {col.name}({col.GetType().Name})");
-                if (col == _hurtbox || col.transform.IsChildOf(transform)) { sb.Append(" self"); continue; }
-                IDamageable target = col.GetComponentInParent<IDamageable>();
-                if (target == null) { sb.Append(" notDamageable"); continue; }
-                var tf = target as Fighter;
-                if (tf != null && tf.Hurtbox != null && tf.Hurtbox != col) { sb.Append($" notHurtbox(hurtbox={tf.Hurtbox.name})"); continue; }
-                if (tf != null && IsAlly(tf)) { sb.Append(" ally"); continue; }
-                Bounds b = col.bounds;
-                float radius = Mathf.Min(b.extents.x, b.extents.z);
-                Vector3 to = b.center - origin; to.y = 0f;
-                bool cone = MeleeHitMath.InAttackCone(origin, forward, b.center, attack.range, attack.arcDegrees, radius, config.maxHeightDifference);
-                sb.Append($" center={b.center} r={radius:F2} dist={to.magnitude:F2} angle={Vector3.Angle(new Vector3(forward.x, 0f, forward.z), to):F0} cone={cone} los={HasLineOfSight(origin, b.center, col)}");
+                Fighter other = s_All[i];
+                if (other == null || other == this) continue;
+                sb.Append($" | {other.name}");
+                if (!other.isActiveAndEnabled) { sb.Append(" inactive"); continue; }
+                if (!other.IsAlive) { sb.Append(" dead"); continue; }
+                if (IsAlly(other)) { sb.Append(" ally"); continue; }
+                Vector3 c = other.Center;
+                Vector3 to = c - origin; to.y = 0f;
+                bool cone = MeleeHitMath.InAttackCone(origin, forward, c, attack.range, attack.arcDegrees, other.BodyRadius, config.maxHeightDifference);
+                sb.Append($" center={c} r={other.BodyRadius:F2} dist={to.magnitude:F2} angle={Vector3.Angle(new Vector3(forward.x, 0f, forward.z), to):F0} cone={cone} los={HasLineOfSight(origin, c, other.transform)}");
             }
             return sb.ToString();
         }
 
-        private bool HasLineOfSight(Vector3 origin, Vector3 point, Collider targetCollider)
+        private bool HasLineOfSight(Vector3 origin, Vector3 point, Transform target)
         {
             Vector3 d = point - origin;
             float dist = d.magnitude;
@@ -285,10 +323,10 @@ namespace LacViet.Combat
             for (int i = 0; i < count; i++)
             {
                 Collider c = _rayHits[i].collider;
-                if (c == null || c == targetCollider || c == _hurtbox) continue;
+                if (c == null || c == _hurtbox) continue;
                 Transform t = c.transform;
-                if (t.IsChildOf(transform) || t.IsChildOf(targetCollider.transform)) continue;
-                if (c.GetComponent<Fighter>() != null) continue; // other characters do not block swings
+                if (t.IsChildOf(transform) || (target != null && t.IsChildOf(target))) continue;
+                if (c.GetComponentInParent<Fighter>() != null) continue; // other characters do not block swings
                 return false;
             }
             return true;
