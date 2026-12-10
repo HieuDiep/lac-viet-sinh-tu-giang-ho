@@ -77,6 +77,8 @@ namespace LacViet.Combat
         [Range(1, 4)] public int weaponSlots = 2;
         [Tooltip("Max distance to pick a weapon up (m).")]
         [Min(0.1f)] public float pickupRadius = 2f;
+        [Tooltip("Seconds a dropped weapon cannot be picked up again (stops instant re-pickup).")]
+        [Min(0f)] public float droppedWeaponPickupDelay = 1f;
 
         public List<string> Validate()
         {

@@ -15,8 +15,6 @@ namespace LacViet.Weapons
     {
         [Tooltip("Weapons given at spawn (optional).")]
         [SerializeField] private WeaponConfig[] startingWeapons;
-        [Tooltip("Seconds a dropped weapon cannot be picked up again.")]
-        [SerializeField] private float droppedPickupDelay = 1f;
         [SerializeField] private bool autoTick = true;
 
         private Fighter _fighter;
@@ -107,7 +105,7 @@ namespace LacViet.Weapons
         private void DropInWorld(WeaponConfig weapon)
         {
             Vector3 offset = transform.right * 0.6f + Vector3.up * 0.05f;
-            WeaponPickup.Spawn(weapon, transform.position + offset, droppedPickupDelay);
+            WeaponPickup.Spawn(weapon, transform.position + offset, _fighter.Config.droppedWeaponPickupDelay);
             Dropped?.Invoke(weapon);
         }
 

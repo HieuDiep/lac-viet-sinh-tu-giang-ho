@@ -25,3 +25,20 @@ Cột Vòng sửa: số vòng FIX đã dùng / tối đa 5.
 | T-011 | QA tổng M1 + review | qa, reviewer | TODO | 0/5 | Báo cáo PASS/FAIL đầy đủ |
 
 > Ghi chú 2026-12-11 (nhánh `feature/T-005-m1-movement`): code T-003 → T-008 và test EditMode/PlayMode đã viết nhưng **chưa biên dịch, chưa chạy** vì máy dev chưa cài xong Unity. Trạng thái giữ IN_PROGRESS cho đến khi có file kết quả test thật.
+
+## Milestone 2 — Chiến đấu và bot (nhánh `feature/T-020-m2-combat-bots`, dựa trên nhánh M1)
+| ID | Nhiệm vụ | Owner | Trạng thái | Vòng sửa | Tiêu chí chấp nhận / Ghi chú |
+|---|---|---|---|---|---|
+| T-020 | Module Core: `IDamageable`, `DamageInfo`, `IActionInputSource`, `IMotorState`, `IAerialMotor` | architect | IN_TEST | 1/5 | Compile sạch trong Unity; ADR-011 |
+| T-021 | Sát thương + giáp, thể lực, combo (đệm phím, nhịp nối), đòn nặng (giữ nút), đỡ, phản đòn, choáng, hitbox có kiểm tra tầm nhìn (không đánh xuyên tường), soft lock | combat | IN_TEST | 1/5 | EditMode logic 45/45 qua (chạy ngoài Unity, xem PROGRESS); PlayMode TC-M2-01→09, 19, 20 chưa chạy |
+| T-022 | 6 binh khí (kiếm, đao, thương, côn, song đao, quạt sắt) + tay không, `WeaponConfig`; nhặt (E), đổi (Tab), 2 ô + tay không, rơi vũ khí khi đầy ô/khi chết | combat | IN_TEST | 1/5 | TC-M2-10; preset hợp lệ (test) |
+| T-023 | Khinh công: nội lực, nhảy đôi, bay lượn (giữ Nhảy), `QingGongConfig`; hook tối thiểu trong `CharacterMotor` | combat (+ gameplay cho hook) | IN_TEST | 1/5 | TC-M2-13. Lướt mặt nước/chạy tường để M3 (cần nước, tường bản đồ) |
+| T-024 | Bot đối kháng: FSM Wander/SeekWeapon/Chase/Fight/Retreat, phản xạ theo độ khó (Dễ/Thường/Khó), đỡ/né sau thời gian phản xạ, combo, đi vòng, chống đứng yên + chống kẹt, `BotConfig` | bot | IN_TEST | 1/5 | EditMode 10/10 qua (ngoài Unity); PlayMode TC-M2-14→18 chưa chạy |
+| T-025 | Glue gameplay: `CombatCharacter`, `CombatInputGate` (khóa di chuyển khi đánh/choáng, chậm khi đỡ, thể lực chạy/né), `PlayerActionInput` (PC, gamepad, cảm ứng) | gameplay | IN_TEST | 1/5 | TC-M2-11, 12 |
+| T-026 | Scene `M2_Combat` (dựng từ code: arena M1 + 3 bot + 7 vũ khí + nút cảm ứng Đánh/Đỡ/Nhặt/Đổi + hồi sinh) | gameplay | TODO | 0/5 | Chạy `M2SceneBuilder`, chơi thử 5 phút, 0 lỗi Console |
+| T-027 | Animator chiến đấu (tham số trong ARCHITECTURE §6) thay màu debug `FighterDebugVisual` | character | TODO | 0/5 | Không kẹt trạng thái; đăng ký asset |
+| T-028 | Bot dùng NavMesh khi có bản đồ M3 (hiện lái thẳng + dò vật cản) | bot | TODO | 0/5 | Bot đi từ làng ra bến không kẹt |
+| T-029 | Layer `Character`, gán `hurtboxMask`/`obstacleMask` (giảm truy vấn vật lý) | architect | TODO | 0/5 | Profiler: số collider mỗi truy vấn giảm |
+| T-030 | QA M2: compile Unity, chạy EditMode + PlayMode, chơi thử TC-M2-21→24, review lại | qa, reviewer | TODO | 0/5 | `Logs/*.xml` + báo cáo |
+
+> Ghi chú 2026-12-10: toàn bộ code M2 **chưa được Unity biên dịch**. Đã kiểm tra kiểu bằng mono (C# 7.2) với thư viện tham chiếu Unity 2021.3 + stub Input System/UI/Editor: 0 lỗi. Logic thuần đã chạy 55 test ngoài Unity (xem PROGRESS). Không task nào DONE cho tới khi có kết quả Unity Test Runner.

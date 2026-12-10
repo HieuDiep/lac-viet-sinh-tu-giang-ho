@@ -64,5 +64,36 @@ Test PlayMode tự gọi `Tick(dt)` với bước 1/60 s nên kết quả không
 & $UNITY -batchmode -quit -projectPath . -executeMethod LacViet.EditorTools.BuildScripts.BuildAndroid -logFile Logs\build_android.log
 ```
 
+## 4b. Ca kiểm thử Milestone 2
+| ID | Ca | Loại | Test tự động |
+|---|---|---|---|
+| TC-M2-01 | Đòn nhẹ trúng mục tiêu trước mặt, đúng sát thương, mỗi lần chém trúng 1 lần | PlayMode | `CombatPlayModeTests.LightAttack_HitsTargetInFront_ExactlyOnce` |
+| TC-M2-02 | Không đánh xuyên tường; không trúng phía sau / ngoài tầm | PlayMode | `Attack_DoesNotHitThroughWall`, `Attack_MissesTargetBehindOrOutOfRange`; EditMode `Cone_*` |
+| TC-M2-03 | Combo theo nhịp, bấm sớm/muộn | EditMode + PlayMode | `ComboControllerTests.*`, `Combo_TwoPressesInRhythm_HitTwice` |
+| TC-M2-04 | Đỡ giảm sát thương, tốn thể lực, vỡ thế khi hết thể lực | EditMode + PlayMode | `DamageCalculatorTests.Block_*`, `Block_ReducesDamage` |
+| TC-M2-05 | Phản đòn trong cửa sổ, chống spam | EditMode + PlayMode | `Parry_*`, `Guard_*`, `Parry_InWindow_NoDamage_AttackerStunned` |
+| TC-M2-06 | Né có i-frame tránh sát thương | PlayMode | `DodgeInvulnerability_AvoidsDamage` |
+| TC-M2-07 | Cùng đội không đánh nhau | PlayMode | `Teammates_DoNotHitEachOther` |
+| TC-M2-08 | Chết, không nhận thêm sát thương | EditMode + PlayMode | `Health_*`, `LethalHit_Kills_AndDeadIgnoreDamage` |
+| TC-M2-09 | Soft lock | PlayMode | `SoftLock_TurnsTowardEnemyOffToTheSide` |
+| TC-M2-10 | Nhặt gần nhất, đổi vũ khí, rơi vũ khí khi đầy | EditMode + PlayMode | `Inventory_*`, `Interact_PicksUpNearestWeapon_AndEquipsIt`, `PickupWithFullSlots_*` |
+| TC-M2-11 | Khóa di chuyển khi đánh, chậm khi đỡ | PlayMode | `Attacking_LocksMovement_BlockingSlowsIt` |
+| TC-M2-12 | Né tốn thể lực, hủy hồi chiêu | PlayMode | `Dodge_CostsStamina_AndCancelsRecovery` |
+| TC-M2-13 | Khinh công: nhảy đôi cao hơn, bay lượn giới hạn tốc độ rơi, tốn nội lực | EditMode + PlayMode | `AirJump_*`, `Glide_*`, `KhinhCong_*` |
+| TC-M2-14 | Bot tiếp cận và gây sát thương | PlayMode | `Bot_ApproachesAndDamagesEnemy` |
+| TC-M2-15 | Bot không đứng yên quá `maxIdleSeconds` | EditMode + PlayMode | `NoTarget_Wanders_*`, `IdleWatchdog_*`, `Bot_Alone_NeverStandsStillBeyondLimit` |
+| TC-M2-16 | Bot tay không đi nhặt vũ khí | EditMode + PlayMode | `Unarmed_SeeksNearbyWeapon_*`, `Bot_Unarmed_PicksUpNearbyWeapon` |
+| TC-M2-17 | Bot đi vòng tường thấp | PlayMode | `Bot_GetsAroundLowWall` |
+| TC-M2-18 | Hai bot đánh nhau tới khi một bên gục | PlayMode | `TwoBots_FightEachOther_UntilOneFalls` |
+| TC-M2-19 | Frame dài không bỏ sót đòn (hồi quy) | PlayMode | `LongFrame_SkippingActivePhase_StillHits` |
+| TC-M2-20 | Vừa lùi vừa đỡ vẫn quay mặt về địch (hồi quy) | PlayMode | `Blocking_WhileBackingAway_KeepsFacingEnemy` |
+| TC-M2-21 | Chơi thử scene `M2_Combat` bằng chuột/phím 5 phút | Thủ công | 0 lỗi Console; đánh, combo, giữ đòn nặng, đỡ, phản, nhặt/đổi, nhảy đôi, bay lượn |
+| TC-M2-22 | Nút cảm ứng Đánh/Đỡ/Nhặt/Đổi trong Device Simulator | Thủ công | Nút hoạt động, trong safe area, không che joystick |
+| TC-M2-23 | 3 bot Dễ/Thường/Khó: khác biệt cảm nhận được, không đứng yên | Thủ công | Ghi nhận xét |
+| TC-M2-24 | Android thật | Thiết bị | Như TC-M2-22 |
+
+Kiểm tra sớm ngoài Unity (không thay Unity Test Runner): `Tools/LogicTests/run_logic_tests.sh` chạy 55 test logic EditMode trên mono.
+Dựng scene: `& $UNITY -batchmode -quit -projectPath . -executeMethod LacViet.EditorTools.M2SceneBuilder.BuildFromCommandLine -logFile Logs\scene_m2.log`
+
 ## 5. Hiệu năng
 Chỉ báo FPS đo trên thiết bị thật: ghi máy, chip, OS, scene, thời lượng (≥ 5 phút), FPS trung bình và 1% low, cấu hình chất lượng. FPS trong Editor ghi rõ "không đại diện cho mobile".

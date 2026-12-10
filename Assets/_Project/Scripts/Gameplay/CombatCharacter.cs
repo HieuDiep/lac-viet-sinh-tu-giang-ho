@@ -20,6 +20,8 @@ namespace LacViet.Gameplay
         [Tooltip("Raw movement input (PlayerInputSource or BotController).")]
         [SerializeField] private MonoBehaviour moveInputBehaviour;
         [SerializeField] private QingGongController qingGong;
+        [Tooltip("Disable in tests that step components manually.")]
+        [SerializeField] private bool autoTick = true;
 
         private CharacterMotor _motor;
         private Fighter _fighter;
@@ -32,6 +34,7 @@ namespace LacViet.Gameplay
         public CharacterMotor Motor => _motor;
         public Fighter Fighter => _fighter;
         public QingGongController QingGong => qingGong;
+        public bool AutoTick { get => autoTick; set => autoTick = value; }
 
         /// <summary>Stores serialized references only (editor scene building); wiring happens in Start.</summary>
         public void SetReferences(MonoBehaviour rawMoveInput, QingGongController qingGongController)
@@ -100,14 +103,17 @@ namespace LacViet.Gameplay
             if (_holder != null) _holder.DropAll();
         }
 
-        private void Update() => Tick(Time.deltaTime);
+        private void Update()
+        {
+            if (autoTick) Tick(Time.deltaTime);
+        }
 
         /// <summary>Per-frame bookkeeping (sprint stamina). Call manually in tests that step components by hand.</summary>
         public void Tick(float dt)
         {
             if (!_wired || _fighter.Health == null || !_fighter.IsAlive || dt <= 0f) return;
 
-            if (qingGong != null) qingGong.Blocked = _fighter.IsStunned || _fighter.IsCommitted;
+            if (qingGong != null) qingGong.Blocked = _fighter.IsStunned || _fighter.IsCommitted || _fighter.IsBlocking;
 
             // Sprinting costs stamina only while actually moving faster than walking.
             if (_gate.SprintHeld && _motor.IsGrounded)

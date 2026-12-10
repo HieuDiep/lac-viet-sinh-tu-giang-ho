@@ -79,7 +79,7 @@ namespace LacViet.Tests
             _w.Step(1);
             Assert.AreEqual(1, a.Fighter.ComboIndex);
             _w.StepSeconds(1f);
-            // b is hit-stunned by step 1, so it cannot block step 2.
+            // b has no block input, so both swings land.
             Assert.AreEqual(_w.Combat.maxHealth - 40f, b.Fighter.Health.Current, 1e-3f);
         }
 
@@ -172,6 +172,38 @@ namespace LacViet.Tests
             a.Actions.AttackPressed = true;
             _w.StepSeconds(1f);
             Assert.Less(b.Fighter.Health.Current, _w.Combat.maxHealth, "soft lock aimed the swing at B");
+        }
+
+        [UnityTest] // TC-M2-19 (regression, review finding 3)
+        public IEnumerator LongFrame_SkippingActivePhase_StillHits()
+        {
+            Duel(1.8f, out var a, out var b);
+            yield return null;
+            a.Actions.AttackPressed = true;
+            a.Fighter.Tick(M2TestWorld.Dt);  // swing starts
+            a.Actions.ClearPresses();
+            a.Fighter.Tick(0.5f);            // one 0.5 s hitch: windup + active + into recovery
+            Assert.AreEqual(_w.Combat.maxHealth - 20f, b.Fighter.Health.Current, 1e-3f);
+        }
+
+        [UnityTest] // TC-M2-20 (regression, review finding 2)
+        public IEnumerator Blocking_WhileBackingAway_KeepsFacingEnemy()
+        {
+            _w.Ground();
+            var enemy = _w.SpawnFighter("Enemy", new Vector3(0f, 0f, 3f), 180f, _w.Sword);
+            var c = _w.SpawnFullCharacter("P", new Vector3(0f, 0.05f, 0f), 0f);
+            yield return null;
+            _w.StepSeconds(0.3f);
+
+            c.Actions.BlockHeld = true;
+            c.MoveInput.Move = new Vector2(0f, -1f); // walk backwards (away from the enemy)
+            _w.StepSeconds(1f);
+
+            Vector3 toEnemy = enemy.Go.transform.position - c.Go.transform.position;
+            toEnemy.y = 0f;
+            Vector3 fwd = c.Go.transform.forward;
+            fwd.y = 0f;
+            Assert.Less(Vector3.Angle(fwd, toEnemy), 30f, "guard faces the enemy while moving");
         }
     }
 }

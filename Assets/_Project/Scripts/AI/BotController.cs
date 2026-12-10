@@ -238,9 +238,8 @@ namespace LacViet.AI
 
         private bool IsClear(Vector3 dir)
         {
-            const float probeRadius = 0.25f;
-            Vector3 origin = transform.position + Vector3.up * 0.7f;
-            int n = Physics.SphereCastNonAlloc(origin, probeRadius, dir, _hits, config.avoidDistance,
+            Vector3 origin = transform.position + Vector3.up * config.avoidProbeHeight;
+            int n = Physics.SphereCastNonAlloc(origin, config.avoidProbeRadius, dir, _hits, config.avoidDistance,
                 fighter.Config.obstacleMask, QueryTriggerInteraction.Ignore);
             for (int i = 0; i < n; i++)
             {

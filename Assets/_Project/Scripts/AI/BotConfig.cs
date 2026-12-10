@@ -73,6 +73,10 @@ namespace LacViet.AI
         [Min(0.1f)] public float detourDuration = 1.0f;
         [Tooltip("Obstacle look-ahead for steering (m).")]
         [Min(0.2f)] public float avoidDistance = 1.5f;
+        [Tooltip("Radius of the obstacle probe (m).")]
+        [Min(0.05f)] public float avoidProbeRadius = 0.25f;
+        [Tooltip("Height of the obstacle probe above the feet (m); above step height so stairs are not obstacles.")]
+        [Min(0.1f)] public float avoidProbeHeight = 0.7f;
 
         [Tooltip("Random seed offset; bots add their own index so they do not act in sync.")]
         public int seed = 1234;

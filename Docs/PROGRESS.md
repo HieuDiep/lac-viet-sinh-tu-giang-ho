@@ -2,6 +2,34 @@
 
 Chủ sở hữu: director. Ghi theo phiên, mới nhất ở trên. Chỉ ghi điều đã kiểm chứng; điều chưa kiểm chứng ghi rõ "chưa kiểm tra".
 
+## Phiên 2026-12-10 (tối) — Milestone 2: chiến đấu, vũ khí, khinh công, bot (T-020 → T-025), nhánh `feature/T-020-m2-combat-bots`
+
+### Agent đã dùng
+director (lập kế hoạch), combat (T-021 → T-023), bot (T-024), gameplay (T-025, hook motor), reviewer (review vòng 1: REQUEST_CHANGES, 2 MAJOR + 9 MINOR → đã sửa ở vòng 1).
+
+### Đã làm (đã viết; **Unity chưa biên dịch**)
+- Core: interface chung cho chiến đấu, input hành động, trạng thái motor (ADR-011).
+- Combat (C# thuần, chạy được trên server sau này): `DamageCalculator`, `Health` (máu + giáp), `ResourcePool` (thể lực/nội lực), `ComboController`, `GuardState` (đỡ + cửa sổ phản đòn có hồi chiêu chống spam), `QingGongState`, `MeleeHitMath`, `AttackButtonInterpreter`.
+- Unity adapter: `Fighter` (hitbox bằng OverlapSphere + kiểm tra tầm nhìn → không đánh xuyên tường; soft lock; giữ hướng đỡ khi di chuyển; không bỏ sót đòn khi frame dài), `QingGongController`, `FighterAnimatorBridge`.
+- Vũ khí: 6 binh khí + tay không với combo 3–5 đòn và đòn nặng riêng; `WeaponInventory` 2 ô; `WeaponPickup`, `WeaponHolder`.
+- Bot: `BotBrain` (FSM thuần C#, seed cố định), `BotController` (dùng chung `IInputSource` + `IActionInputSource` với người chơi, nên tuân thủ cùng luật, thể lực, hồi chiêu), 3 cấu hình độ khó.
+- Gameplay: `CombatInputGate`, `CombatCharacter`, `PlayerActionInput` (chuột trái đánh, giữ = đòn nặng; chuột phải đỡ; E nhặt; Tab đổi; giữ Space bay lượn; gamepad; 4 nút cảm ứng thật), `FighterDebugVisual` (màu theo trạng thái, PLACEHOLDER), `ArenaRespawner` (chỉ cho scene thử).
+- Editor: `M2SceneBuilder` dựng `Scenes/Test/M2_Combat.unity` từ arena M1.
+- Thay đổi file M1 duy nhất: `CharacterMotor` thêm `VerticalSpeed`, `FallSpeedCap`, `LaunchVertical` (19 dòng, không đổi hành vi cũ).
+
+### Kiểm thử thực tế
+| Kiểm tra | Kết quả | Bằng chứng |
+|---|---|---|
+| Kiểm tra kiểu toàn bộ code runtime, editor M2 và test (mono `mcs` C# 7.2, thư viện tham chiếu UnityEngine 2021.3 từ NuGet + stub Input System/UI/Editor) | 0 lỗi, 0 cảnh báo; phụ thuộc assembly khớp asmdef | Lệnh trong phiên cloud, không phải Unity |
+| 55 test logic EditMode (Combat 45, AI 10) chạy bằng NUnitLite trên mono với `Tools/LogicTests/UnityShim.cs` (toán Vector3/Mathf thay Unity) | **55/55 qua** (lần đầu 53/55: 2 test có lỗi dựng tình huống, đã sửa test, không nới ngưỡng) | `Docs/evidence/T-020/logic-tests.xml`; chạy lại: `Tools/LogicTests/run_logic_tests.sh` |
+| 22 test PlayMode M2 | **Chưa chạy** (cần Unity) | — |
+| Unity compile, scene M2, chơi thử, build Android/Web | **Chưa làm** | — |
+
+### Việc tiếp theo
+1. Khi Unity 6000.3 có license: mở dự án, compile, chạy EditMode + PlayMode (M1 + M2), ghi `Logs/*.xml` (T-030).
+2. Chạy `M2SceneBuilder`, chơi thử theo TC-M2-21→24.
+3. T-027 animation chiến đấu, T-029 layer vật lý.
+
 ## Phiên 2026-12-11 — Milestone 1: code điều khiển nhân vật (T-003 → T-008), nhánh `feature/T-005-m1-movement`
 
 ### Đã làm (đã viết, **chưa biên dịch, chưa chạy**)

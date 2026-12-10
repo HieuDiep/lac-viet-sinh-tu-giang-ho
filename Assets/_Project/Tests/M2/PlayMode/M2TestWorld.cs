@@ -161,6 +161,7 @@ namespace LacViet.Tests
             c.QingGong.AutoTick = false;
             c.QingGong.Setup(QingGongConfig, c.Actions, null);
             c.Link = c.Go.AddComponent<CombatCharacter>();
+            c.Link.AutoTick = false;
             c.Link.Setup(c.MoveInput, c.QingGong);
             _characters.Add(c);
             return c;
@@ -180,6 +181,7 @@ namespace LacViet.Tests
             c.Fighter.AutoTick = false;
             c.Holder.AutoTick = false;
             c.Bot.AutoTick = false;
+            c.Link.AutoTick = false;
 
             c.Motor.Setup(Movement, c.Bot, null);
             c.Motor.Teleport(position, 0f);
@@ -222,8 +224,9 @@ namespace LacViet.Tests
         public void Dispose()
         {
             // Pickups spawned at runtime by WeaponHolder (dropped weapons).
-            var active = new List<WeaponPickup>(WeaponPickup.Active);
-            foreach (var p in active) if (p != null) Object.Destroy(p.gameObject);
+            // Includes inactive ones (already picked up) so nothing leaks into the next test.
+            var all = Object.FindObjectsByType<WeaponPickup>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            foreach (var p in all) if (p != null) Object.Destroy(p.gameObject);
             foreach (var o in _created) if (o != null) Object.Destroy(o);
             _created.Clear();
             _characters.Clear();

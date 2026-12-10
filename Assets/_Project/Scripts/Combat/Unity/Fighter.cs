@@ -39,6 +39,7 @@ namespace LacViet.Combat
         private float _stun;
         private float _blockStun;
         private bool _initialized;
+        private Quaternion _guardRotation;
 
         /// <summary>(attack, comboIndex, heavy)</summary>
         public event Action<AttackData, int, bool> AttackStarted;
@@ -173,11 +174,19 @@ namespace LacViet.Combat
             bool wantBlock = _input != null && _input.BlockHeld;
             bool dodging = IsDodging;
 
+            bool wasBlocking = _guard.IsBlocking;
             _guard.Tick(dt, wantBlock, !stunned && !_combo.IsCommitted && !dodging);
             if (_guard.IsBlocking && _combo.IsBusy) _combo.Cancel(); // raising the guard cancels recovery
+            if (_guard.IsBlocking && !wasBlocking) _guardRotation = Quaternion.LookRotation(FlatForward(), Vector3.up);
 
+            AttackData previous = _combo.Current;
+            bool previousHeavy = _combo.CurrentIsHeavy;
             ComboTickResult r = _combo.Tick(dt, light, heavy,
                 !stunned && _blockStun <= 0f && !_guard.IsBlocking && !dodging, Stamina.Current);
+            // A long frame can jump over the whole active phase (Windup→Active→Recovery in one tick):
+            // resolve the swing whose active phase just ended so it is never skipped.
+            if (r.ActiveEnded && previous != null) DetectHits(previous, previousHeavy);
+
             if (r.Started)
             {
                 Stamina.Spend(r.Attack.staminaCost);
@@ -189,7 +198,7 @@ namespace LacViet.Combat
 
             if (_combo.Phase == AttackPhase.Active) DetectHits(_combo.Current, _combo.CurrentIsHeavy);
 
-            if (_guard.IsBlocking) TurnTowardsAim(dt);
+            if (_guard.IsBlocking) HoldGuardFacing(dt);
         }
 
         // ---------------- Hit detection ----------------
@@ -274,7 +283,7 @@ namespace LacViet.Combat
         private void FaceAttackTarget()
         {
             Vector3 aim = AimDirection();
-            Fighter best = FindSoftLockTarget(aim);
+            Fighter best = FindSoftLockTarget(aim, config.softLockArcDegrees);
             Vector3 dir = aim;
             if (best != null)
             {
@@ -284,7 +293,7 @@ namespace LacViet.Combat
             if (dir.sqrMagnitude > 1e-6f) transform.rotation = Quaternion.LookRotation(dir.normalized, Vector3.up);
         }
 
-        private Fighter FindSoftLockTarget(Vector3 aim)
+        private Fighter FindSoftLockTarget(Vector3 aim, float arcDegrees)
         {
             Fighter best = null;
             float bestDist = config.softLockRange;
@@ -298,21 +307,37 @@ namespace LacViet.Combat
                 to.y = 0f;
                 float d = to.magnitude;
                 if (d > bestDist) continue;
-                if (d > 1e-3f && Vector3.Angle(aim, to) > config.softLockArcDegrees * 0.5f) continue;
+                if (d > 1e-3f && Vector3.Angle(aim, to) > arcDegrees * 0.5f) continue;
                 best = f;
                 bestDist = d;
             }
             return best;
         }
 
-        private void TurnTowardsAim(float dt)
+        /// <summary>
+        /// While blocking the guard keeps facing the aim direction, or the nearest enemy, or the direction it was raised in.
+        /// The guard keeps its own rotation and re-applies it after the motor (which turns toward the move direction),
+        /// so moving or backing off while blocking never turns the back to the enemy.
+        /// </summary>
+        private void HoldGuardFacing(float dt)
         {
-            if (_input == null) return;
-            Vector3 aim = _input.AimDirection;
+            Vector3 aim = _input != null ? _input.AimDirection : Vector3.zero;
             aim.y = 0f;
-            if (aim.sqrMagnitude < 1e-4f) return;
-            Quaternion target = Quaternion.LookRotation(aim.normalized, Vector3.up);
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, target, config.blockTurnSpeed * dt);
+            if (aim.sqrMagnitude < 1e-4f)
+            {
+                Fighter nearest = FindSoftLockTarget(FlatForward(), 360f);
+                if (nearest != null)
+                {
+                    aim = nearest.transform.position - transform.position;
+                    aim.y = 0f;
+                }
+            }
+            if (aim.sqrMagnitude > 1e-4f)
+            {
+                Quaternion target = Quaternion.LookRotation(aim.normalized, Vector3.up);
+                _guardRotation = Quaternion.RotateTowards(_guardRotation, target, config.blockTurnSpeed * dt);
+            }
+            transform.rotation = _guardRotation;
         }
 
         // ---------------- Receiving damage ----------------
