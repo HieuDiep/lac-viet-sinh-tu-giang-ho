@@ -29,8 +29,8 @@ Lý do: collision ổn định, bước bậc và dốc có sẵn, dễ dự đo
 ### ADR-005: Input System + Cinemachine — PROPOSED
 Một Input Actions asset cho bàn phím/chuột/gamepad/cảm ứng; Cinemachine cho camera có xử lý va chạm. Cả hai miễn phí.
 
-### ADR-006: Repo GitHub riêng tư `lac-viet-sinh-tu-giang-ho`, Git LFS cho asset nhị phân — ACCEPTED (2026-12-10)
-Chủ dự án chọn tạo repo private mới.
+### ADR-006: Repo GitHub `HieuDiep/lac-viet-sinh-tu-giang-ho`, Git LFS cho asset nhị phân — ACCEPTED (2026-12-10)
+Repo do chủ dự án tạo. Lưu ý: repo hiện đang ở chế độ **Public**; nếu muốn giữ mã nguồn và asset kín, chủ dự án chuyển sang Private trong Settings của repo.
 
 ### ADR-007: Ưu tiên nền tảng Android + Web trước, iOS sau — ACCEPTED (2026-12-10)
 Bối cảnh: build iOS bắt buộc có máy Mac + Xcode, hiện chưa có. Chủ dự án yêu cầu làm Android và Web trước.

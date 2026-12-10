@@ -21,7 +21,7 @@ Chủ sở hữu: director. Ghi theo phiên, mới nhất ở trên. Chỉ ghi �
 | Android SDK | Có thư mục `.android` trong thư mục người dùng. **Android Build Support trong Unity: chưa kiểm tra** | Liệt kê tên thư mục |
 | iOS Build Support | **Chưa kiểm tra**; build iOS cần máy Mac + Xcode | — |
 | Git / Git LFS trên máy dev | **Chưa kiểm tra** | — |
-| GitHub | Tài khoản kết nối được; repo dự án tạo mới cho game | GitHub API |
+| GitHub | Repo `HieuDiep/lac-viet-sinh-tu-giang-ho` (Public), clone và push nhánh thành công | git clone/push |
 | Unity CLI / batchmode / Unity MCP | **Chưa kiểm tra** | — |
 | Play Mode, Console, test | **Chưa kiểm tra** (chưa có dự án Unity trong repo) | — |
 → Kiểm tra đầy đủ là nhiệm vụ T-001.
