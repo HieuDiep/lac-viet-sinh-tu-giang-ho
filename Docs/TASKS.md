@@ -23,3 +23,12 @@ Cột Vòng sửa: số vòng FIX đã dùng / tối đa 5.
 | T-010 | Build Android thử nghiệm M1 | optimization | TODO | 0/5 | APK cài được, chạy được; ghi thiết bị; FPS chỉ ghi nếu đo |
 | T-012 | Thử build Web (WebGL2) scene M1: đo kích thước tải, thời gian tải, FPS trên Chrome desktop và Chrome Android | optimization | TODO | 0/5 | Số liệu đo thật ghi vào PROGRESS; làm cơ sở chốt ADR-008 |
 | T-011 | QA tổng M1 + review | qa, reviewer | TODO | 0/5 | Báo cáo PASS/FAIL đầy đủ |
+
+## Mỹ thuật (song song M1–M3)
+| ID | Nhiệm vụ | Owner | Trạng thái | Vòng sửa | Tiêu chí chấp nhận / Bằng chứng |
+|---|---|---|---|---|---|
+| T-040 | Chốt hướng mỹ thuật, tìm và tải asset CC0, tự dựng asset Việt, shader toon/nước/trời, hậu kỳ mobile, scene trưng bày | world + character | IN_REVIEW | 0/5 | `python Tools/artgen/test_artgen.py` ALL PASS (15 props); ảnh `Docs/Evidence/T-040/`. Chưa biên dịch Unity → T-041 |
+| T-041 | Mở dự án trên máy có Unity: chạy `LacViet/Art/1→4`, biên dịch 3 shader, chạy EditMode `LacViet.Art.Tests.Editor`, chụp ArtShowcase trong Game view | qa | TODO | 0/5 | Console 0 lỗi; 12 test PASS; ảnh chụp Game view |
+| T-042 | Trang phục Việt cho thân Quaternius: áo giao lĩnh, áo tứ thân, khăn vấn, nón lá đội đầu, giáp vảy | character | TODO | 0/5 | ≤ 15k tam giác/nhân vật; đúng ART_STYLE mục 4 |
+| T-043 | LOD cho tre (LOD1 ~3k tam giác, billboard xa) và núi đá vôi (LOD1) | world | TODO | 0/5 | Draw call/tam giác ArtShowcase giảm, đo bằng Frame Debugger |
+| T-044 | Animator nhân vật dùng clip UAL (Idle/Walk/Jog/Sprint/Jump/Roll) nối với CharacterMotor M1 | character | TODO | 0/5 | Không trạng thái kẹt; phối hợp T-009 |

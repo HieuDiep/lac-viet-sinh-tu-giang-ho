@@ -1,0 +1,137 @@
+{
+  "Bamboo_Clump_A": {
+    "category": "Nature",
+    "triangles": 7497,
+    "size_m": [
+      3.7,
+      10.57,
+      4.15
+    ]
+  },
+  "Bamboo_Clump_B": {
+    "category": "Nature",
+    "triangles": 5053,
+    "size_m": [
+      4.12,
+      9.04,
+      4.2
+    ]
+  },
+  "Bamboo_Clump_C": {
+    "category": "Nature",
+    "triangles": 10689,
+    "size_m": [
+      3.63,
+      11.08,
+      4.95
+    ]
+  },
+  "Bamboo_Single": {
+    "category": "Nature",
+    "triangles": 1021,
+    "size_m": [
+      2.75,
+      8.3,
+      2.44
+    ]
+  },
+  "Karst_Tower_A": {
+    "category": "Nature",
+    "triangles": 906,
+    "size_m": [
+      25.44,
+      47.76,
+      20.62
+    ]
+  },
+  "Karst_Tower_B": {
+    "category": "Nature",
+    "triangles": 934,
+    "size_m": [
+      29.18,
+      63.79,
+      20.69
+    ]
+  },
+  "Karst_Tower_C": {
+    "category": "Nature",
+    "triangles": 891,
+    "size_m": [
+      19.84,
+      31.71,
+      15.11
+    ]
+  },
+  "Karst_Islet": {
+    "category": "Nature",
+    "triangles": 531,
+    "size_m": [
+      11.41,
+      14.52,
+      9.0
+    ]
+  },
+  "House_NhaBaGian": {
+    "category": "Architecture",
+    "triangles": 1076,
+    "size_m": [
+      11.82,
+      6.08,
+      8.85
+    ]
+  },
+  "Pavilion_Dinh": {
+    "category": "Architecture",
+    "triangles": 1144,
+    "size_m": [
+      6.59,
+      5.8,
+      6.59
+    ]
+  },
+  "Gate_CongLang": {
+    "category": "Architecture",
+    "triangles": 810,
+    "size_m": [
+      7.8,
+      6.25,
+      2.78
+    ]
+  },
+  "Prop_NonLa": {
+    "category": "Props",
+    "triangles": 224,
+    "size_m": [
+      0.44,
+      0.19,
+      0.44
+    ]
+  },
+  "Prop_Chum": {
+    "category": "Props",
+    "triangles": 228,
+    "size_m": [
+      0.8,
+      0.9,
+      0.8
+    ]
+  },
+  "Prop_Gieng": {
+    "category": "Props",
+    "triangles": 180,
+    "size_m": [
+      2.6,
+      0.9,
+      2.6
+    ]
+  },
+  "Prop_TrongDong": {
+    "category": "Props",
+    "triangles": 198,
+    "size_m": [
+      1.24,
+      0.66,
+      1.22
+    ]
+  }
+}
