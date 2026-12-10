@@ -104,7 +104,7 @@ namespace LacViet.Tests
                 t += 30 * M2TestWorld.Dt;
             }
             Assert.IsTrue(!a.Fighter.IsAlive || !b.Fighter.IsAlive,
-                $"no winner after {t:F0} s. A hp={a.Fighter.Health.Current} B hp={b.Fighter.Health.Current}.\nA {ra}\nB {rb}\nA: {a.Bot.DescribePerception()}");
+                $"no winner after {t:F0} s. A hp={a.Fighter.Health.Current} B hp={b.Fighter.Health.Current}.\nA {ra}\nB {rb}\nA: {a.Bot.DescribePerception()}\nA hit query: {a.Fighter.DescribeHitQuery()}\nB hit query: {b.Fighter.DescribeHitQuery()}");
         }
 
         /// <summary>Counts what a fighter did and suffered (diagnostics for failure messages).</summary>
