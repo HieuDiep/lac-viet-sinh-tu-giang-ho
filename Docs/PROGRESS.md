@@ -1,0 +1,30 @@
+# PROGRESS
+
+Chủ sở hữu: director. Ghi theo phiên, mới nhất ở trên. Chỉ ghi điều đã kiểm chứng; điều chưa kiểm chứng ghi rõ "chưa kiểm tra".
+
+## Phiên 2026-12-10 — Khởi tạo AI Agent Studio (T-000)
+
+### Đã làm
+- Tạo 12 subagent trong `.claude/agents/`: director, architect, gameplay, combat, world, character, bot, mobile-ui, network, qa, optimization, reviewer.
+- Tạo `CLAUDE.md`, `AGENTS.md`, `README.md`, `.gitignore` (Unity), `.gitattributes` (Git LFS cho asset nhị phân).
+- Tạo `Docs/`: GAME_DESIGN, ARCHITECTURE, ROADMAP, TASKS, BUGS, PROGRESS, ART_STYLE, DECISIONS, TEST_PLAN, ASSET_REGISTER.
+
+### Kiểm thử
+- Script `Tools/validate_agents.py` (chạy: `python Tools/validate_agents.py`) kiểm tra 12 file agent và 13 tài liệu: mỗi file có frontmatter `name`, `description`, `tools` và đủ các mục Vai trò, Phạm vi, Công cụ, Tiêu chuẩn hoàn thành, Tránh xung đột, Quy trình báo cáo. Kết quả: 12/12 đạt.
+- Chưa có code Unity nên chưa có test Unity.
+
+### Môi trường (kiểm tra sơ bộ từ xa, chưa đầy đủ)
+| Hạng mục | Kết quả | Cách kiểm tra |
+|---|---|---|
+| Máy dev | Windows x64 (`win32`), máy desktop của chủ dự án | Thông tin thiết bị qua Claude desktop app |
+| Unity Editor | Có ít nhất 2 thư mục dự án Unity trong thư mục người dùng (có `Assets`, `ProjectSettings`) → Unity nhiều khả năng đã cài. **Phiên bản: chưa kiểm tra** | Liệt kê tên thư mục |
+| Android SDK | Có thư mục `.android` trong thư mục người dùng. **Android Build Support trong Unity: chưa kiểm tra** | Liệt kê tên thư mục |
+| iOS Build Support | **Chưa kiểm tra**; build iOS cần máy Mac + Xcode | — |
+| Git / Git LFS trên máy dev | **Chưa kiểm tra** | — |
+| GitHub | Tài khoản kết nối được; repo dự án tạo mới cho game | GitHub API |
+| Unity CLI / batchmode / Unity MCP | **Chưa kiểm tra** | — |
+| Play Mode, Console, test | **Chưa kiểm tra** (chưa có dự án Unity trong repo) | — |
+→ Kiểm tra đầy đủ là nhiệm vụ T-001.
+
+### Chưa hoàn thành
+- Toàn bộ Milestone 1 (T-001 → T-011).
