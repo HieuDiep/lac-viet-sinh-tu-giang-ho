@@ -12,19 +12,19 @@ Cột Vòng sửa: số vòng FIX đã dùng / tối đa 5.
 | ID | Nhiệm vụ | Owner | Trạng thái | Vòng sửa | Tiêu chí chấp nhận |
 |---|---|---|---|---|---|
 | T-001 | Kiểm tra môi trường máy dev: OS, Unity Hub/Editor (dự án cũ dùng 6000.1.8f1), module Android/Web, Git, Git LFS, chạy Unity batchmode | director | TODO | 0/5 | Bảng kết quả trong `PROGRESS.md` với lệnh và output thật |
-| T-002 | Tạo dự án Unity URP trong repo, cài Input System, Cinemachine, Test Framework, AI Navigation | architect | TODO | 0/5 | Mở dự án không lỗi; `Packages/manifest.json` commit; compile sạch |
-| T-003 | Cấu trúc `Assets/_Project`, asmdef, interface `IInputSource`, `ICharacterMotor` | architect | IN_PROGRESS | 0/5 | Compile sạch, EditMode test rỗng chạy được |
-| T-004 | Scene `M1_Movement` với sàn, dốc 30°/50°, bậc 0.3 m, tường, khe hẹp, bục (dựng bằng `M1SceneBuilder`) | gameplay | IN_PROGRESS | 0/5 | Scene mở không lỗi Console |
-| T-005 | `CharacterMotor` + `PlayerController`: đi, chạy, nhảy (coyote, buffer), né (i-frame, cooldown), `MovementConfig` | gameplay | IN_PROGRESS | 0/5 | PlayMode test: di chuyển, nhảy đạt độ cao cấu hình ±5%, né đúng khoảng, không xuyên tường khi lao thẳng 100 lần |
-| T-006 | Camera người thứ ba 360° (tự viết, ADR-009), chống xuyên tường, độ nhạy cấu hình | gameplay | IN_PROGRESS | 0/5 | Test camera không nằm trong collider sau 100 lần xoay sát tường |
-| T-007 | Input Actions: bàn phím/chuột + gamepad | gameplay | IN_PROGRESS | 0/5 | Thủ công + test input giả lập |
-| T-008 | Điều khiển cảm ứng: joystick trái, vùng xoay camera, nút Nhảy/Né, safe area | mobile-ui | IN_PROGRESS | 0/5 | Device Simulator 16:9 & 19.5:9; máy Android thật |
+| T-002 | Tạo dự án Unity URP trong repo, cài Input System, Cinemachine, Test Framework, AI Navigation | architect | DONE | 0/5 | Mở dự án không lỗi; `Packages/manifest.json` commit; compile sạch. Unity 6000.3.30f1 URP 17.3.0 (template Universal 3D), Input System 1.20.1, Test Framework 1.6.0, AI Navigation 2.0.17; không dùng Cinemachine (ADR-009); compile 0 lỗi |
+| T-003 | Cấu trúc `Assets/_Project`, asmdef, interface `IInputSource`, `ICharacterMotor` | architect | DONE | 0/5 | Compile sạch, EditMode test rỗng chạy được. Bằng chứng 2026-12-11: `Logs/editmode.xml` 22/22, `Logs/playmode.xml` 16/16 (Unity 6000.3.30f1) |
+| T-004 | Scene `M1_Movement` với sàn, dốc 30°/50°, bậc 0.3 m, tường, khe hẹp, bục (dựng bằng `M1SceneBuilder`) | gameplay | DONE | 0/5 | Scene mở không lỗi Console. `M1SceneBuilder` dựng scene không lỗi; `M1SceneSmokeTests` qua; bản Web hiển thị đúng |
+| T-005 | `CharacterMotor` + `PlayerController`: đi, chạy, nhảy (coyote, buffer), né (i-frame, cooldown), `MovementConfig` | gameplay | IN_REVIEW | 1/5 | PlayMode test: di chuyển, nhảy đạt độ cao cấu hình ±5%, né đúng khoảng, không xuyên tường khi lao thẳng 100 lần. Bằng chứng 2026-12-11: `Logs/editmode.xml` 22/22, `Logs/playmode.xml` 16/16 (Unity 6000.3.30f1); chờ reviewer |
+| T-006 | Camera người thứ ba 360° (tự viết, ADR-009), chống xuyên tường, độ nhạy cấu hình | gameplay | IN_REVIEW | 0/5 | Test camera không nằm trong collider sau 100 lần xoay sát tường. Bằng chứng 2026-12-11: `Logs/editmode.xml` 22/22, `Logs/playmode.xml` 16/16 (Unity 6000.3.30f1); chờ reviewer |
+| T-007 | Input Actions: bàn phím/chuột + gamepad | gameplay | IN_TEST | 0/5 | Thủ công + test input giả lập. Code compile và chạy trên Web; chờ chủ dự án chơi thử bằng bàn phím/chuột |
+| T-008 | Điều khiển cảm ứng: joystick trái, vùng xoay camera, nút Nhảy/Né, safe area | mobile-ui | IN_TEST | 1/5 | Device Simulator 16:9 & 19.5:9; máy Android thật. Joystick và nút hiện đúng trên Web, nhãn có dấu (BUG-003 đã sửa); chưa thử trên máy Android thật |
 | T-009 | Nhân vật placeholder humanoid + Animator (Idle/Walk/Run/Jump/Fall/Dodge) | character | TODO | 0/5 | Không trạng thái kẹt; đăng ký `PLACEHOLDER` |
 | T-010 | Build Android thử nghiệm M1 | optimization | TODO | 0/5 | APK cài được, chạy được; ghi thiết bị; FPS chỉ ghi nếu đo |
-| T-012 | Thử build Web (WebGL2) scene M1: đo kích thước tải, thời gian tải, FPS trên Chrome desktop và Chrome Android | optimization | TODO | 0/5 | Số liệu đo thật ghi vào PROGRESS; làm cơ sở chốt ADR-008 |
+| T-012 | Thử build Web (WebGL2) scene M1: đo kích thước tải, thời gian tải, FPS trên Chrome desktop và Chrome Android | optimization | IN_PROGRESS | 1/5 | Số liệu đo thật ghi vào PROGRESS; làm cơ sở chốt ADR-008. Build Web chạy được: 16,3 MB, build 303 s (máy 2 nhân); FPS chưa đo |
 | T-011 | QA tổng M1 + review | qa, reviewer | TODO | 0/5 | Báo cáo PASS/FAIL đầy đủ |
 
-> Ghi chú 2026-12-11 (nhánh `feature/T-005-m1-movement`): code T-003 → T-008 và test EditMode/PlayMode đã viết nhưng **chưa biên dịch, chưa chạy** vì máy dev chưa cài xong Unity. Trạng thái giữ IN_PROGRESS cho đến khi có file kết quả test thật.
+> Ghi chú 2026-12-11 (nhánh `feature/T-005-m1-movement`): đã biên dịch và chạy test thật trên máy dev bằng Unity 6000.3.30f1. Xem PROGRESS phiên "Biên dịch, test và build Web M1". T-005/T-006 chờ reviewer nên chưa DONE.
 
 ## Milestone 2 — Chiến đấu và bot (nhánh `feature/T-020-m2-combat-bots`, dựa trên nhánh M1)
 | ID | Nhiệm vụ | Owner | Trạng thái | Vòng sửa | Tiêu chí chấp nhận / Ghi chú |

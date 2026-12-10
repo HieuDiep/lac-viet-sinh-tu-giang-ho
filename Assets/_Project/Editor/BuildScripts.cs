@@ -51,13 +51,24 @@ namespace LacViet.EditorTools
 
         private static void Build(BuildTarget target, string location)
         {
+            // Shader variant stripping and the URP assets included follow the *active* build target's quality
+            // levels. Building WebGL while the editor is on Standalone strips for the PC profile, but WebGL runs
+            // the Mobile profile, so every lit draw fails at runtime (BUG-002). Always switch first.
+            BuildTargetGroup group = BuildPipeline.GetBuildTargetGroup(target);
+            if (EditorUserBuildSettings.activeBuildTarget != target &&
+                !EditorUserBuildSettings.SwitchActiveBuildTarget(group, target))
+                throw new Exception($"Could not switch active build target to {target}");
+
             ApplyPlayerSettings();
             if (!EditorBuildSettings.scenes.Any(s => s.enabled && s.path == M1SceneBuilder.ScenePath))
                 M1SceneBuilder.Build();
 
             var options = new BuildPlayerOptions
             {
-                scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray(),
+                // Skip stale entries whose scene file no longer exists; BuildPlayer fails the whole build on them.
+                scenes = EditorBuildSettings.scenes
+                    .Where(s => s.enabled && System.IO.File.Exists(s.path))
+                    .Select(s => s.path).ToArray(),
                 locationPathName = location,
                 target = target,
                 options = BuildOptions.None,

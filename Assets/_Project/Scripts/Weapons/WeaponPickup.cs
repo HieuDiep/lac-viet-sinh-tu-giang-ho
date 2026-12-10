@@ -61,7 +61,7 @@ namespace LacViet.Weapons
 
         /// <summary>
         /// Spawns a pickup for <paramref name="weapon"/>. Uses the weapon's pickup prefab, or a PLACEHOLDER box
-        /// (Docs/ASSET_REGISTER.md A-006) when none is assigned.
+        /// (Docs/ASSET_REGISTER.md A-007) when none is assigned.
         /// </summary>
         public static WeaponPickup Spawn(WeaponConfig weapon, Vector3 position, float pickupDelaySeconds)
         {

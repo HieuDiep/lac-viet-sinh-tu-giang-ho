@@ -23,6 +23,7 @@ namespace LacViet.EditorTools
         public const string ScenePath = "Assets/_Project/Scenes/Test/M1_Movement.unity";
         private const string ConfigDir = "Assets/_Project/Config/Movement";
         private const string MaterialDir = "Assets/_Project/Art/Placeholder/Materials";
+        private const string UiFontPath = "Assets/_Project/Art/Fonts/Inter-Regular.ttf";
 
         [MenuItem("LacViet/Build M1 Movement Scene")]
         public static void BuildFromMenu()
@@ -272,7 +273,14 @@ namespace LacViet.EditorTools
             safe.gameObject.AddComponent<SafeArea>();
 
             Sprite circle = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
-            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            // Built-in LegacyRuntime.ttf lacks Vietnamese glyphs (ả, ạ...), and OS fonts are unavailable on WebGL,
+            // so ship Inter (SIL OFL 1.1, see Docs/ASSET_REGISTER.md).
+            Font font = AssetDatabase.LoadAssetAtPath<Font>(UiFontPath);
+            if (font == null)
+            {
+                Debug.LogWarning($"[M1SceneBuilder] {UiFontPath} missing; Vietnamese labels will lose diacritics.");
+                font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            }
 
             // Left: floating joystick area.
             var moveArea = NewRect("MoveArea", safe, new Vector2(0f, 0f), new Vector2(0.4f, 0.75f));

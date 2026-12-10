@@ -92,7 +92,9 @@ namespace LacViet.EditorTools
             RectTransform safe = touchGo != null ? touchGo.transform.Find("SafeArea") as RectTransform : null;
             if (touch == null || safe == null) throw new System.InvalidOperationException("M1 touch controls not found");
             Sprite circle = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
-            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            // Inter has Vietnamese glyphs (ASSET_REGISTER A-006); built-in LegacyRuntime.ttf does not.
+            Font font = AssetDatabase.LoadAssetAtPath<Font>("Assets/_Project/Art/Fonts/Inter-Regular.ttf");
+            if (font == null) font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             TouchButton attackBtn = MakeButton(safe, "AttackButton", "Đánh", new Vector2(-600f, 170f), 180f, circle, font);
             TouchButton blockBtn = MakeButton(safe, "BlockButton", "Đỡ", new Vector2(-400f, 330f), 140f, circle, font);
             TouchButton interactBtn = MakeButton(safe, "InteractButton", "Nhặt", new Vector2(-620f, 400f), 110f, circle, font);
@@ -199,7 +201,7 @@ namespace LacViet.EditorTools
             var go = new GameObject("Pickup_" + weapon.weaponId);
             go.transform.SetParent(parent, false);
             go.transform.position = position;
-            // PLACEHOLDER visual (ASSET_REGISTER A-006): a bar whose length follows the weapon's reach.
+            // PLACEHOLDER visual (ASSET_REGISTER A-007): a bar whose length follows the weapon's reach.
             var visual = GameObject.CreatePrimitive(PrimitiveType.Cube);
             visual.name = "PH_WeaponVisual";
             Object.DestroyImmediate(visual.GetComponent<Collider>());

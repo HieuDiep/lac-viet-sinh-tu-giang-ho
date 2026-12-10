@@ -42,7 +42,7 @@ Bằng chứng hợp lệ: file `*.xml` kết quả (số test, pass/fail), log,
 | TC-M1-12 | Animator | Thủ công | Không kẹt trạng thái qua mọi chuyển động |
 | TC-M1-13 | Console | Tự động/Thủ công | 0 lỗi, 0 exception khi chơi 5 phút |
 
-### Test tự động đã viết cho M1 (chưa chạy, chờ Unity)
+### Test tự động cho M1 (đã chạy bằng Unity 6000.3.30f1 batchmode, kết quả ở PROGRESS)
 | Ca | Test |
 |---|---|
 | TC-M1-01 | `MotorPlayModeTests.Walk_ReachesConfiguredSpeed`, `Sprint_ReachesConfiguredSpeed` |
@@ -50,8 +50,9 @@ Bằng chứng hợp lệ: file `*.xml` kết quả (số test, pass/fail), log,
 | TC-M1-03 | `MotorPlayModeTests.Jump_CoyoteTimeOffLedge`; EditMode `JumpTimer_*` (buffer, coyote, hết hạn) |
 | TC-M1-04 | `MotorPlayModeTests.Dodge_CoversConfiguredDistance`, `Dodge_RespectsCooldown`; EditMode `Dodge_*` (quãng đường, cooldown, cửa sổ i-frame) |
 | TC-M1-05 | `MotorPlayModeTests.Wall_NeverPassedThrough_100Attempts` (100 lần, góc ngẫu nhiên có seed, chạy nhanh + né, tường dày 0.2 m) |
-| TC-M1-06 | `MotorPlayModeTests.Slope30_IsClimbable_Slope50_IsNot` |
-| TC-M1-07 | `MotorPlayModeTests.Stairs_0_3m_AreClimbable` |
+| TC-M1-06 | `MotorPlayModeTests.Slope30_IsClimbable_Slope50_IsNot` (đo độ cao lớn nhất đạt được, vì nhân vật đi tiếp và rơi khỏi đầu dốc; BUG-001) |
+| TC-M1-07 | `MotorPlayModeTests.Stairs_0_3m_AreClimbable` (đo độ cao lớn nhất, cùng lý do) |
+| TC-M1-SMOKE | `M1SceneSmokeTests.M1Scene_PlayerStandsOnFloor_CameraFollows_GeometryRenders`: nạp scene thật `M1_Movement`; sau 2 s nhân vật đứng trên sàn, camera cách dưới 8 m, mọi MeshRenderer có material và shader được hỗ trợ, nhân vật nằm trong khung hình |
 | TC-M1-08 | `CameraPlayModeTests.Camera_NeverInsideGeometry_RotatingInCorner` (400 bước, 4 vòng 360°), `Camera_PitchIsClamped`, `Camera_UnobstructedKeepsFullDistance`, `Camera_FullRevolution_ReturnsToStartYaw` |
 | Bổ sung | `LowCeiling_StopsJumpWithoutClipping`; EditMode `ConfigTests` (giá trị mặc định và asset config hợp lệ, OrbitMath) |
 
@@ -60,9 +61,16 @@ Test PlayMode tự gọi `Tick(dt)` với bước 1/60 s nên kết quả không
 ### Lệnh dựng scene và build (Windows)
 ```powershell
 & $UNITY -batchmode -quit -projectPath . -executeMethod LacViet.EditorTools.M1SceneBuilder.BuildFromCommandLine -logFile Logs\scene.log
-& $UNITY -batchmode -quit -projectPath . -executeMethod LacViet.EditorTools.BuildScripts.BuildWebGL -logFile Logs\build_web.log
-& $UNITY -batchmode -quit -projectPath . -executeMethod LacViet.EditorTools.BuildScripts.BuildAndroid -logFile Logs\build_android.log
+& $UNITY -batchmode -quit -projectPath . -buildTarget WebGL -executeMethod LacViet.EditorTools.BuildScripts.BuildWebGL -logFile Logs\build_web.log
+& $UNITY -batchmode -quit -projectPath . -buildTarget Android -executeMethod LacViet.EditorTools.BuildScripts.BuildAndroid -logFile Logs\build_android.log
 ```
+Luôn truyền `-buildTarget` khớp với bản build: Unity lược shader theo build target đang active (BUG-002). `$UNITY` trên máy dev: `D:\Unity\Editors\6000.3.30f1\Editor\Unity.exe`.
+
+### Kiểm thử bản Web trên máy
+```powershell
+python -m http.server 8080 --bind 127.0.0.1 --directory Builds\Web
+```
+Mở http://127.0.0.1:8080/ trong Chrome. Kiểm tra: thấy sàn, tường, dốc và nhân vật màu xanh; nhãn nút có dấu (Nhảy, Né, Chạy); Console trình duyệt không có `GL_INVALID_OPERATION`.
 
 ## 4b. Ca kiểm thử Milestone 2
 | ID | Ca | Loại | Test tự động |
