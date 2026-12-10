@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5700a29b302bc349a2daf0db7a8ffbe, type: 3}
+  m_Name: W_QuatSat
+  m_EditorClassIdentifier: LacViet.Combat::LacViet.Combat.WeaponConfig
+  weaponId: quat_sat
+  displayName: "Qu\u1EA1t s\u1EAFt"
+  type: 6
+  combo:
+  - name: "Ph\u1EA9y 1"
+    damage: 8
+    windup: 0.22
+    active: 0.12
+    recovery: 0.26
+    range: 2
+    arcDegrees: 130
+    staminaCost: 6
+    hitStun: 0.4
+  - name: "Ph\u1EA9y 2"
+    damage: 9
+    windup: 0.22
+    active: 0.12
+    recovery: 0.26
+    range: 2
+    arcDegrees: 130
+    staminaCost: 6
+    hitStun: 0.4
+  - name: "G\u1EA1t"
+    damage: 10
+    windup: 0.25
+    active: 0.12
+    recovery: 0.3
+    range: 2
+    arcDegrees: 130
+    staminaCost: 7
+    hitStun: 0.45
+  - name: "Kh\xE9p qu\u1EA1t"
+    damage: 16
+    windup: 0.35
+    active: 0.14
+    recovery: 0.45
+    range: 2.1
+    arcDegrees: 60
+    staminaCost: 10
+    hitStun: 0.6
+  heavy:
+    name: "Phong qu\u1EA1t"
+    damage: 24
+    windup: 0.6
+    active: 0.2
+    recovery: 0.55
+    range: 2.2
+    arcDegrees: 140
+    staminaCost: 20
+    hitStun: 1
+  pickupPrefab: {fileID: 0}

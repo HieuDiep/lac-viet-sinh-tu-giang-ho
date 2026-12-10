@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5700a29b302bc349a2daf0db7a8ffbe, type: 3}
+  m_Name: W_TayKhong
+  m_EditorClassIdentifier: LacViet.Combat::LacViet.Combat.WeaponConfig
+  weaponId: tay_khong
+  displayName: "Tay kh\xF4ng"
+  type: 0
+  combo:
+  - name: "Quy\u1EC1n 1"
+    damage: 6
+    windup: 0.2
+    active: 0.1
+    recovery: 0.25
+    range: 1.4
+    arcDegrees: 90
+    staminaCost: 5
+    hitStun: 0.25
+  - name: "Quy\u1EC1n 2"
+    damage: 7
+    windup: 0.2
+    active: 0.1
+    recovery: 0.25
+    range: 1.4
+    arcDegrees: 90
+    staminaCost: 5
+    hitStun: 0.25
+  - name: "C\u01B0\u1EDBc 3"
+    damage: 10
+    windup: 0.3
+    active: 0.12
+    recovery: 0.4
+    range: 1.6
+    arcDegrees: 100
+    staminaCost: 8
+    hitStun: 0.4
+  heavy:
+    name: "Song ch\u01B0\u1EDFng"
+    damage: 16
+    windup: 0.5
+    active: 0.15
+    recovery: 0.5
+    range: 1.6
+    arcDegrees: 90
+    staminaCost: 15
+    hitStun: 0.5
+  pickupPrefab: {fileID: 0}

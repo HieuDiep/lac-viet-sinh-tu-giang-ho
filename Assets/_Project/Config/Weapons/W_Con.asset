@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5700a29b302bc349a2daf0db7a8ffbe, type: 3}
+  m_Name: W_Con
+  m_EditorClassIdentifier: LacViet.Combat::LacViet.Combat.WeaponConfig
+  weaponId: con
+  displayName: "C\xF4n"
+  type: 4
+  combo:
+  - name: "Qu\xE9t 1"
+    damage: 9
+    windup: 0.25
+    active: 0.14
+    recovery: 0.28
+    range: 2.7
+    arcDegrees: 160
+    staminaCost: 7
+    hitStun: 0.3
+  - name: "Qu\xE9t 2"
+    damage: 9
+    windup: 0.25
+    active: 0.14
+    recovery: 0.28
+    range: 2.7
+    arcDegrees: 160
+    staminaCost: 7
+    hitStun: 0.3
+  - name: "Ch\u1ECDc"
+    damage: 11
+    windup: 0.25
+    active: 0.12
+    recovery: 0.3
+    range: 2.9
+    arcDegrees: 50
+    staminaCost: 7
+    hitStun: 0.35
+  - name: "B\u1ED5 c\xF4n"
+    damage: 18
+    windup: 0.4
+    active: 0.16
+    recovery: 0.5
+    range: 2.7
+    arcDegrees: 90
+    staminaCost: 11
+    hitStun: 0.6
+  heavy:
+    name: "Phong ba c\xF4n"
+    damage: 28
+    windup: 0.65
+    active: 0.22
+    recovery: 0.6
+    range: 2.8
+    arcDegrees: 200
+    staminaCost: 22
+    hitStun: 0.8
+  pickupPrefab: {fileID: 0}
