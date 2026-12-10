@@ -34,7 +34,16 @@ Chủ sở hữu: director. Ghi theo phiên, mới nhất ở trên. Chỉ ghi �
 ### Chưa làm / còn mở
 - Review code (reviewer) cho T-005, T-006.
 - Chơi thử thủ công trên Web (bàn phím/chuột) và trên điện thoại Android.
-- Build Android: xem mục Android bên dưới nếu đã chạy trong phiên này.
+- Cài APK lên điện thoại Android thật: chưa làm vì không có máy nào cắm vào (`adb devices` trống).
+
+### Build Android (đo thật)
+| Hạng mục | Kết quả |
+|---|---|
+| Kết quả | Thành công, `Builds/Android/LacViet-M1.apk` (không commit, có trong `.gitignore`) |
+| Kích thước APK | 33,5 MB (ARM64, IL2CPP, release). BuildReport ghi 690,2 MB vì đó là tổng gồm file trung gian, không phải kích thước APK |
+| Thời gian | 2279 s cả phiên Unity (build 1838 s, gồm Gradle 9.3.1) trên máy 2 nhân |
+| Công cụ | JDK, SDK (build-tools 36.0.0), NDK đi kèm Unity 6000.3.30f1; không lỗi SDK/NDK |
+| Chạy trên thiết bị | **Chưa kiểm tra** |
 
 ## Phiên 2026-12-11 — Milestone 1: code điều khiển nhân vật (T-003 → T-008), nhánh `feature/T-005-m1-movement`
 

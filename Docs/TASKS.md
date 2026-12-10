@@ -20,7 +20,7 @@ Cột Vòng sửa: số vòng FIX đã dùng / tối đa 5.
 | T-007 | Input Actions: bàn phím/chuột + gamepad | gameplay | IN_TEST | 0/5 | Thủ công + test input giả lập. Code compile và chạy trên Web; chờ chủ dự án chơi thử bằng bàn phím/chuột |
 | T-008 | Điều khiển cảm ứng: joystick trái, vùng xoay camera, nút Nhảy/Né, safe area | mobile-ui | IN_TEST | 1/5 | Device Simulator 16:9 & 19.5:9; máy Android thật. Joystick và nút hiện đúng trên Web, nhãn có dấu (BUG-003 đã sửa); chưa thử trên máy Android thật |
 | T-009 | Nhân vật placeholder humanoid + Animator (Idle/Walk/Run/Jump/Fall/Dodge) | character | TODO | 0/5 | Không trạng thái kẹt; đăng ký `PLACEHOLDER` |
-| T-010 | Build Android thử nghiệm M1 | optimization | TODO | 0/5 | APK cài được, chạy được; ghi thiết bị; FPS chỉ ghi nếu đo |
+| T-010 | Build Android thử nghiệm M1 | optimization | IN_TEST | 0/5 | APK cài được, chạy được; ghi thiết bị; FPS chỉ ghi nếu đo. 2026-12-11: APK build thành công 33,5 MB (ARM64, IL2CPP); chưa cài lên máy thật |
 | T-012 | Thử build Web (WebGL2) scene M1: đo kích thước tải, thời gian tải, FPS trên Chrome desktop và Chrome Android | optimization | IN_PROGRESS | 1/5 | Số liệu đo thật ghi vào PROGRESS; làm cơ sở chốt ADR-008. Build Web chạy được: 16,3 MB, build 303 s (máy 2 nhân); FPS chưa đo |
 | T-011 | QA tổng M1 + review | qa, reviewer | TODO | 0/5 | Báo cáo PASS/FAIL đầy đủ |
 
