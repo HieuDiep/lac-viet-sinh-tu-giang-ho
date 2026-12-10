@@ -17,6 +17,35 @@ Trạng thái: `OPEN`, `IN_FIX`, `FIXED` (chờ retest), `VERIFIED`, `BLOCKED`, 
 - Vòng sửa: 0/5
 ```
 
+## Lỗi đã sửa (chờ chủ dự án xác nhận)
+
+### BUG-001: Test dốc 30° và cầu thang đo sai thời điểm
+- Nhiệm vụ: T-005 | Mức độ: MINOR (lỗi test, không phải lỗi game) | Trạng thái: VERIFIED | Người phát hiện: qa | Người sửa: gameplay
+- Môi trường: Unity 6000.3.30f1, PlayMode batchmode, Windows
+- Bước tái hiện: chạy `Slope30_IsClimbable_Slope50_IsNot` và `Stairs_0_3m_AreClimbable`.
+- Kết quả thực tế: y cuối = 0.04, test FAIL. Nhân vật đi 3.5 m/s trong 3–4 s (10–14 m), vượt quá đầu dốc (z≈9.9) và đỉnh cầu thang (z=4), rơi xuống sàn trước khi test đo.
+- Kết quả mong đợi: đo việc leo được lên đỉnh.
+- Cách sửa: đo độ cao lớn nhất đạt được trong lúc đi (giống nửa 50° của cùng test). Ngưỡng giữ nguyên (> 3 m, > 1.7 m), không nới lỏng.
+- Bằng chứng: `Logs/playmode.xml`, 16/16 qua.
+- Vòng sửa: 1/5
+
+### BUG-002: Bản Web không vẽ địa hình và nhân vật (chỉ thấy bầu trời)
+- Nhiệm vụ: T-012 | Mức độ: CRITICAL | Trạng thái: VERIFIED | Người phát hiện: qa | Người sửa: optimization
+- Môi trường: WebGL, Chrome (Claude browser pane), build 2026-12-11
+- Bước tái hiện: build Web bằng `BuildScripts.BuildWebGL` khi build target đang active là Windows, mở trang.
+- Kết quả thực tế: chỉ thấy skybox. Console: `GL_INVALID_OPERATION: glDrawElements: Mismatch between texture format and sampler type` cho mọi lệnh vẽ.
+- Nguyên nhân: Unity lược shader theo quality level của target đang active (Standalone → chỉ `PC_RPAsset`), nhưng WebGL chạy quality `Mobile` (`Mobile_RPAsset`), nên thiếu biến thể shader bóng đổ phù hợp.
+- Cách sửa: `BuildScripts.Build` chuyển active build target trước khi build. Lệnh batchmode truyền `-buildTarget WebGL`/`Android`. Log build mới ghi "2 URP assets included".
+- Bằng chứng: ảnh chụp trình duyệt thấy sàn, tường, dốc, nhân vật và bóng đổ; Console không còn lỗi GL.
+- Vòng sửa: 1/5
+
+### BUG-003: Nhãn nút mất dấu tiếng Việt ("Nhảy" hiện "Nhy", "Chạy" hiện "Chy")
+- Nhiệm vụ: T-008 | Mức độ: MINOR | Trạng thái: VERIFIED | Người phát hiện: qa | Người sửa: mobile-ui
+- Nguyên nhân: font dựng sẵn `LegacyRuntime.ttf` thiếu ký tự Latin Extended Additional; WebGL không dùng được font hệ điều hành.
+- Cách sửa: nhúng Inter Regular (SIL OFL 1.1, ASSET_REGISTER A-006) và dùng trong `M1SceneBuilder`.
+- Bằng chứng: ảnh chụp bản Web hiện "Nhảy", "Né", "Chạy".
+- Vòng sửa: 1/5
+
 ## Lỗi đang mở
 (Chưa có)
 

@@ -199,8 +199,14 @@ namespace LacViet.Tests
             yield return null;
             _w.Settle();
             _w.Input.Move = Vector2.up;
-            _w.StepSeconds(4f);
-            Assert.That(m.transform.position.y, Is.GreaterThan(3f), "30° ramp should be climbable");
+            // Track the highest point: after ~4 s of walking the player runs off the far end of the landing.
+            float maxClimbY = 0f;
+            for (int i = 0; i < Mathf.CeilToInt(4f / TestWorld.Dt); i++)
+            {
+                _w.Step(1);
+                maxClimbY = Mathf.Max(maxClimbY, m.transform.position.y);
+            }
+            Assert.That(maxClimbY, Is.GreaterThan(3f), "30° ramp should be climbable");
 
             m.Teleport(new Vector3(6f, 0.05f, -2f), 0f);
             _w.Settle();
@@ -228,8 +234,14 @@ namespace LacViet.Tests
             yield return null;
             _w.Settle();
             _w.Input.Move = Vector2.up;
-            _w.StepSeconds(3f);
-            Assert.That(m.transform.position.y, Is.GreaterThan(rise * 6f - 0.1f), "should reach the top step");
+            // Track the highest point: the player keeps walking and steps off the far side of the top step.
+            float maxY = 0f;
+            for (int i = 0; i < Mathf.CeilToInt(3f / TestWorld.Dt); i++)
+            {
+                _w.Step(1);
+                maxY = Mathf.Max(maxY, m.transform.position.y);
+            }
+            Assert.That(maxY, Is.GreaterThan(rise * 6f - 0.1f), "should reach the top step");
         }
 
         [UnityTest]
