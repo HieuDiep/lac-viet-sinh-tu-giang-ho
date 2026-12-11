@@ -2,6 +2,41 @@
 
 Chủ sở hữu: director. Ghi theo phiên, mới nhất ở trên. Chỉ ghi điều đã kiểm chứng; điều chưa kiểm chứng ghi rõ "chưa kiểm tra".
 
+## Phiên 2026-12-11 (đêm) — Nhân vật người chơi M1 mặc trang phục Việt, nhánh `feature/T-009-costume-player`
+
+### Đã làm
+- Nhánh tách từ `origin/feature/T-042-vietnamese-costumes` (đã chứa T-009).
+- `M1SceneBuilder.CharacterModelPath` đổi sang `Prefabs/Characters/VN_Male_VoSi.prefab`. Cùng bộ xương nên Animator, `PlayerAnimatorBridge` và kiếm đeo lưng (`spine_03`) giữ nguyên. Nhân vật đo 1,94 m, scale 0,930 về chiều cao 1,8 m của controller.
+- Code art/shader của T-042 biên dịch sạch, không cần sửa.
+- Máy chủ Web phục vụ bản sao `Builds/Web_live` (không bị build mới ghi đè), chạy tách khỏi phiên làm việc nên không tắt khi phiên kết thúc.
+
+### Kết quả kiểm thử (đo thật)
+| Bộ test | Kết quả | Bằng chứng |
+|---|---|---|
+| EditMode | 41/41 qua (35 cũ + 6 test trang phục T-042) | `Docs/Evidence/T-009/2026-12-11_costume_editmode.xml` |
+| PlayMode | 19/19 qua (gồm TC-M1-ANIM-01..03 với nhân vật mới) | `Docs/Evidence/T-009/2026-12-11_costume_playmode.xml` |
+| Build Web | Thành công, 20,5 MB, 1053 s | `Logs/build_web.log` (không commit) |
+| Chơi bản Web trên Chrome | Chạy, nhảy, quay mặt; áo giao lĩnh xanh, thắt lưng đỏ, khăn/búi tóc hiển thị đúng; Console không lỗi | `Docs/Evidence/T-009/30_web_costume_running.jpg`, `31_web_costume_jump_village.jpg`, `32_web_costume_closeup.png` |
+
+### Chưa làm
+- Nhân vật nữ `VN_Female_NuHiep` chưa dùng trong scene (dành cho bot/skin).
+- FPS chưa đo trên thiết bị thật; chưa build lại APK.
+
+## Phiên 2026-12-11 (tối) — T-042 trang phục Việt, nhánh `feature/T-042-vietnamese-costumes`
+
+### Đã làm
+- Công cụ `LacViet/Characters/Build Vietnamese Costumes` (`Assets/_Project/Art/Editor/Costumes/`): sinh trang phục skinned trên thân Quaternius từ `CostumeSpec`, gắn tóc búi `Hair_Buns`, lưu prefab `Assets/_Project/Prefabs/Characters/VN_Male_VoSi.prefab` (áo giao lĩnh chàm, khăn đóng) và `VN_Female_NuHiep.prefab` (áo tứ thân, yếm đỏ, khăn mỏ quạ). Một mesh + một material palette cho cả bộ trang phục.
+- Thêm 8 màu vải vào palette (hàng 5). Xóa `__pycache__` lỡ commit ở T-040.
+
+### Kết quả kiểm thử (đo thật trên máy dev, Unity 6000.3.30f1)
+- `CostumeBuilder.BuildFromCommandLine` exit 0, không lỗi biên dịch.
+- EditMode `LacViet.Art.Tests`: 19/19 PASS (`Docs/Evidence/T-042/editmode_art.xml`).
+- Ảnh Unity: `Docs/Evidence/T-042/unity_costumes_front.png`, `_back.png`, `_close.png`. 2 vòng sửa (lấy mẫu animation idle khi chụp ảnh).
+
+### Chưa làm / hạn chế
+- Prefab chưa thay nhân vật trong scene M1/M2 (việc của nhánh T-009/M2). Chưa build Android/Web với trang phục, chưa đo FPS.
+- Lỗi thẩm mỹ nhỏ: mép yếm hơi răng cưa, khăn nữ hơi thấp, vài tam giác lẻ ở cổ tay. Chưa có nón lá đội đầu và giáp vảy.
+
 ## Phiên 2026-12-11 (2) — M2 trên nhân vật có hoạt ảnh T-009 (T-027)
 
 - Gộp `feature/T-009-character-visuals` vào nhánh M2 (chỉ xung đột tài liệu). Người chơi và 3 bot dùng nhân vật Quaternius + `Fighter.controller` (combo kiếm A/B/C, đấm, đòn nặng, đỡ, phản đòn, trúng đòn, choáng, chết); vũ khí cầm tay phải; bỏ capsule và màu debug.

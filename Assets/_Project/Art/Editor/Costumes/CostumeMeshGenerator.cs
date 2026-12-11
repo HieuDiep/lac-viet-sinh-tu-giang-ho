@@ -1,0 +1,463 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace LacViet.Art.EditorTools
+{
+    /// <summary>
+    /// Builds a skinned Vietnamese costume (T-042) for a Quaternius base body, without any DCC tool:
+    ///  - shell pieces (quần, áo, giày, thắt lưng) copy body triangles chosen by dominant bone, pushed out
+    ///    along the normal and keeping the body's bone weights, so they deform exactly like the body;
+    ///  - a flared skirt cone (vạt áo / váy) weighted pelvis → thighs;
+    ///  - collar strips / yếm panel laid on the chest surface (áo giao lĩnh or áo tứ thân);
+    ///  - cuff rings and stacked head-wrap bands (khăn đóng / khăn mỏ quạ) rigid to their bone.
+    /// Every vertex samples one palette swatch, so the costume shares the palette material (1 draw call).
+    /// The body frame (up / wearer's left / forward) and the metre scale come from bind-pose bone
+    /// positions, so the generator does not depend on FBX axis conversion.
+    /// </summary>
+    public sealed class CostumeMeshGenerator
+    {
+        public sealed class Result
+        {
+            public Mesh Mesh;
+            public readonly Dictionary<string, int> PieceTriangles = new Dictionary<string, int>();
+        }
+
+        private static readonly HashSet<string> TunicBones = new HashSet<string>
+        {
+            "pelvis", "spine_01", "spine_02", "spine_03", "clavicle_l", "clavicle_r",
+            "upperarm_l", "upperarm_r", "lowerarm_l", "lowerarm_r",
+        };
+        private static readonly HashSet<string> PantsBones = new HashSet<string> { "pelvis", "thigh_l", "thigh_r", "calf_l", "calf_r" };
+        private static readonly HashSet<string> FeetBones = new HashSet<string> { "foot_l", "foot_r", "ball_l", "ball_r", "ball_leaf_l", "ball_leaf_r" };
+
+        public static readonly string[] RequiredBones =
+        {
+            "root", "pelvis", "spine_01", "spine_03", "neck_01", "Head", "upperarm_l", "upperarm_r",
+            "lowerarm_l", "lowerarm_r", "hand_l", "calf_l", "thigh_l", "thigh_r", "foot_l", "ball_leaf_l",
+        };
+
+        // ---- input
+        private readonly CostumeSpec spec;
+        private readonly Vector3[] bodyV;
+        private readonly Vector3[] bodyN;
+        private readonly int[] bodyT;
+        private readonly BoneWeight[] bodyW;
+        private readonly Matrix4x4[] bindposes;
+        private readonly Dictionary<string, int> boneIndex = new Dictionary<string, int>();
+        private readonly string[] dom;
+
+        // ---- body frame
+        private readonly Vector3 origin, up, right, fwd;
+        private readonly float k; // metres → mesh units
+        private readonly float waistH, hipH, kneeH, neckH, wristX;
+
+        // ---- output
+        private readonly List<Vector3> pos = new List<Vector3>();
+        private readonly List<Vector3> nor = new List<Vector3>();
+        private readonly List<Vector2> uv = new List<Vector2>();
+        private readonly List<BoneWeight> bw = new List<BoneWeight>();
+        private readonly Result result = new Result();
+
+        public CostumeMeshGenerator(Mesh body, string[] boneNames, CostumeSpec spec)
+        {
+            if (body == null) throw new ArgumentNullException(nameof(body));
+            if (spec == null) throw new ArgumentNullException(nameof(spec));
+            this.spec = spec;
+            bodyV = body.vertices;
+            bodyN = body.normals;
+            bodyT = body.triangles;
+            bodyW = body.boneWeights;
+            bindposes = body.bindposes;
+            if (bodyW.Length != bodyV.Length || bindposes.Length != boneNames.Length)
+                throw new InvalidOperationException("[LacViet.Art] Body mesh is not skinned or bones do not match bindposes.");
+            for (int i = 0; i < boneNames.Length; i++) boneIndex[boneNames[i]] = i;
+            foreach (string b in RequiredBones)
+                if (!boneIndex.ContainsKey(b)) throw new InvalidOperationException($"[LacViet.Art] Body is missing bone '{b}' (Quaternius UE-style skeleton expected).");
+
+            dom = new string[bodyV.Length];
+            for (int i = 0; i < bodyV.Length; i++) dom[i] = boneNames[Dominant(bodyW[i])];
+
+            origin = BonePos("root");
+            up = (BonePos("Head") - BonePos("pelvis")).normalized;
+            right = (BonePos("upperarm_l") - BonePos("upperarm_r")).normalized; // toward the wearer's left
+            Vector3 f = BonePos("ball_leaf_l") - BonePos("foot_l");
+            fwd = (f - Vector3.Dot(f, up) * up).normalized;
+            k = H(BonePos("Head")) / 1.6f;
+            waistH = H(BonePos("spine_01"));
+            hipH = H(BonePos("pelvis"));
+            kneeH = H(BonePos("calf_l"));
+            neckH = H(BonePos("neck_01"));
+            wristX = Mathf.Abs(X(BonePos("hand_l")));
+        }
+
+        public Result Build()
+        {
+            pos.Clear(); nor.Clear(); uv.Clear(); bw.Clear(); result.PieceTriangles.Clear();
+
+            Shell("Pants", i => PantsBones.Contains(dom[i]) && H(bodyV[i]) > 0.09f * k, 0.009f, spec.pants);
+            Shell("Shoes", i => FeetBones.Contains(dom[i]) || (dom[i].StartsWith("calf", StringComparison.Ordinal) && H(bodyV[i]) < 0.12f * k), 0.006f, spec.shoes);
+            Shell("Tunic", i => TunicBones.Contains(dom[i]) && H(bodyV[i]) > hipH - 0.08f * k, 0.016f, spec.cloth);
+            Collar();
+            Cuffs();
+            Skirt();
+            HeadWrap();
+
+            var mesh = new Mesh { name = spec.name + "_Costume" };
+            if (pos.Count > 65535) mesh.indexFormat = IndexFormat.UInt32;
+            mesh.SetVertices(pos);
+            mesh.SetNormals(nor);
+            mesh.SetUVs(0, uv);
+            mesh.boneWeights = bw.ToArray();
+            var tris = new int[pos.Count];
+            for (int i = 0; i < tris.Length; i++) tris[i] = i;
+            mesh.SetTriangles(tris, 0);
+            mesh.bindposes = bindposes;
+            mesh.RecalculateBounds();
+            result.Mesh = mesh;
+            return result;
+        }
+
+        // ------------------------------------------------------------------ frame helpers
+        private Vector3 BonePos(string name) => bindposes[boneIndex[name]].inverse.GetColumn(3);
+        private float H(Vector3 p) => Vector3.Dot(p - origin, up);
+        private float X(Vector3 p) => Vector3.Dot(p - origin, right);
+        private float F(Vector3 p) => Vector3.Dot(p - origin, fwd);
+        private Vector3 Frame(float x, float h, float f) => origin + right * x + up * h + fwd * f;
+
+        private static int Dominant(BoneWeight w)
+        {
+            int best = w.boneIndex0; float bw0 = w.weight0;
+            if (w.weight1 > bw0) { best = w.boneIndex1; bw0 = w.weight1; }
+            if (w.weight2 > bw0) { best = w.boneIndex2; bw0 = w.weight2; }
+            if (w.weight3 > bw0) { best = w.boneIndex3; }
+            return best;
+        }
+
+        private static float Smoothstep(float a, float b, float x)
+        {
+            float t = Mathf.Clamp01((x - a) / (b - a));
+            return t * t * (3f - 2f * t);
+        }
+
+        /// <summary>Builds a normalised BoneWeight with entries sorted by weight (Unity expects that order).</summary>
+        public static BoneWeight MakeWeight(int[] idx, float[] w)
+        {
+            var order = new List<int> { 0, 1, 2, 3 };
+            order.Sort((a, b) => w[b].CompareTo(w[a]));
+            float sum = 0f;
+            for (int i = 0; i < 4; i++) sum += Mathf.Max(0f, w[i]);
+            if (sum <= 0f) sum = 1f;
+            float W(int j) => Mathf.Max(0f, w[order[j]]) / sum;
+            return new BoneWeight
+            {
+                boneIndex0 = idx[order[0]], weight0 = W(0),
+                boneIndex1 = W(1) > 0f ? idx[order[1]] : 0, weight1 = W(1),
+                boneIndex2 = W(2) > 0f ? idx[order[2]] : 0, weight2 = W(2),
+                boneIndex3 = W(3) > 0f ? idx[order[3]] : 0, weight3 = W(3),
+            };
+        }
+
+        private BoneWeight Rigid(string bone) => new BoneWeight { boneIndex0 = boneIndex[bone], weight0 = 1f };
+
+        private void Count(string piece, int tris)
+        {
+            result.PieceTriangles.TryGetValue(piece, out int n);
+            result.PieceTriangles[piece] = n + tris;
+        }
+
+        /// <summary>Emits a flat triangle wound so its face normal agrees with <paramref name="outward"/>.</summary>
+        private void Tri(Vector3 a, Vector3 b, Vector3 c, Vector3 outward, string color, BoneWeight wa, BoneWeight wb, BoneWeight wc)
+        {
+            Vector3 n = Vector3.Cross(b - a, c - a);
+            if (n.sqrMagnitude < 1e-14f) return;
+            if (Vector3.Dot(n, outward) < 0f) { (b, c) = (c, b); (wb, wc) = (wc, wb); n = -n; }
+            n.Normalize();
+            Vector2 t = PaletteSwatches.UV(color);
+            pos.Add(a); pos.Add(b); pos.Add(c);
+            nor.Add(n); nor.Add(n); nor.Add(n);
+            uv.Add(t); uv.Add(t); uv.Add(t);
+            bw.Add(wa); bw.Add(wb); bw.Add(wc);
+        }
+
+        // ------------------------------------------------------------------ pieces
+        private void Shell(string piece, Func<int, bool> pred, float offset, string color)
+        {
+            Vector2 t = PaletteSwatches.UV(color);
+            int count = 0;
+            for (int i = 0; i + 2 < bodyT.Length; i += 3)
+            {
+                int a = bodyT[i], b = bodyT[i + 1], c = bodyT[i + 2];
+                if (!(pred(a) && pred(b) && pred(c))) continue;
+                foreach (int v in new[] { a, b, c })
+                {
+                    pos.Add(bodyV[v] + bodyN[v] * (offset * k));
+                    nor.Add(bodyN[v]);
+                    uv.Add(t);
+                    bw.Add(bodyW[v]);
+                }
+                count++;
+            }
+            Count(piece, count);
+        }
+
+        private List<int> tunicVerts;
+
+        /// <summary>Body vertex on the front surface nearest to (x, h), or -1.</summary>
+        private int Surface(float x, float h)
+        {
+            if (tunicVerts == null)
+            {
+                tunicVerts = new List<int>();
+                for (int i = 0; i < bodyV.Length; i++)
+                    if (TunicBones.Contains(dom[i]) || dom[i] == "neck_01") tunicVerts.Add(i);
+            }
+            float r2 = 0.03f * k * (0.03f * k), best = float.MinValue; int bi = -1;
+            foreach (int i in tunicVerts)
+            {
+                Vector3 p = bodyV[i];
+                float dx = X(p) - x, dh = H(p) - h;
+                if (dx * dx + dh * dh >= r2) continue;
+                float f = F(p);
+                if (f > best) { best = f; bi = i; }
+            }
+            return bi;
+        }
+
+        private struct SurfacePoint { public Vector3 P; public BoneWeight W; public bool Ok; }
+
+        private SurfacePoint OnSurface(Vector2 xh, float offset)
+        {
+            int i = Surface(xh.x, xh.y);
+            if (i < 0) return default;
+            return new SurfacePoint { P = Frame(xh.x, xh.y, F(bodyV[i]) + offset * k), W = bodyW[i], Ok = true };
+        }
+
+        /// <summary>Lays a grid between two rows of (x, h) points onto the chest surface.</summary>
+        private int Overlay(List<Vector2> rowA, List<Vector2> rowB, string color, float offset)
+        {
+            int n = 0;
+            var a = rowA.ConvertAll(p => OnSurface(p, offset));
+            var b = rowB.ConvertAll(p => OnSurface(p, offset));
+            for (int j = 0; j + 1 < a.Count; j++)
+            {
+                SurfacePoint p0 = a[j], p1 = a[j + 1], p2 = b[j + 1], p3 = b[j];
+                if (!(p0.Ok && p1.Ok && p2.Ok && p3.Ok)) continue;
+                Tri(p0.P, p3.P, p2.P, fwd, color, p0.W, p3.W, p2.W);
+                Tri(p0.P, p2.P, p1.P, fwd, color, p0.W, p2.W, p1.W);
+                n += 2;
+            }
+            return n;
+        }
+
+        private static void Strip(IList<Vector2> path, float width, int steps, List<Vector2> a, List<Vector2> b)
+        {
+            for (int s = 0; s <= steps; s++)
+            {
+                float t = (float)s / steps * (path.Count - 1);
+                int i = Mathf.Min(path.Count - 2, Mathf.FloorToInt(t));
+                float f = t - i;
+                Vector2 p = Vector2.Lerp(path[i], path[i + 1], f);
+                Vector2 d = (path[i + 1] - path[i]).normalized;
+                Vector2 n = new Vector2(-d.y, d.x) * (width * 0.5f);
+                a.Add(p + n); b.Add(p - n);
+            }
+        }
+
+        private void Collar()
+        {
+            const float offset = 0.03f;
+            int n = 0;
+            if (spec.openFront)
+            {
+                // áo tứ thân: two front panels meet at the waist; the yếm shows between them.
+                var top = new Vector2(0.075f * k, neckH - 0.015f * k);
+                var bottom = new Vector2(0.045f * k, waistH + 0.02f * k);
+                const int rows = 14, cols = 10;
+                List<Vector2> prev = null;
+                for (int s = 0; s <= rows; s++)
+                {
+                    float t = (float)s / rows;
+                    float h = Mathf.Lerp(top.y, bottom.y, t), xl = Mathf.Lerp(top.x, bottom.x, t);
+                    var row = new List<Vector2>();
+                    for (int j = 0; j <= cols; j++) row.Add(new Vector2(-xl + 2f * xl * j / cols, h));
+                    if (prev != null) n += Overlay(prev, row, spec.inner, offset);
+                    prev = row;
+                }
+                foreach (float side in new[] { 1f, -1f })
+                {
+                    var a = new List<Vector2>(); var b = new List<Vector2>();
+                    Strip(new[] { new Vector2(side * top.x, top.y), new Vector2(side * bottom.x, bottom.y) }, 0.034f * k, 10, a, b);
+                    n += Overlay(a, b, spec.trim, offset + 0.002f);
+                }
+            }
+            else
+            {
+                // áo giao lĩnh: collar runs round the neck then the right panel crosses to the wearer's right waist.
+                var path = new[]
+                {
+                    new Vector2(-0.065f * k, neckH - 0.005f * k), new Vector2(0f, neckH - 0.04f * k),
+                    new Vector2(0.07f * k, neckH - 0.035f * k), new Vector2(-0.13f * k, waistH - 0.01f * k),
+                };
+                var a = new List<Vector2>(); var b = new List<Vector2>();
+                Strip(path, 0.036f * k, 24, a, b);
+                n += Overlay(a, b, spec.trim, offset);
+            }
+            Count("Collar", n);
+        }
+
+        private void Cuffs()
+        {
+            int n = 0;
+            foreach (string side in new[] { "l", "r" })
+            {
+                float sgn = side == "l" ? 1f : -1f, xc = sgn * (wristX - 0.075f * k);
+                string bone = "lowerarm_" + side;
+                float cy = 0f, cf = 0f; int cnt = 0;
+                for (int i = 0; i < bodyV.Length; i++)
+                {
+                    if (dom[i] != bone || Mathf.Abs(X(bodyV[i]) - xc) > 0.01f * k) continue;
+                    cy += H(bodyV[i]); cf += F(bodyV[i]); cnt++;
+                }
+                if (cnt == 0) continue;
+                cy /= cnt; cf /= cnt;
+                float rad = 0f;
+                for (int i = 0; i < bodyV.Length; i++)
+                {
+                    if (dom[i] != bone || Mathf.Abs(X(bodyV[i]) - xc) > 0.01f * k) continue;
+                    rad = Mathf.Max(rad, new Vector2(H(bodyV[i]) - cy, F(bodyV[i]) - cf).magnitude);
+                }
+                BoneWeight w = Rigid(bone);
+                const int sides = 14;
+                Vector3 P(float dx, float ang, float r) => origin + right * (xc + dx) + up * (cy + Mathf.Cos(ang) * r) + fwd * (cf + Mathf.Sin(ang) * r);
+                for (int s = 0; s < sides; s++)
+                {
+                    float a0 = 2f * Mathf.PI * s / sides, a1 = 2f * Mathf.PI * (s + 1) / sides, am = (a0 + a1) * 0.5f;
+                    Vector3 o = up * Mathf.Cos(am) + fwd * Mathf.Sin(am);
+                    Vector3 q0 = P(-0.025f * k, a0, rad + 0.024f * k), q1 = P(-0.025f * k, a1, rad + 0.024f * k);
+                    Vector3 q2 = P(0.025f * k, a1, rad + 0.03f * k), q3 = P(0.025f * k, a0, rad + 0.03f * k);
+                    Tri(q0, q1, q2, o, spec.trim, w, w, w);
+                    Tri(q0, q2, q3, o, spec.trim, w, w, w);
+                    n += 2;
+                }
+            }
+            Count("Cuffs", n);
+        }
+
+        private void Skirt()
+        {
+            float band = hipH - 0.05f * k, rx = 0f, rf = 0f, cf = 0f; int cnt = 0;
+            for (int i = 0; i < bodyV.Length; i++)
+            {
+                if (!PantsBones.Contains(dom[i]) || Mathf.Abs(H(bodyV[i]) - band) > 0.02f * k) continue;
+                rx = Mathf.Max(rx, Mathf.Abs(X(bodyV[i]))); cf += F(bodyV[i]); cnt++;
+            }
+            cf /= Mathf.Max(cnt, 1);
+            for (int i = 0; i < bodyV.Length; i++)
+            {
+                if (!PantsBones.Contains(dom[i]) || Mathf.Abs(H(bodyV[i]) - band) > 0.02f * k) continue;
+                rf = Mathf.Max(rf, Mathf.Abs(F(bodyV[i]) - cf));
+            }
+            rx += 0.045f * k; rf += 0.08f * k;
+
+            float topH = waistH - 0.02f * k, hemH = spec.ankleHem ? 0.14f * k : kneeH - 0.06f * k;
+            // ring 0→1 is the belt (thắt lưng), the last ring is the hem trim.
+            var heights = new List<float> { topH, topH - 0.07f * k };
+            const int body = 6;
+            for (int r = 1; r <= body; r++) heights.Add(Mathf.Lerp(topH - 0.07f * k, hemH, (float)r / body));
+            const int sides = 24;
+            int pelvis = boneIndex["pelvis"], tl = boneIndex["thigh_l"], tr = boneIndex["thigh_r"];
+            var ring = new Vector3[heights.Count, sides];
+            var outward = new Vector3[sides];
+            var weights = new BoneWeight[heights.Count, sides];
+            for (int r = 0; r < heights.Count; r++)
+            {
+                float t = (topH - heights[r]) / (topH - hemH);
+                float flare = 1f + (spec.flare - 1f) * Mathf.Pow(t, 1.3f);
+                float legW = Mathf.Min(0.85f, t * 1.1f);
+                for (int s = 0; s < sides; s++)
+                {
+                    float a = 2f * Mathf.PI * s / sides;
+                    ring[r, s] = Frame(Mathf.Cos(a) * rx * flare, heights[r], cf + Mathf.Sin(a) * rf * flare);
+                    outward[s] = right * Mathf.Cos(a) + fwd * Mathf.Sin(a);
+                    float wl = Smoothstep(-0.5f, 0.5f, Mathf.Cos(a));
+                    weights[r, s] = MakeWeight(new[] { pelvis, tl, tr, pelvis }, new[] { 1f - legW, legW * wl, legW * (1f - wl), 0f });
+                }
+            }
+            int n = 0;
+            for (int r = 0; r + 1 < heights.Count; r++)
+            {
+                string col = r == 0 ? spec.belt : r == heights.Count - 2 ? spec.trim : spec.skirt;
+                for (int s = 0; s < sides; s++)
+                {
+                    int s2 = (s + 1) % sides;
+                    Vector3 o = (outward[s] + outward[s2]).normalized;
+                    Vector3 a = ring[r, s], b = ring[r, s2], c = ring[r + 1, s2], d = ring[r + 1, s];
+                    BoneWeight wa = weights[r, s], wb = weights[r, s2], wc = weights[r + 1, s2], wd = weights[r + 1, s];
+                    // outside and inside faces, so the skirt never looks hollow from a low camera
+                    Tri(a, d, c, o, col, wa, wd, wc); Tri(a, c, b, o, col, wa, wc, wb);
+                    if (r > 0) { Tri(a, d, c, -o, col, wa, wd, wc); Tri(a, c, b, -o, col, wa, wc, wb); n += 2; }
+                    n += 2;
+                }
+            }
+            Count("Skirt", n);
+        }
+
+        private void HeadWrap()
+        {
+            float foreH = H(BonePos("Head")) + spec.wrapHeight * k;
+            float cx = 0f, cfh = 0f; int cnt = 0;
+            float tol = 0.012f * k;
+            for (int pass = 0; pass < 2 && cnt == 0; pass++, tol *= 3f)
+                for (int i = 0; i < bodyV.Length; i++)
+                {
+                    if (dom[i] != "Head" || Mathf.Abs(H(bodyV[i]) - foreH) > tol) continue;
+                    cx += X(bodyV[i]); cfh += F(bodyV[i]); cnt++;
+                }
+            if (cnt == 0) { Count("HeadWrap", 0); return; }
+            tol /= 3f;
+            cx /= cnt; cfh /= cnt;
+            float r = 0f;
+            for (int i = 0; i < bodyV.Length; i++)
+            {
+                if (dom[i] != "Head" || Mathf.Abs(H(bodyV[i]) - foreH) > tol) continue;
+                r = Mathf.Max(r, new Vector2(X(bodyV[i]) - cx, F(bodyV[i]) - cfh).magnitude);
+            }
+            r += 0.012f * k;
+            BoneWeight w = Rigid("Head");
+            Vector3 P(float h, float ang, float rad) => Frame(cx + Mathf.Cos(ang) * rad, h, cfh + Mathf.Sin(ang) * rad);
+            Vector3 centre = Frame(cx, foreH, cfh);
+            const int sides = 20;
+            int n = 0;
+            foreach (CostumeSpec.WrapBand band in spec.wrapBands)
+            {
+                for (int s = 0; s < sides; s++)
+                {
+                    float a0 = 2f * Mathf.PI * s / sides, a1 = 2f * Mathf.PI * (s + 1) / sides;
+                    Vector3 A = P(foreH + band.bottom * k, a0, r * band.bottomScale), B = P(foreH + band.bottom * k, a1, r * band.bottomScale);
+                    Vector3 C = P(foreH + band.top * k, a1, r * band.topScale), D = P(foreH + band.top * k, a0, r * band.topScale);
+                    Vector3 o = ((A + B + C + D) * 0.25f - centre).normalized;
+                    Tri(A, C, B, o, band.color, w, w, w);
+                    Tri(A, D, C, o, band.color, w, w, w);
+                    n += 2;
+                }
+            }
+            if (spec.beak && spec.wrapBands.Length > 0)
+            {
+                // khăn mỏ quạ: pointed fold at the front, double-sided
+                float top = foreH + spec.wrapBands[spec.wrapBands.Length - 1].top * k;
+                const float front = Mathf.PI / 2f;
+                Vector3 L = P(top - 0.02f * k, front - 0.5f, r * 1.02f), R = P(top - 0.02f * k, front + 0.5f, r * 1.02f);
+                Vector3 tip = P(top + 0.07f * k, front, r * 1.15f), bas = P(top - 0.045f * k, front, r * 1.06f);
+                foreach (Vector3 o in new[] { fwd, -fwd })
+                {
+                    Tri(L, tip, bas, o, spec.wrapColor, w, w, w);
+                    Tri(bas, tip, R, o, spec.wrapColor, w, w, w);
+                    n += 2;
+                }
+            }
+            Count("HeadWrap", n);
+        }
+    }
+}
