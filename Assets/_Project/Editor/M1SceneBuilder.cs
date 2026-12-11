@@ -29,6 +29,7 @@ namespace LacViet.EditorTools
         public const string AnimationConfigPath = ConfigDir + "/PlayerAnimation.asset";
         public const string CharacterModelPath = ArtPaths.CharacterModels + "Superhero_Male_FullBody.fbx";
         public const string SwordPath = ArtPaths.Weapons + "FBX/Sword.fbx";
+        private const float ModelYawOffset = 180f;
         private const float SwordLengthMeters = 0.95f; // visual only; weapon stats live in M2 combat configs
         // Stylized (LacViet/StylizedLit) materials for the test geometry; colours only, no textures.
         private const string MaterialDir = "Assets/_Project/Art/Materials/M1";
@@ -78,6 +79,9 @@ namespace LacViet.EditorTools
             BuildLighting();
             var arena = new GameObject("Arena").transform;
             BuildArena(arena, matGround, matWall, matRamp, matProp);
+            M1WallDressing.Dress(arena,
+                LoadOrCreateMaterial("M1_RoofTile", new Color32(0x9c, 0x4a, 0x2e, 0xff)),
+                LoadOrCreateMaterial("M1_Stone", new Color32(0x6e, 0x6a, 0x62, 0xff)));
             M1SceneDressing.Dress(arena, matGround);
 
             GameObject touchRoot = BuildTouchUi(inputCfg, out TouchControls touchControls);
@@ -280,7 +284,8 @@ namespace LacViet.EditorTools
             var model = (GameObject)PrefabUtility.InstantiatePrefab(prefab, player);
             model.name = "Character";
             model.transform.localPosition = Vector3.zero;
-            model.transform.localRotation = Quaternion.identity;
+            // The Quaternius FBX faces -Z; turn it so the character looks where the motor moves (+Z).
+            model.transform.localRotation = Quaternion.Euler(0f, ModelYawOffset, 0f);
             model.transform.localScale = Vector3.one;
 
             var renderers = model.GetComponentsInChildren<Renderer>();
@@ -308,32 +313,54 @@ namespace LacViet.EditorTools
             return animator;
         }
 
+        /// <summary>
+        /// Sword sheathed diagonally across the back (hilt over the right shoulder). The M1 clips are unarmed
+        /// locomotion, so a sword in the fist swings through the body; M2 draws it into hand_r with sword clips.
+        /// </summary>
         private static void AttachSword(GameObject model)
         {
-            Transform hand = model.GetComponentsInChildren<Transform>()
-                .FirstOrDefault(t => t.name.ToLowerInvariant() is "hand_r" or "hand.r" or "righthand");
+            Transform[] bones = model.GetComponentsInChildren<Transform>();
+            Transform back = bones.FirstOrDefault(t => t.name.ToLowerInvariant() is "spine_03" or "chest" or "spine.003")
+                             ?? bones.FirstOrDefault(t => t.name.ToLowerInvariant().StartsWith("spine"));
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(SwordPath);
-            if (hand == null || prefab == null)
+            if (back == null || prefab == null)
             {
-                Debug.LogWarning("[M1SceneBuilder] hand_r bone or sword missing; character stays unarmed.");
+                Debug.LogWarning("[M1SceneBuilder] spine bone or sword missing; character stays unarmed.");
                 return;
             }
-            var sword = (GameObject)PrefabUtility.InstantiatePrefab(prefab, hand);
-            sword.name = "Sword";
-            sword.transform.localPosition = Vector3.zero;
-            sword.transform.localRotation = Quaternion.identity;
+            var sword = (GameObject)PrefabUtility.InstantiatePrefab(prefab, back);
+            sword.name = "Sword_Sheathed";
             foreach (var c in sword.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c);
 
-            // The hand bone carries the FBX unit scale, so normalise the blade to a real one-handed length.
+            var mf = sword.GetComponentInChildren<MeshFilter>();
             var rs = sword.GetComponentsInChildren<Renderer>();
-            if (rs.Length > 0)
-            {
-                Bounds b = rs[0].bounds;
-                foreach (var r in rs) b.Encapsulate(r.bounds);
-                float longest = Mathf.Max(b.size.x, Mathf.Max(b.size.y, b.size.z));
-                if (longest > 1e-3f) sword.transform.localScale *= SwordLengthMeters / longest;
-                Debug.Log($"[M1SceneBuilder] Sword length {longest:F2} m -> {SwordLengthMeters} m");
-            }
+            if (mf == null || mf.sharedMesh == null || rs.Length == 0) return;
+
+            // Scale the blade to a real one-handed length (the bone carries the FBX unit scale).
+            Bounds wb = WorldBounds(rs);
+            float longest = Mathf.Max(wb.size.x, Mathf.Max(wb.size.y, wb.size.z));
+            if (longest > 1e-3f) sword.transform.localScale *= SwordLengthMeters / longest;
+
+            // Align the mesh's long axis with a diagonal across the back, hilt (mesh +axis end) up-right.
+            Vector3 ext = mf.sharedMesh.bounds.extents;
+            Vector3 axis = ext.x >= ext.y && ext.x >= ext.z ? Vector3.right : ext.y >= ext.z ? Vector3.up : Vector3.forward;
+            Vector3 current = mf.transform.TransformDirection(axis).normalized;
+            Transform root = model.transform.parent != null ? model.transform.parent : model.transform; // player axes
+            Vector3 target = (root.up * 0.85f + root.right * 0.5f).normalized;
+            sword.transform.rotation = Quaternion.FromToRotation(current, target) * sword.transform.rotation;
+
+            // Centre it just behind the shoulder blades.
+            wb = WorldBounds(rs);
+            Vector3 anchor = back.position - root.forward * 0.2f + root.up * 0.05f;
+            sword.transform.position += anchor - wb.center;
+            Debug.Log($"[M1SceneBuilder] Sword sheathed on {back.name}, length {longest:F2} m -> {SwordLengthMeters} m");
+        }
+
+        private static Bounds WorldBounds(Renderer[] rs)
+        {
+            Bounds b = rs[0].bounds;
+            foreach (var r in rs) b.Encapsulate(r.bounds);
+            return b;
         }
 
         // ---------- Touch UI ----------

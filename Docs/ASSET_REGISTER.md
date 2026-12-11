@@ -23,12 +23,17 @@ Quy tắc:
 ## Built-in Unity, font và placeholder của scene test M1
 | ID | Tên asset | Loại | Nguồn (URL) | Tác giả | Giấy phép | Chi phí | Đường dẫn trong dự án | Trạng thái | Ghi chú |
 |---|---|---|---|---|---|---|---|---|---|
-| U-001 | Thân nhân vật dạng capsule + khối chỉ hướng | Mesh primitive | Unity built-in | Unity | Đi kèm Unity Editor | 0 | Tạo trong scene bởi `M1SceneBuilder` (`PH_Body`, `PH_Facing`) | PLACEHOLDER | Thay bằng nhân vật humanoid ở T-009 |
+| U-001 | Thân nhân vật dạng capsule + khối chỉ hướng | Mesh primitive | Unity built-in | Unity | Đi kèm Unity Editor | 0 | Không còn dùng trong scene M1 | REPLACED | Đã thay bằng nhân vật Quaternius (A-003) ở T-009; collider capsule của CharacterController vẫn giữ |
 | U-002 | Vật liệu màu trơn `PH_*.mat` | Material | Studio tự tạo (code) | Studio | Nội bộ | 0 | `Assets/_Project/Art/Placeholder/Materials/` | PLACEHOLDER | Màu khối cho scene test; thay theo ART_STYLE ở M3 |
 | U-003 | Hình tròn UI `UI/Skin/Knob.psd` (joystick, nút) | Sprite | Unity built-in extra resources | Unity | Đi kèm Unity Editor | 0 | Tham chiếu trong scene, không copy file | PLACEHOLDER | Thay bằng bộ icon UI riêng |
 | U-004 | Font `LegacyRuntime.ttf` | Font | Unity built-in | Unity | Đi kèm Unity Editor | 0 | Chỉ còn làm dự phòng trong `M1SceneBuilder` | PLACEHOLDER | Thiếu dấu tiếng Việt (BUG-003), đã thay bằng U-006 |
 | U-006 | Font Inter Regular | Font | https://github.com/rsms/inter (bản đi kèm Unity Editor 6000.3.30f1, thư mục `Editor/Data/Resources/Fonts`) | The Inter project authors (2019) | SIL Open Font License 1.1 (được dùng thương mại và nhúng vào game) | 0 | `Assets/_Project/Art/Fonts/Inter-Regular.ttf` | FINAL | Đủ dấu tiếng Việt. Trước phát hành phải đưa toàn văn OFL 1.1 và dòng bản quyền vào màn hình Credits |
 | U-005 | Khối dựng scene test (sàn, tường, dốc, bậc, đường hầm) | Mesh primitive | Unity built-in | Unity | Đi kèm Unity Editor | 0 | `Scenes/Test/M1_Movement.unity` | PLACEHOLDER | Chỉ dùng cho scene kiểm thử, không dùng làm đồ họa chính thức |
+| U-007 | Vật liệu M1 `M1_RammedEarth`, `M1_Wood`, `M1_Terracotta`, `M1_RoofTile`, `M1_Stone`, `M1_Wall_DaOng` | Material (shader StylizedLit S-006) | Studio tự tạo (code `M1SceneBuilder`, `M1WallDressing`) | LẠC VIỆT studio | Độc quyền dự án | 0 | `Assets/_Project/Art/Materials/M1/` | IN_USE | Thay cho `PH_*.mat` trên tường và khối test |
+| U-008 | Texture tường đá ong `Wall_DaOng.png` 256² | Texture | Sinh bằng code `M1WallDressing.GenerateTexture` | LẠC VIỆT studio | Độc quyền dự án | 0 | `Assets/_Project/Art/Generated/M1/` | IN_USE | Viên đá ong so le, mạch vữa |
+| U-009 | Animator `Player.controller` | AnimatorController | Sinh bằng code `PlayerAnimatorBuilder` từ clip A-001 | LẠC VIỆT studio | Độc quyền dự án (clip CC0) | 0 | `Assets/_Project/Animations/Player.controller` | IN_USE | Tham số Speed/IsGrounded/VerticalSpeed/Jump/Dodge |
+| U-010 | Nhân vật Superhero_Male_FullBody (thân trần) + kiếm Sword | Mô hình | A-003, A-005 | Quaternius | CC0 | 0 | Trong scene `M1_Movement` | PLACEHOLDER | Chưa có trang phục Việt: thay ở T-042 |
+
 ## Studio tự tạo (tạo bằng code `Tools/artgen`, thuộc sở hữu dự án)
 | ID | Tên asset | Loại | Nguồn | Tác giả | Giấy phép | Chi phí | Đường dẫn trong dự án | Trạng thái | Ghi chú |
 |---|---|---|---|---|---|---|---|---|---|

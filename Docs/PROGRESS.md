@@ -2,6 +2,33 @@
 
 Chủ sở hữu: director. Ghi theo phiên, mới nhất ở trên. Chỉ ghi điều đã kiểm chứng; điều chưa kiểm chứng ghi rõ "chưa kiểm tra".
 
+## Phiên 2026-12-11 (khuya) — T-009/T-044 nhân vật có hoạt ảnh và cảnh làng Việt, nhánh `feature/T-009-character-visuals`
+
+Lý do: chủ dự án xem ảnh bản M1 (capsule xanh, khối trơn) và nhận xét "đây mà là game à".
+
+### Đã làm
+- Ghép nhánh art (`claude/project-thread-yk0g8s`) vào nhánh mới tách từ `feature/T-005-m1-movement`. Sửa lỗi biên dịch code art (BUG-004), chạy `ArtSetup` dựng vật liệu, hậu kỳ và scene ArtShowcase.
+- `PlayerAnimatorBridge` + `CharacterAnimationConfig` (ScriptableObject): đọc vận tốc, trạng thái chạm đất, sự kiện Nhảy/Né từ `CharacterMotor` và đẩy vào Animator.
+- `PlayerAnimatorBuilder` sinh `Animations/Player.controller`: blend tree đứng/đi/chạy/chạy nhanh theo tốc độ thật trong `MovementConfig`, nhảy bắt đầu/rơi/tiếp đất, lộn né co giãn theo thời gian né.
+- `M1SceneBuilder`: thay capsule bằng nhân vật Quaternius cao 1,8 m (xoay đúng hướng chạy), kiếm đeo sau lưng, vật liệu StylizedLit, trời gradient, sương xa, hậu kỳ mobile.
+- `M1SceneDressing`: đảo giữa vịnh, nước, 11 núi đá vôi, rặng tre bao quanh, nhà ba gian, đình, cổng làng, giếng, chum, trống đồng, cỏ hoa bụi đá. Nhà, đá, bụi, khóm tre trong sân có collider. `M1WallDressing`: tường đá ong có bệ đá, mái ngói (collider tường giữ nguyên).
+- Khu test dốc/bậc/hầm ở giữa giữ nguyên để các test di chuyển không đổi.
+- Sửa BUG-005 sau khi xem ảnh render (kiếm 5 m, nhân vật chạy lùi, núi đá lơ lửng, tường trơn).
+
+### Kết quả kiểm thử (đo thật)
+| Bộ test | Kết quả | Bằng chứng |
+|---|---|---|
+| EditMode | 35/35 qua (22 cũ + 13 test art) | `Logs/editmode.xml` |
+| PlayMode | 19/19 qua (16 cũ + 3 test hoạt ảnh TC-M1-ANIM-01..03) | `Logs/playmode.xml` |
+| Build Web | Thành công, 20,2 MB, 900 s | `Logs/build_web.log` (không commit) |
+| Chạy bản Web trên Chrome | Nhân vật có hoạt ảnh, shader stylized hiển thị đúng, Console không lỗi | `Docs/Evidence/T-009/20_web_chrome_idle.jpg` và các ảnh `2x_web_*` |
+| Ảnh render từ camera game | 6 ảnh 1600×900 | `Docs/Evidence/T-009/10_…15_*.png` |
+
+### Chưa làm / hạn chế
+- Nhân vật là thân trần, chưa có trang phục Việt (T-042).
+- Khu test giữa sân vẫn là khối trơn (đã đổi vật liệu, chưa thay mô hình).
+- FPS chưa đo trên thiết bị thật. Chưa build lại APK Android cho T-009.
+
 ## Phiên 2026-12-11 (tối) — Biên dịch, test và build Web M1, nhánh `feature/T-005-m1-movement`
 
 ### Môi trường (đã kiểm tra thật trên máy dev)

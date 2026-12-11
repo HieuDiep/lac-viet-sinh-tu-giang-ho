@@ -16,6 +16,8 @@ namespace LacViet.EditorTools
     {
         private const float WallInner = 39.4f;   // perimeter walls are 1 m thick, centred on ±40
         private const float WaterLevel = -0.3f;
+        private const float KarstSinkFraction = 0.25f; // undercut bases look like floating eggs if shown
+        private const float KarstSink = 4f;      // metres of each karst tower below the water line
 
         // Areas the movement tests and camera tests use; nothing is placed over them.
         private static readonly Rect[] Keepout =
@@ -128,7 +130,13 @@ namespace LacViet.EditorTools
                 ("Karst_Tower_B", new Vector3(240f, WaterLevel, 200f), 10f, 1.5f),
             };
             foreach (var k in karsts)
-                Place(g, ArtPaths.Generated + $"Nature/{k.name}.obj", k.pos, k.rot, k.scale);
+            {
+                GameObject go = Place(g, ArtPaths.Generated + $"Nature/{k.name}.obj", k.pos, k.rot, k.scale);
+                if (go == null) continue;
+                // Model pivots are not at the base: sink every tower so it rises out of the seabed.
+                Bounds b = WorldBounds(go);
+                go.transform.position += Vector3.up * (WaterLevel - KarstSink - KarstSinkFraction * b.size.y - b.min.y);
+            }
         }
 
         private static void ScatterFoliage(Transform root)

@@ -72,6 +72,14 @@ namespace LacViet.Tests
             float speed = _animator.GetFloat("Speed");
             Assert.That(speed, Is.GreaterThan(_motor.Config.walkSpeed), $"sprint should blend past jog, Speed={speed}");
             Assert.IsTrue(_animator.GetBool("IsGrounded"));
+
+            // The model must face the way it runs (the Quaternius FBX faces -Z and needs a 180° turn).
+            Vector3 body = _animator.bodyRotation * Vector3.forward;
+            body.y = 0f;
+            Vector3 moving = _motor.Velocity;
+            moving.y = 0f;
+            Assert.That(Vector3.Dot(body.normalized, moving.normalized), Is.GreaterThan(0.7f),
+                $"character body faces {body}, but runs towards {moving}");
         }
 
         [UnityTest] // TC-M1-ANIM-02
