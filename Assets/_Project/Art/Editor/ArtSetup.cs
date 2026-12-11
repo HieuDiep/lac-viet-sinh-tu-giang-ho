@@ -57,13 +57,11 @@ namespace LacViet.Art.EditorTools
 
             Material paletteMat = GetOrCreateMaterial(ArtPaths.PaletteMaterial, lit);
             paletteMat.SetTexture("_BaseMap", palette);
-            paletteMat.enableGPUInstancing = true;
 
             Material windMat = GetOrCreateMaterial(ArtPaths.PaletteWindMaterial, lit);
             windMat.SetTexture("_BaseMap", palette);
             windMat.SetFloat("_WindStrength", 0.35f);
             windMat.SetFloat("_WindHeight", 10f);
-            windMat.enableGPUInstancing = true;
 
             Material ground = GetOrCreateMaterial(ArtPaths.GroundMaterial, lit);
             ground.SetColor("_BaseColor", new Color32(0x7a, 0xa6, 0x4a, 0xff));
@@ -119,7 +117,6 @@ namespace LacViet.Art.EditorTools
                             m.SetFloat("_WindHeight", n.Contains("grass") || n.Contains("flower") ? 1f : 6f);
                             m.renderQueue = (int)RenderQueue.AlphaTest;
                         }
-                        m.enableGPUInstancing = true;
                         AssetDatabase.CreateAsset(m, matPath);
                     }
                     return m;
