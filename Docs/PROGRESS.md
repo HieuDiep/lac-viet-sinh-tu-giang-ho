@@ -2,6 +2,21 @@
 
 Chủ sở hữu: director. Ghi theo phiên, mới nhất ở trên. Chỉ ghi điều đã kiểm chứng; điều chưa kiểm chứng ghi rõ "chưa kiểm tra".
 
+## Phiên 2026-12-11 (tối) — T-042 trang phục Việt, nhánh `feature/T-042-vietnamese-costumes`
+
+### Đã làm
+- Công cụ `LacViet/Characters/Build Vietnamese Costumes` (`Assets/_Project/Art/Editor/Costumes/`): sinh trang phục skinned trên thân Quaternius từ `CostumeSpec`, gắn tóc búi `Hair_Buns`, lưu prefab `Assets/_Project/Prefabs/Characters/VN_Male_VoSi.prefab` (áo giao lĩnh chàm, khăn đóng) và `VN_Female_NuHiep.prefab` (áo tứ thân, yếm đỏ, khăn mỏ quạ). Một mesh + một material palette cho cả bộ trang phục.
+- Thêm 8 màu vải vào palette (hàng 5). Xóa `__pycache__` lỡ commit ở T-040.
+
+### Kết quả kiểm thử (đo thật trên máy dev, Unity 6000.3.30f1)
+- `CostumeBuilder.BuildFromCommandLine` exit 0, không lỗi biên dịch.
+- EditMode `LacViet.Art.Tests`: 19/19 PASS (`Docs/Evidence/T-042/editmode_art.xml`).
+- Ảnh Unity: `Docs/Evidence/T-042/unity_costumes_front.png`, `_back.png`, `_close.png`. 2 vòng sửa (lấy mẫu animation idle khi chụp ảnh).
+
+### Chưa làm / hạn chế
+- Prefab chưa thay nhân vật trong scene M1/M2 (việc của nhánh T-009/M2). Chưa build Android/Web với trang phục, chưa đo FPS.
+- Lỗi thẩm mỹ nhỏ: mép yếm hơi răng cưa, khăn nữ hơi thấp, vài tam giác lẻ ở cổ tay. Chưa có nón lá đội đầu và giáp vảy.
+
 ## Phiên 2026-12-11 (khuya) — T-009/T-044 nhân vật có hoạt ảnh và cảnh làng Việt, nhánh `feature/T-009-character-visuals`
 
 Lý do: chủ dự án xem ảnh bản M1 (capsule xanh, khối trơn) và nhận xét "đây mà là game à".
