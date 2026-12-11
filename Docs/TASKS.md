@@ -40,6 +40,7 @@ Cột Vòng sửa: số vòng FIX đã dùng / tối đa 5.
 | T-028 | Bot dùng NavMesh khi có bản đồ M3 (hiện lái thẳng + dò vật cản) | bot | TODO | 0/5 | Bot đi từ làng ra bến không kẹt |
 | T-029 | Layer `Character`, gán `hurtboxMask`/`obstacleMask` (giảm truy vấn vật lý) | architect | TODO | 0/5 | Profiler: số collider mỗi truy vấn giảm |
 | T-030 | QA M2: compile Unity, chạy EditMode + PlayMode, chơi thử TC-M2-21→24, review lại | qa, reviewer | IN_TEST (test tự động xong, còn chơi thử) | 5/5 | `Logs/*.xml` + báo cáo |
+| T-050 | Bản chơi thử trên điện thoại: scene M2 có nhiệm vụ (hạ gục 3 cao thủ → CHIẾN THẮNG, ngã → THẤT BẠI, nút Chơi lại), HUD máu; APK Android + Web trên GitHub Pages | gameplay + mobile-ui | IN_PROGRESS | 0/5 | `ArenaMatchRules` 5 EditMode test (chạy logic ngoài Unity 61/61), PlayMode `ArenaMatchPlayModeTests` TC-M2-30/31; APK cài được; link Pages mở được trên trình duyệt điện thoại |
 
 > Ghi chú 2026-12-10: toàn bộ code M2 **chưa được Unity biên dịch**. Đã kiểm tra kiểu bằng mono (C# 7.2) với thư viện tham chiếu Unity 2021.3 + stub Input System/UI/Editor: 0 lỗi. Logic thuần đã chạy 55 test ngoài Unity (xem PROGRESS). Không task nào DONE cho tới khi có kết quả Unity Test Runner.
 

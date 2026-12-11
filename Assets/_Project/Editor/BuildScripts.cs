@@ -43,7 +43,7 @@ namespace LacViet.EditorTools
         public static void BuildAndroid()
         {
             EditorUserBuildSettings.buildAppBundle = false;
-            Build(BuildTarget.Android, "Builds/Android/LacViet-M1.apk");
+            Build(BuildTarget.Android, "Builds/Android/LacViet.apk");
         }
 
         [MenuItem("LacViet/Build/Windows (smoke test)")]

@@ -19,6 +19,7 @@ mcs -langversion:7.2 -target:library -out:UnityEngine.dll "$ROOT/Tools/LogicTest
 echo 'public static class Program { public static int Main(string[] a) => new NUnitLite.AutoRun(typeof(Program).Assembly).Execute(a); }' > Main.cs
 mcs -langversion:7.2 -nowarn:0649,0414,0169 -out:LogicTests.exe -r:UnityEngine.dll -r:nunit.framework.dll -r:nunitlite.dll \
   "$S"/Core/*.cs "$S"/Combat/Config/*.cs "$S"/Combat/Logic/*.cs "$S/Weapons/WeaponInventory.cs" \
-  "$S/AI/BotConfig.cs" "$S/AI/BotBrain.cs" "$T"/Combat/EditMode/*.cs "$T"/AI/EditMode/*.cs Main.cs
+  "$S/AI/BotConfig.cs" "$S/AI/BotBrain.cs" "$S/Gameplay/ArenaMatchRules.cs" \
+  "$T"/Combat/EditMode/*.cs "$T"/AI/EditMode/*.cs "$T"/Gameplay/EditMode/*.cs Main.cs
 mkdir -p "$(dirname "$OUT")"
 mono LogicTests.exe --result="$OUT"

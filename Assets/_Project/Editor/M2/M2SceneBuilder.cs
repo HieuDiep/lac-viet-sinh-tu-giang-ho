@@ -19,7 +19,8 @@ namespace LacViet.EditorTools
 {
     /// <summary>
     /// Builds the Milestone 2 combat arena on top of the M1 arena: the player gets combat, weapons and khinh công,
-    /// three bots (Dễ/Thường/Khó) and weapon pickups are added, plus touch buttons for attack/block/pick up/switch.
+    /// three bots (Dễ/Thường/Khó) and weapon pickups are added, plus touch buttons for attack/block/pick up/switch
+    /// and an ArenaMatch objective (defeat all opponents → victory, fall → defeat, replay).
     /// Menu: LacViet/Build M2 Combat Scene. Batchmode: -executeMethod LacViet.EditorTools.M2SceneBuilder.BuildFromCommandLine
     /// Config assets are created only when missing, so hand tuning is never overwritten.
     /// </summary>
@@ -136,10 +137,10 @@ namespace LacViet.EditorTools
             for (int i = 0; i < spots.Length; i++)
                 CreatePickup(pickupRoot, weapons[i % weapons.Count], spots[i], matWeapon);
 
-            // 7. Respawn fallen fighters so the arena can be played continuously.
-            var director = new GameObject("ArenaRespawner").AddComponent<ArenaRespawner>();
-            director.Setup(tracked, 4f);
-            EditorUtility.SetDirty(director);
+            // 7. Match flow: defeat every opponent to win, fall and lose; result panel with a replay button.
+            var match = new GameObject("ArenaMatch").AddComponent<ArenaMatch>();
+            match.Setup(fighter, tracked.GetRange(1, tracked.Count - 1), font);
+            EditorUtility.SetDirty(match);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             AddSceneToBuildSettings(ScenePath);
