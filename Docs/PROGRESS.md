@@ -2,6 +2,12 @@
 
 Chủ sở hữu: director. Ghi theo phiên, mới nhất ở trên. Chỉ ghi điều đã kiểm chứng; điều chưa kiểm chứng ghi rõ "chưa kiểm tra".
 
+## Phiên 2026-12-11 (2) — M2 trên nhân vật có hoạt ảnh T-009 (T-027)
+
+- Gộp `feature/T-009-character-visuals` vào nhánh M2 (chỉ xung đột tài liệu). Người chơi và 3 bot dùng nhân vật Quaternius + `Fighter.controller` (combo kiếm A/B/C, đấm, đòn nặng, đỡ, phản đòn, trúng đòn, choáng, chết); vũ khí cầm tay phải; bỏ capsule và màu debug.
+- Trên máy anh Hiếu (Unity 6000.3.30f1, commit `c6fa702` + commit cục bộ): scene builder exit 0, không cảnh báo thiếu xương tay/model vũ khí. **EditMode 91/91, PlayMode 45/45 qua**. Bằng chứng: `Docs/Evidence/2026-12-11_m2anim_*.xml`, ảnh bot vung kiếm `Docs/Evidence/T-027/` (commit `f47ac8e` trên máy, chờ push).
+- Chưa làm: chơi thử bằng tay, build Android/Web có M2, đo FPS trên điện thoại (chưa đo).
+
 ## Phiên 2026-12-11 — M2 kiểm thử trong Unity trên máy anh Hiếu (T-030)
 
 - Unity 6000.3.30f1, clone `D:\Claude code\lacviet-m2`, commit `56f01f9`.
