@@ -2,6 +2,67 @@
 
 Chủ sở hữu: director. Ghi theo phiên, mới nhất ở trên. Chỉ ghi điều đã kiểm chứng; điều chưa kiểm chứng ghi rõ "chưa kiểm tra".
 
+## Phiên 2026-12-11 (tối) — Biên dịch, test và build Web M1, nhánh `feature/T-005-m1-movement`
+
+### Môi trường (đã kiểm tra thật trên máy dev)
+| Hạng mục | Kết quả |
+|---|---|
+| Unity Editor | 6000.3.30f1 tại `D:\Unity\Editors\6000.3.30f1\Editor\Unity.exe`, có module Android, Web, Windows; license Personal |
+| Batchmode | Tạo dự án, compile, chạy test, build đều chạy được qua dòng lệnh |
+| Git / LFS / GitHub | Git 2.56.1, Git LFS 3.8.1, GCM 2.9.1; repo private, clone/push qua đăng nhập GCM của chủ dự án |
+| Máy | Windows 10, CPU 2 nhân: compile lần đầu và build Web rất chậm |
+
+### Đã làm
+- Tạo dự án URP từ template Universal 3D (`com.unity.template.3d-cross-platform-17.0.14`), chép `Packages/`, `ProjectSettings/` và `Assets/Settings/` (URP Mobile/PC) vào gốc repo. Active Input Handling = Input System Package. Đặt product name, company name.
+- Bỏ khỏi build settings scene mẫu `SampleScene` và tham chiếu `InputSystem_Actions` của template (repo không chứa các file này; input tạo bằng code).
+- Compile lần đầu: **0 lỗi** (116 s).
+- Sửa 3 lỗi: BUG-001 (test dốc/cầu thang đo sai thời điểm), BUG-002 (bản Web không vẽ gì do lược shader sai target), BUG-003 (font mất dấu tiếng Việt). Chi tiết trong `BUGS.md`.
+- `BuildScripts`: chuyển active build target trước khi build, bỏ qua scene trong build settings không còn file.
+- Thêm test `M1SceneSmokeTests` nạp scene thật `M1_Movement`.
+- Nhúng font Inter (OFL 1.1) cho nhãn UI.
+
+### Kết quả kiểm thử (đo thật)
+| Bộ test | Kết quả | Bằng chứng |
+|---|---|---|
+| EditMode | 22/22 qua | `Docs/Evidence/2026-12-11_editmode.xml` |
+| PlayMode | 16/16 qua (15 test cũ + 1 smoke test) | `Docs/Evidence/2026-12-11_playmode.xml` |
+| Build Web (WebGL, gzip) | Thành công, 16,3 MB, 303 s; lần build đầu sau khi tạo dự án mất 2006 s | `Logs/build_web.log` (không commit) |
+| Chạy bản Web trên Chrome | Thấy sàn, tường, dốc, thùng, nhân vật capsule xanh, bóng đổ; joystick và nút Nhảy/Né/Chạy có dấu; Console không có lỗi | `Docs/Evidence/2026-12-11_web_before_fix.jpg`, `Docs/Evidence/2026-12-11_web_after_fix.jpg` |
+| Điều khiển trên bản Web | Kéo chuột xoay camera được. Phím và joystick do công cụ tự động gửi chỉ làm nhân vật nhích nhẹ vì sự kiện quá ngắn. **Chưa kiểm thử thủ công**, cần chủ dự án chơi thử | — |
+| FPS | **Chưa đo** | — |
+
+### Chưa làm / còn mở
+- Review code (reviewer) cho T-005, T-006.
+- Chơi thử thủ công trên Web (bàn phím/chuột) và trên điện thoại Android.
+- Cài APK lên điện thoại Android thật: chưa làm vì không có máy nào cắm vào (`adb devices` trống).
+
+### Build Android (đo thật)
+| Hạng mục | Kết quả |
+|---|---|
+| Kết quả | Thành công, `Builds/Android/LacViet-M1.apk` (không commit, có trong `.gitignore`) |
+| Kích thước APK | 33,5 MB (ARM64, IL2CPP, release). BuildReport ghi 690,2 MB vì đó là tổng gồm file trung gian, không phải kích thước APK |
+| Thời gian | 2279 s cả phiên Unity (build 1838 s, gồm Gradle 9.3.1) trên máy 2 nhân |
+| Công cụ | JDK, SDK (build-tools 36.0.0), NDK đi kèm Unity 6000.3.30f1; không lỗi SDK/NDK |
+| Chạy trên thiết bị | **Chưa kiểm tra** |
+
+## Phiên 2026-12-11 — Milestone 1: code điều khiển nhân vật (T-003 → T-008), nhánh `feature/T-005-m1-movement`
+
+### Đã làm (đã viết, **chưa biên dịch, chưa chạy**)
+- Input: `IInputSource`, `PlayerInputSource` (bàn phím/chuột, gamepad, cảm ứng gộp chung), joystick nổi, vùng vuốt camera, nút Nhảy/Né/Chạy thật, safe area. Thông số trong `InputConfig`.
+- Nhân vật: `CharacterMotor` trên `CharacterController`: đi, chạy nhanh, nhảy có coyote time và jump buffer, né có cooldown và i-frame, chạm trần dừng nhảy. Thông số trong `MovementConfig`.
+- Camera: `ThirdPersonCamera` xoay 360°, giới hạn góc dọc, chống xuyên tường. Thông số trong `CameraConfig` (ADR-009).
+- Editor: `M1SceneBuilder` dựng scene `M1_Movement` (dốc 30°/50°, bậc 0.3/0.5 m, đường hầm 2.2/1.5 m, khe 1.0/0.6 m, bục 1/2 m, tường mỏng, góc tường thử camera) và UI cảm ứng; `BuildScripts` cho Web, Android, Windows.
+- Test: 22 EditMode + 15 PlayMode (xem TEST_PLAN mục "Test tự động đã viết cho M1").
+- Ghi ADR-009 (camera tự viết), ADR-010 (bản offline với bot trước, multiplayer sau).
+
+### Kiểm thử
+- **Chưa chạy**: máy dev chưa có Unity Editor (đang cài Unity 6000.3 + Android + Web). Chưa có bằng chứng, không task nào DONE.
+
+### Việc tiếp theo
+1. Tạo dự án Unity (URP template) tại gốc repo, thêm `com.unity.inputsystem`, `com.unity.test-framework`.
+2. Biên dịch, chạy `M1SceneBuilder`, chạy EditMode + PlayMode, sửa lỗi (tối đa 5 vòng/nhiệm vụ).
+3. Build Web và Android, ghi kích thước và kết quả thật.
+
 ## Phiên 2026-12-10 — Khởi tạo AI Agent Studio (T-000)
 
 ### Đã làm

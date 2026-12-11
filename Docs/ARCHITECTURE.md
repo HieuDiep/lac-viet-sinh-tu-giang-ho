@@ -8,7 +8,7 @@ Chủ sở hữu: architect. Mọi thay đổi lớn cần ADR trong `DECISIONS.
 | Engine | Unity 6 (máy đang có 6000.1.8f1), URP | Chốt phiên bản ở T-001 |
 | Nền tảng | Android + Web trước, iOS sau | ADR-007 |
 | Input | Input System (`com.unity.inputsystem`) | Đề xuất |
-| Camera | Cinemachine 3 (`com.unity.cinemachine`) | Đề xuất |
+| Camera | `ThirdPersonCamera` tự viết (`LacViet.CameraSystem`) | ACCEPTED (ADR-009) |
 | Nhân vật | `CharacterController` + motor tự viết | Đề xuất (ADR-004) |
 | UI | uGUI + TextMeshPro (HUD); UI Toolkit cân nhắc cho menu | Đề xuất |
 | AI | NavMesh (`com.unity.ai.navigation`) + FSM tự viết | Đề xuất |
@@ -84,3 +84,17 @@ Mọi thông số cân bằng là ScriptableObject trong `Assets/_Project/Config
 - Logic chiến đấu, zone, loot viết dạng C# thuần, dữ liệu xác định (deterministic khi có thể).
 - Input tách khỏi hiển thị, để server nhận input và quyết định kết quả.
 - Không để client tự quyết sát thương.
+
+## 9. Triển khai M1 (nhánh `feature/T-005-m1-movement`)
+| Assembly | Thư mục | Nội dung |
+|---|---|---|
+| `LacViet.Input` | `Scripts/Input/` | `IInputSource`, `InputConfig`, `PlayerInputSource` (Input System, actions tạo bằng code), `Touch/` (joystick nổi, vùng vuốt camera, nút cảm ứng, safe area) |
+| `LacViet.Player` | `Scripts/Player/` | `MovementConfig`, `MovementMath`, `JumpTimer` (coyote + buffer), `DodgeState` (né, cooldown, i-frame), `CharacterMotor` |
+| `LacViet.CameraSystem` | `Scripts/CameraSystem/` | `CameraConfig`, `OrbitMath`, `ThirdPersonCamera` |
+| `LacViet.Editor` | `Editor/` | `M1SceneBuilder` (dựng scene + tạo config), `BuildScripts` (Web, Android, Windows) |
+| `LacViet.Tests.EditMode` / `.PlayMode` | `Tests/` | Test logic thuần và test tích hợp có hình học thật |
+
+- Thứ tự chạy: `PlayerInputSource` (-100) → `CharacterMotor` (Update) → `ThirdPersonCamera` (LateUpdate, 100).
+- `CharacterMotor.Tick(dt)` và `ThirdPersonCamera.Tick(look, dt)` gọi được thủ công: test và (sau này) server chạy mô phỏng với bước cố định.
+- Widget cảm ứng nằm trong `LacViet.Input` (không phải `Scripts/UI`) để tránh phụ thuộc vòng Input ↔ UI; HUD ở M4 vẫn thuộc `LacViet.UI`.
+- Chưa có `LacViet.Core`: M1 chưa cần kiểu dùng chung; tạo khi M2 cần `IDamageable`/event bus.

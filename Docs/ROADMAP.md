@@ -4,16 +4,18 @@ Chủ sở hữu: director.
 
 **Thứ tự nền tảng (ADR-007):** Android + Web trước, iOS sau (khi có máy Mac). PC chỉ dùng để phát triển/kiểm thử.
 
+**Thứ tự tính năng (ADR-010):** bản offline 1 người + 15 bot (M1 → M4) trước, phát hành thử Web + Android để đo giữ chân người chơi; multiplayer (M5) làm sau.
+
 Mỗi milestone chỉ đóng khi toàn bộ tiêu chí có bằng chứng kiểm thử và chủ dự án đồng ý.
 
 | Milestone | Nội dung | Agent chính | Trạng thái |
 |---|---|---|---|
 | M0 | AI Agent Studio, tài liệu, quy trình | director | Đang review (PR) |
-| M1 | Nền tảng điều khiển | gameplay, character, mobile-ui | Chưa bắt đầu |
+| M1 | Nền tảng điều khiển | gameplay, character, mobile-ui | Đang làm (code xong, chờ Unity để compile/test) |
 | M2 | Chiến đấu và bot | combat, character, bot | Chưa bắt đầu |
 | M3 | Bản đồ Hạ Long | world | Chưa bắt đầu |
 | M4 | Battle Royale offline | gameplay, bot, mobile-ui | Chưa bắt đầu |
-| M5 | Multiplayer | network | Chưa bắt đầu |
+| M5 | Multiplayer | network | Hoãn (ADR-010): làm sau khi có số liệu bản offline |
 | M6 | Tối ưu, meta, phát hành thử | optimization, mobile-ui | Chưa bắt đầu |
 
 ## M1 — Nền tảng điều khiển

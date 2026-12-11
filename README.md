@@ -23,7 +23,8 @@ Assets/ Packages/ ProjectSettings/   (sẽ có khi tạo dự án Unity ở M1)
 ## Bắt đầu
 1. Clone repo, mở bằng Unity Hub (sau khi M1 tạo dự án).
 2. Mở scene `Assets/_Project/Scenes/Test/M1_Movement.unity` (sẽ có ở M1) và nhấn Play.
-3. Điều khiển PC: WASD di chuyển, chuột xoay camera, Space nhảy, Shift chạy, Ctrl/Q né. Mobile: joystick trái, vuốt nửa phải để xoay camera, nút nhảy/né.
+3. Điều khiển PC: WASD/mũi tên di chuyển, click vào màn hình để khóa chuột rồi rê chuột xoay camera (Esc để nhả chuột), Space nhảy, Shift giữ để chạy nhanh, Ctrl hoặc Q né. Gamepad: cần trái/phải, A nhảy, B né, bấm cần trái để chạy. Mobile: joystick nổi nửa trái (đẩy hết cỡ là chạy nhanh), vuốt nửa phải để xoay camera, nút Nhảy/Né/Chạy.
+4. Nếu scene chưa có hoặc muốn dựng lại: menu **LacViet → Build M1 Movement Scene**. Để thử điều khiển cảm ứng trên PC: bật `forceTouchControls` trong `Assets/_Project/Config/Movement/PlayerInput.asset` hoặc dùng Device Simulator.
 
 ## Làm việc với agent
 Trong Claude Code tại thư mục repo:
