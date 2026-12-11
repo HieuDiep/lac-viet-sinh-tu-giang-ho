@@ -27,7 +27,7 @@ namespace LacViet.Art.EditorTools
             ("VN_Female_NuHiep", CostumeSpec.PresetFemale),
             ("VN_Male_TuongQuan", CostumeSpec.PresetGeneral),
             ("VN_Female_NonLa", CostumeSpec.PresetFemaleHat),
-        }
+        };
 
         public static string SpecPath(string id) => CostumeFolder + id + ".asset";
         public static string MeshPath(string id) => CostumeFolder + id + "_Costume.asset";
