@@ -1,0 +1,17 @@
+ok  Bamboo_Clump_A       7497 tris  degenerate=0
+ok  Bamboo_Clump_B       5053 tris  degenerate=0
+ok  Bamboo_Clump_C      10689 tris  degenerate=0
+ok  Bamboo_Single        1021 tris  degenerate=0
+ok  Karst_Tower_A         906 tris  degenerate=0
+ok  Karst_Tower_B         934 tris  degenerate=0
+ok  Karst_Tower_C         891 tris  degenerate=0
+ok  Karst_Islet           531 tris  degenerate=0
+ok  House_NhaBaGian      1076 tris  degenerate=0
+ok  Pavilion_Dinh        1144 tris  degenerate=0
+ok  Gate_CongLang         810 tris  degenerate=0
+ok  Prop_NonLa            224 tris  degenerate=0
+ok  Prop_Chum             228 tris  degenerate=0
+ok  Prop_Gieng            180 tris  degenerate=0
+ok  Prop_TrongDong        198 tris  degenerate=0
+
+ALL PASS (15 props)
