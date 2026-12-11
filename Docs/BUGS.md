@@ -42,7 +42,7 @@ Trạng thái: `OPEN`, `IN_FIX`, `FIXED` (chờ retest), `VERIFIED`, `BLOCKED`, 
 ### BUG-003: Nhãn nút mất dấu tiếng Việt ("Nhảy" hiện "Nhy", "Chạy" hiện "Chy")
 - Nhiệm vụ: T-008 | Mức độ: MINOR | Trạng thái: VERIFIED | Người phát hiện: qa | Người sửa: mobile-ui
 - Nguyên nhân: font dựng sẵn `LegacyRuntime.ttf` thiếu ký tự Latin Extended Additional; WebGL không dùng được font hệ điều hành.
-- Cách sửa: nhúng Inter Regular (SIL OFL 1.1, ASSET_REGISTER A-006) và dùng trong `M1SceneBuilder`.
+- Cách sửa: nhúng Inter Regular (SIL OFL 1.1, ASSET_REGISTER U-006) và dùng trong `M1SceneBuilder`.
 - Bằng chứng: ảnh chụp bản Web hiện "Nhảy", "Né", "Chạy".
 - Vòng sửa: 1/5
 

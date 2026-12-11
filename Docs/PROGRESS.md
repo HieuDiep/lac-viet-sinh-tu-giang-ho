@@ -89,3 +89,11 @@ Chủ sở hữu: director. Ghi theo phiên, mới nhất ở trên. Chỉ ghi �
 
 ### Chưa hoàn thành
 - Toàn bộ Milestone 1 (T-001 → T-011).
+
+## 2026-12-10 — T-040 Mỹ thuật (nhánh `claude/project-thread-yk0g8s`)
+- Chốt hướng mỹ thuật ADR-011 (stylized low-poly "Hạ Long nắng chiều"), viết lại `Docs/ART_STYLE.md`.
+- Tải 5 gói CC0 của Quaternius qua trình duyệt trên máy chủ dự án (được chủ dự án đồng ý), lọc còn 134 MB file Unity cần: 2 thân nhân vật humanoid + 8 kiểu tóc, 86 animation (đủ 24 clip gameplay cần, xem `ArtPaths.RequiredClips`), 68 mô hình cây cỏ đá, 24 vũ khí.
+- Tự dựng 15 mô hình Việt bằng `Tools/artgen` (tre ×4, núi đá vôi ×4, nhà ba gian, đình, cổng làng, nón lá, chum, giếng, trống đồng) dùng 1 bảng màu.
+- Viết 3 shader URP (`StylizedLit`, `StylizedWater`, `GradientSky`), công cụ Editor (import tự động, material, hậu kỳ High/Low, URP mobile, builder scene `ArtShowcase`), 12 EditMode test.
+- Bằng chứng: `Docs/Evidence/T-040/artgen_test.log` (ALL PASS 15/15, 0 tam giác suy biến; lần chạy đầu phát hiện tam giác suy biến ở đỉnh nón/mái và đã sửa), ảnh render thử WebGL `Docs/Evidence/T-040/*.png`.
+- **Chưa kiểm chứng**: biên dịch shader/C# trong Unity, EditMode test Unity, FPS. Lý do: máy dev chưa cài Unity, môi trường đám mây không có Unity. Việc này là T-041.
