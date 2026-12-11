@@ -13,7 +13,7 @@ using UnityEngine;
 namespace LacViet.Network
 {
     /// <summary>
-    /// Starts and stops multiplayer games (ADR-050).
+    /// Starts and stops multiplayer games (ADR-070).
     /// Internet: Unity Multiplayer Services sessions (Lobby for quick join / room codes + Relay, WSS on Web), player-hosted,
     /// the host is the authoritative server. LAN / dedicated server: direct UDP via UnityTransport.
     /// Also runs the command-line modes used by automated two-client tests (<see cref="MpLaunchArgs"/>).

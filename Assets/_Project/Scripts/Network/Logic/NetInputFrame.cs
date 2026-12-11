@@ -5,7 +5,7 @@ namespace LacViet.Network
 {
     /// <summary>
     /// One client → server input sample (sent every network tick, unreliable). Pure data: the server simulates the
-    /// character from it, the client never moves its own character (server-authoritative, ADR-050).
+    /// character from it, the client never moves its own character (server-authoritative, ADR-070).
     /// Button presses are sent as wrapping counters instead of one-frame flags, so a lost or reordered packet can never
     /// drop a press: the server fires one press whenever a counter differs from the last value it consumed.
     /// </summary>

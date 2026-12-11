@@ -11,7 +11,7 @@ using UnityEngine;
 namespace LacViet.Network
 {
     /// <summary>
-    /// Networked martial artist (ADR-050). The server owns the simulation: it runs the unchanged M1/M2 components
+    /// Networked martial artist (ADR-070). The server owns the simulation: it runs the unchanged M1/M2 components
     /// (CharacterMotor, Fighter, QingGongController, CombatCharacter, animator bridges) fed by
     /// <see cref="NetworkInputSource"/>. Clients only send input and display the result: position/rotation through
     /// NetworkTransform, animation through NetworkAnimator, health/stamina/weapon/score through NetworkVariables.

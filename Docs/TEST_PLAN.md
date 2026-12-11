@@ -109,5 +109,28 @@ Mở http://127.0.0.1:8080/ trong Chrome. Kiểm tra: thấy sàn, tường, d�
 Kiểm tra sớm ngoài Unity (không thay Unity Test Runner): `Tools/LogicTests/run_logic_tests.sh` chạy 55 test logic EditMode trên mono.
 Dựng scene: `& $UNITY -batchmode -quit -projectPath . -executeMethod LacViet.EditorTools.M2SceneBuilder.BuildFromCommandLine -logFile Logs\scene_m2.log`
 
+## 4c. Ca kiểm thử Milestone 5 (multiplayer)
+| ID | Ca kiểm thử | Loại | Kỳ vọng |
+|---|---|---|---|
+| TC-M5-01..08 | `NetworkLogicTests`: lượng tử hóa trục/góc, thứ tự gói (vòng uint), bộ đếm nút, gom input giữa 2 tick, input server (khung đầu là mốc, phím chỉ 1 frame, gói cũ bị bỏ), giới hạn người, chọn điểm hồi sinh, tham số dòng lệnh | EditMode | Tất cả PASS |
+| TC-M5-10 | `NetworkHostPlayModeTests.ServerMovesCharacterFromNetworkInput`: host thật (UnityTransport loopback), input chỉ đi qua gói mạng | PlayMode | Nhân vật tiến > 2 m theo +Z |
+| TC-M5-11 | `ServerResolvesHitAndReplicatesHealth`: đòn nhẹ từ gói mạng trúng nhân vật thứ hai | PlayMode | Máu server và NetworkVariable giảm |
+| TC-M5-12 | `SwitchPressCyclesLoadoutWeapon` | PlayMode | Đổi vũ khí, NetworkVariable khớp Fighter |
+| TC-M5-20 | Máy chủ riêng + 2 client trên 1 PC (UDP 127.0.0.1), autopilot đánh nhau 90 s | Tiến trình thật | Log 2 client: vị trí giống nhau (sai < 0,5 m), máu giảm, có hạ/bị hạ, hồi sinh |
+| TC-M5-21 | Phòng internet: PC tạo phòng, client thứ hai vào bằng mã qua Relay | Internet thật | Log `SESSION`, RTT > 0, 2 người trong trận |
+| TC-M5-22 | Web (Chrome) vào phòng PC bằng mã | Thủ công | Thấy nhau di chuyển, đánh trúng trừ máu cả hai bên |
+| TC-M5-23 | Phòng đủ 4 người, người thứ 5 bị từ chối | Thủ công | Thông báo "Phòng đã đủ" |
+
+Lệnh (Windows, thư mục build `Builds\MP\Windows`):
+```powershell
+# Máy chủ riêng + 2 client tự đánh (TC-M5-20)
+.\LacViet-MP.exe -batchmode -nographics -mpMode server -mpLog server.log -mpQuitAfter 100 -logFile s.txt
+.\LacViet-MP.exe -batchmode -nographics -mpMode client -mpAddress 127.0.0.1 -mpBot -mpLog c1.log -mpQuitAfter 95 -logFile c1.txt
+.\LacViet-MP.exe -batchmode -nographics -mpMode client -mpAddress 127.0.0.1 -mpBot -mpLog c2.log -mpQuitAfter 95 -logFile c2.txt
+# Qua internet (TC-M5-21): chủ phòng ghi mã ra code.txt, client đọc mã
+.\LacViet-MP.exe -batchmode -nographics -mpMode relayhost -mpProfile h -mpCodeFile code.txt -mpBot -mpLog h.log -mpQuitAfter 120
+.\LacViet-MP.exe -batchmode -nographics -mpMode relayjoin -mpProfile j -mpCodeFile code.txt -mpBot -mpLog j.log -mpQuitAfter 110
+```
+
 ## 5. Hiệu năng
 Chỉ báo FPS đo trên thiết bị thật: ghi máy, chip, OS, scene, thời lượng (≥ 5 phút), FPS trung bình và 1% low, cấu hình chất lượng. FPS trong Editor ghi rõ "không đại diện cho mobile".

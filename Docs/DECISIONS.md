@@ -18,6 +18,18 @@ Chủ sở hữu: architect (kỹ thuật), director (quy trình). Trạng thái
 | D-006 | Công nghệ bản Web | Unity Web build (ADR-008 ACCEPTED). Không làm blockchain/NFT |
 
 ## Đã chốt
+### ADR-070: Multiplayer M5 — Netcode for GameObjects + Unity Multiplayer Services (Relay/Lobby), server-authoritative — ACCEPTED (2026-12-11)
+Bối cảnh: chủ dự án yêu cầu "cho đa người chơi" (2026-12-11), thay thế thứ tự ở ADR-010 (M5 không còn hoãn). Ràng buộc: chạy được Android + Web (Web không mở được socket UDP), không tốn tiền, không multiplayer giả, server quyết định chiến đấu.
+Quyết định:
+- Thư viện: Netcode for GameObjects 2.9.x + Unity Transport (gói miễn phí của Unity, cùng engine, có WebSocket cho Web).
+- Kết nối qua internet: Unity Multiplayer Services 2.2 (sessions = Lobby + Relay). "Tìm trận nhanh" = Lobby Quick Join (vào phòng còn chỗ, không có thì tạo), "Tạo phòng riêng" + mã phòng. Relay tự chọn DTLS trên PC/Android và WSS trên Web, nên Web và Android chơi chung một phòng. Gói miễn phí; dự án chưa khai báo thanh toán nên vượt hạn mức thì dịch vụ bị chặn, không phát sinh tiền.
+- Mô hình quyền: server-authoritative. Client chỉ gửi input (`NetInputFrame`, 30 lần/giây, gói không tin cậy, nút bấm gửi dạng bộ đếm nên mất gói không mất phím). Server chạy nguyên `CharacterMotor`, `Fighter`, khinh công, combo, đỡ/phản đòn; vị trí qua `NetworkTransform`, animation qua `NetworkAnimator`, máu/thể lực/vũ khí/điểm qua `NetworkVariable`. Client không tự đặt vị trí, máu hay đòn trúng.
+- Chủ phòng (host) là server trong trận qua internet (player-hosted qua Relay). Bản Windows chạy được làm máy chủ riêng (`-batchmode -nographics -mpMode server`) qua UDP trực tiếp cho LAN/kiểm thử. Máy chủ riêng trên internet (thuê máy) để sau, cần chủ dự án duyệt chi phí.
+- Code ở module riêng `LacViet.Network`; chỉ đọc API công khai của M1/M2, không sửa file M1/M2. Scene `MP_Arena` dựng bằng `MPSceneBuilder` từ arena M2.
+Lựa chọn khác: Mirror/Fish-Net (cần tự lo relay/NAT cho Web), Photon (gói free 20 CCU nhưng trả phí khi lớn và khóa vào dịch vụ ngoài), Netcode for Entities (phải viết lại gameplay sang ECS).
+Hệ quả: chưa có client-side prediction: người chơi không phải chủ phòng thấy nhân vật mình trễ khoảng 1 RTT (T-076). Cần liên kết dự án với Unity Cloud (một lần, chủ dự án đăng nhập). Host rời phòng thì trận kết thúc (chưa chuyển host).
+Người quyết: Claude theo ủy quyền toàn bộ của chủ dự án.
+
 
 ### ADR-001: Dùng Unity URP cho iOS/Android — ACCEPTED (2026-12-10)
 Yêu cầu của chủ dự án. URP phù hợp mobile.

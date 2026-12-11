@@ -17,8 +17,8 @@ using UnityEngine.SceneManagement;
 namespace LacViet.EditorTools
 {
     /// <summary>
-    /// Builds the multiplayer test arena (T-051) from the M2 combat arena: removes the offline bots/pickups/respawner,
-    /// turns the M2 player into the networked prefab <c>NetPlayer</c> (server-simulated, see ADR-050), keeps the
+    /// Builds the multiplayer test arena (T-071) from the M2 combat arena: removes the offline bots/pickups/respawner,
+    /// turns the M2 player into the networked prefab <c>NetPlayer</c> (server-simulated, see ADR-070), keeps the
     /// local input devices + camera on a separate <c>LocalInput</c> object, and adds NetworkManager + menu/HUD.
     /// Menu: LacViet/Build Multiplayer Scene. Batchmode: -executeMethod LacViet.EditorTools.MPSceneBuilder.BuildFromCommandLine
     /// The M2 scene file itself is never modified (the result is saved under a new path).
