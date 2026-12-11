@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="39" result="Passed" total="39" passed="39" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-10 20:42:40Z" end-time="2026-12-10 20:42:44Z" duration="3,894121">
+  <test-suite type="TestSuite" id="1055" name="Lac Viet_ Sinh Tu Giang Ho" fullname="Lac Viet_ Sinh Tu Giang Ho" runstate="Runnable" testcasecount="39" result="Passed" start-time="2026-12-10 20:42:40Z" end-time="2026-12-10 20:42:44Z" duration="3.894121" total="39" passed="39" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1027" name="LacViet.Tests.M2.PlayMode.dll" fullname="D:/Claude code/lacviet-m2/Library/ScriptAssemblies/LacViet.Tests.M2.PlayMode.dll" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-12-10 20:42:40Z" end-time="2026-12-10 20:42:41Z" duration="0.941725" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="7920" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1028" name="LacViet" fullname="LacViet" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-12-10 20:42:40Z" end-time="2026-12-10 20:42:41Z" duration="0.940806" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1029" name="Tests" fullname="LacViet.Tests" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-12-10 20:42:40Z" end-time="2026-12-10 20:42:41Z" duration="0.940170" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="BotPlayModeTests" fullname="LacViet.Tests.BotPlayModeTests" classname="LacViet.Tests.BotPlayModeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-10 20:42:40Z" end-time="2026-12-10 20:42:41Z" duration="0.745899" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1003" name="Bot_Alone_NeverStandsStillBeyondLimit" fullname="LacViet.Tests.BotPlayModeTests.Bot_Alone_NeverStandsStillBeyondLimit" methodname="Bot_Alone_NeverStandsStillBeyondLimit" classname="LacViet.Tests.BotPlayModeTests" runstate="Runnable" seed="1247362118" result="Passed" start-time="2026-12-10 20:42:40Z" end-time="2026-12-10 20:42:40Z" duration="0.118928" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1002" name="Bot_ApproachesAndDamagesEnemy" fullname="LacViet.Tests.BotPlayModeTests.Bot_ApproachesAndDamagesEnemy" methodname="Bot_ApproachesAndDamagesEnemy" classname="LacViet.Tests.BotPlayModeTests" runstate="Runnable" seed="1737645432" result="Passed" start-time="2026-12-10 20:42:40Z" end-time="2026-12-10 20:42:41Z" duration="0.520255" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="Bot_GetsAroundLowWall" fullname="LacViet.Tests.BotPlayModeTests.Bot_GetsAroundLowWall" methodname="Bot_GetsAroundLowWall" classname="LacViet.Tests.BotPlayModeTests" runstate="Runnable" seed="706644839" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.045417" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="Bot_Unarmed_PicksUpNearbyWeapon" fullname="LacViet.Tests.BotPlayModeTests.Bot_Unarmed_PicksUpNearbyWeapon" methodname="Bot_Unarmed_PicksUpNearbyWeapon" classname="LacViet.Tests.BotPlayModeTests" runstate="Runnable" seed="169755370" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.022723" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1006" name="TwoBots_FightEachOther_UntilOneFalls" fullname="LacViet.Tests.BotPlayModeTests.TwoBots_FightEachOther_UntilOneFalls" methodname="TwoBots_FightEachOther_UntilOneFalls" classname="LacViet.Tests.BotPlayModeTests" runstate="Runnable" seed="1724206379" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.020119" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1007" name="CombatPlayModeTests" fullname="LacViet.Tests.CombatPlayModeTests" classname="LacViet.Tests.CombatPlayModeTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.158522" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1009" name="Attack_DoesNotHitThroughWall" fullname="LacViet.Tests.CombatPlayModeTests.Attack_DoesNotHitThroughWall" methodname="Attack_DoesNotHitThroughWall" classname="LacViet.Tests.CombatPlayModeTests" runstate="Runnable" seed="1214903137" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.110438" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1010" name="Attack_MissesTargetBehindOrOutOfRange" fullname="LacViet.Tests.CombatPlayModeTests.Attack_MissesTargetBehindOrOutOfRange" methodname="Attack_MissesTargetBehindOrOutOfRange" classname="LacViet.Tests.CombatPlayModeTests" runstate="Runnable" seed="1896466940" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.003838" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1012" name="Block_ReducesDamage" fullname="LacViet.Tests.CombatPlayModeTests.Block_ReducesDamage" methodname="Block_ReducesDamage" classname="LacViet.Tests.CombatPlayModeTests" runstate="Runnable" seed="1227536678" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.006119" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1019" name="Blocking_WhileBackingAway_KeepsFacingEnemy" fullname="LacViet.Tests.CombatPlayModeTests.Blocking_WhileBackingAway_KeepsFacingEnemy" methodname="Blocking_WhileBackingAway_KeepsFacingEnemy" classname="LacViet.Tests.CombatPlayModeTests" runstate="Runnable" seed="117625890" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.007679" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1011" name="Combo_TwoPressesInRhythm_HitTwice" fullname="LacViet.Tests.CombatPlayModeTests.Combo_TwoPressesInRhythm_HitTwice" methodname="Combo_TwoPressesInRhythm_HitTwice" classname="LacViet.Tests.CombatPlayModeTests" runstate="Runnable" seed="1385800780" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.003752" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1014" name="DodgeInvulnerability_AvoidsDamage" fullname="LacViet.Tests.CombatPlayModeTests.DodgeInvulnerability_AvoidsDamage" methodname="DodgeInvulnerability_AvoidsDamage" classname="LacViet.Tests.CombatPlayModeTests" runstate="Runnable" seed="1255915334" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.003137" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1016" name="LethalHit_Kills_AndDeadIgnoreDamage" fullname="LacViet.Tests.CombatPlayModeTests.LethalHit_Kills_AndDeadIgnoreDamage" methodname="LethalHit_Kills_AndDeadIgnoreDamage" classname="LacViet.Tests.CombatPlayModeTests" runstate="Runnable" seed="806073839" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.004313" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="LightAttack_HitsTargetInFront_ExactlyOnce" fullname="LacViet.Tests.CombatPlayModeTests.LightAttack_HitsTargetInFront_ExactlyOnce" methodname="LightAttack_HitsTargetInFront_ExactlyOnce" classname="LacViet.Tests.CombatPlayModeTests" runstate="Runnable" seed="312753706" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.003408" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1018" name="LongFrame_SkippingActivePhase_StillHits" fullname="LacViet.Tests.CombatPlayModeTests.LongFrame_SkippingActivePhase_StillHits" methodname="LongFrame_SkippingActivePhase_StillHits" classname="LacViet.Tests.CombatPlayModeTests" runstate="Runnable" seed="2045410728" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.002784" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1013" name="Parry_InWindow_NoDamage_AttackerStunned" fullname="LacViet.Tests.CombatPlayModeTests.Parry_InWindow_NoDamage_AttackerStunned" methodname="Parry_InWindow_NoDamage_AttackerStunned" classname="LacViet.Tests.CombatPlayModeTests" runstate="Runnable" seed="1861105120" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.003488" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1017" name="SoftLock_TurnsTowardEnemyOffToTheSide" fullname="LacViet.Tests.CombatPlayModeTests.SoftLock_TurnsTowardEnemyOffToTheSide" methodname="SoftLock_TurnsTowardEnemyOffToTheSide" classname="LacViet.Tests.CombatPlayModeTests" runstate="Runnable" seed="381504575" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.003102" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1015" name="Teammates_DoNotHitEachOther" fullname="LacViet.Tests.CombatPlayModeTests.Teammates_DoNotHitEachOther" methodname="Teammates_DoNotHitEachOther" classname="LacViet.Tests.CombatPlayModeTests" runstate="Runnable" seed="1371694968" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.002820" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1020" name="WeaponsAndMovementPlayModeTests" fullname="LacViet.Tests.WeaponsAndMovementPlayModeTests" classname="LacViet.Tests.WeaponsAndMovementPlayModeTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.033650" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1023" name="Attacking_LocksMovement_BlockingSlowsIt" fullname="LacViet.Tests.WeaponsAndMovementPlayModeTests.Attacking_LocksMovement_BlockingSlowsIt" methodname="Attacking_LocksMovement_BlockingSlowsIt" classname="LacViet.Tests.WeaponsAndMovementPlayModeTests" runstate="Runnable" seed="1479975912" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.006150" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1024" name="Dodge_CostsStamina_AndCancelsRecovery" fullname="LacViet.Tests.WeaponsAndMovementPlayModeTests.Dodge_CostsStamina_AndCancelsRecovery" methodname="Dodge_CostsStamina_AndCancelsRecovery" classname="LacViet.Tests.WeaponsAndMovementPlayModeTests" runstate="Runnable" seed="689876359" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.003918" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="Interact_PicksUpNearestWeapon_AndEquipsIt" fullname="LacViet.Tests.WeaponsAndMovementPlayModeTests.Interact_PicksUpNearestWeapon_AndEquipsIt" methodname="Interact_PicksUpNearestWeapon_AndEquipsIt" classname="LacViet.Tests.WeaponsAndMovementPlayModeTests" runstate="Runnable" seed="1470747860" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.004410" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1025" name="KhinhCong_AirJumpGoesHigherThanNormalJump" fullname="LacViet.Tests.WeaponsAndMovementPlayModeTests.KhinhCong_AirJumpGoesHigherThanNormalJump" methodname="KhinhCong_AirJumpGoesHigherThanNormalJump" classname="LacViet.Tests.WeaponsAndMovementPlayModeTests" runstate="Runnable" seed="897030889" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.006384" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1026" name="KhinhCong_GlideCapsFallSpeed" fullname="LacViet.Tests.WeaponsAndMovementPlayModeTests.KhinhCong_GlideCapsFallSpeed" methodname="KhinhCong_GlideCapsFallSpeed" classname="LacViet.Tests.WeaponsAndMovementPlayModeTests" runstate="Runnable" seed="1721307414" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.005448" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1022" name="PickupWithFullSlots_DropsEquippedWeaponInWorld" fullname="LacViet.Tests.WeaponsAndMovementPlayModeTests.PickupWithFullSlots_DropsEquippedWeaponInWorld" methodname="PickupWithFullSlots_DropsEquippedWeaponInWorld" classname="LacViet.Tests.WeaponsAndMovementPlayModeTests" runstate="Runnable" seed="487399681" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.004954" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1049" name="LacViet.Tests.PlayMode.dll" fullname="D:/Claude code/lacviet-m2/Library/ScriptAssemblies/LacViet.Tests.PlayMode.dll" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:44Z" duration="2.939770" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="7920" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1050" name="LacViet" fullname="LacViet" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:44Z" duration="2.939046" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1051" name="Tests" fullname="LacViet.Tests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:44Z" duration="2.938519" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1030" name="CameraPlayModeTests" fullname="LacViet.Tests.CameraPlayModeTests" classname="LacViet.Tests.CameraPlayModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.034661" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1034" name="Camera_FullRevolution_ReturnsToStartYaw" fullname="LacViet.Tests.CameraPlayModeTests.Camera_FullRevolution_ReturnsToStartYaw" methodname="Camera_FullRevolution_ReturnsToStartYaw" classname="LacViet.Tests.CameraPlayModeTests" runstate="Runnable" seed="601058869" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.008168" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1031" name="Camera_NeverInsideGeometry_RotatingInCorner" fullname="LacViet.Tests.CameraPlayModeTests.Camera_NeverInsideGeometry_RotatingInCorner" methodname="Camera_NeverInsideGeometry_RotatingInCorner" classname="LacViet.Tests.CameraPlayModeTests" runstate="Runnable" seed="698470953" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.018097" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1033" name="Camera_PitchIsClamped" fullname="LacViet.Tests.CameraPlayModeTests.Camera_PitchIsClamped" methodname="Camera_PitchIsClamped" classname="LacViet.Tests.CameraPlayModeTests" runstate="Runnable" seed="597482031" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.003334" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1032" name="Camera_UnobstructedKeepsFullDistance" fullname="LacViet.Tests.CameraPlayModeTests.Camera_UnobstructedKeepsFullDistance" methodname="Camera_UnobstructedKeepsFullDistance" classname="LacViet.Tests.CameraPlayModeTests" runstate="Runnable" seed="540307861" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:41Z" duration="0.003345" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1035" name="M1SceneSmokeTests" fullname="LacViet.Tests.M1SceneSmokeTests" classname="LacViet.Tests.M1SceneSmokeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:44Z" duration="2.716961" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1036" name="M1Scene_PlayerStandsOnFloor_CameraFollows_GeometryRenders" fullname="LacViet.Tests.M1SceneSmokeTests.M1Scene_PlayerStandsOnFloor_CameraFollows_GeometryRenders" methodname="M1Scene_PlayerStandsOnFloor_CameraFollows_GeometryRenders" classname="LacViet.Tests.M1SceneSmokeTests" runstate="Runnable" seed="1310965019" result="Passed" start-time="2026-12-10 20:42:41Z" end-time="2026-12-10 20:42:44Z" duration="2.714461" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Smoke] spawn (0.00, 0.05, -4.00) now (0.00, 0.04, -4.00) grounded True camera (0.35, 2.63, -7.86)
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1037" name="MotorPlayModeTests" fullname="LacViet.Tests.MotorPlayModeTests" classname="LacViet.Tests.MotorPlayModeTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-10 20:42:44Z" end-time="2026-12-10 20:42:44Z" duration="0.186058" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1043" name="Dodge_CoversConfiguredDistance" fullname="LacViet.Tests.MotorPlayModeTests.Dodge_CoversConfiguredDistance" methodname="Dodge_CoversConfiguredDistance" classname="LacViet.Tests.MotorPlayModeTests" runstate="Runnable" seed="351406470" result="Passed" start-time="2026-12-10 20:42:44Z" end-time="2026-12-10 20:42:44Z" duration="0.003365" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1044" name="Dodge_RespectsCooldown" fullname="LacViet.Tests.MotorPlayModeTests.Dodge_RespectsCooldown" methodname="Dodge_RespectsCooldown" classname="LacViet.Tests.MotorPlayModeTests" runstate="Runnable" seed="1657492597" result="Passed" start-time="2026-12-10 20:42:44Z" end-time="2026-12-10 20:42:44Z" duration="0.003396" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1041" name="Jump_CannotJumpAgainMidAir" fullname="LacViet.Tests.MotorPlayModeTests.Jump_CannotJumpAgainMidAir" methodname="Jump_CannotJumpAgainMidAir" classname="LacViet.Tests.MotorPlayModeTests" runstate="Runnable" seed="1217308588" result="Passed" start-time="2026-12-10 20:42:44Z" end-time="2026-12-10 20:42:44Z" duration="0.003581" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1042" name="Jump_CoyoteTimeOffLedge" fullname="LacViet.Tests.MotorPlayModeTests.Jump_CoyoteTimeOffLedge" methodname="Jump_CoyoteTimeOffLedge" classname="LacViet.Tests.MotorPlayModeTests" runstate="Runnable" seed="11818767" result="Passed" start-time="2026-12-10 20:42:44Z" end-time="2026-12-10 20:42:44Z" duration="0.003513" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1040" name="Jump_ReachesConfiguredHeightAndLands" fullname="LacViet.Tests.MotorPlayModeTests.Jump_ReachesConfiguredHeightAndLands" methodname="Jump_ReachesConfiguredHeightAndLands" classname="LacViet.Tests.MotorPlayModeTests" runstate="Runnable" seed="1419925376" result="Passed" start-time="2026-12-10 20:42:44Z" end-time="2026-12-10 20:42:44Z" duration="0.003508" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1048" name="LowCeiling_StopsJumpWithoutClipping" fullname="LacViet.Tests.MotorPlayModeTests.LowCeiling_StopsJumpWithoutClipping" methodname="LowCeiling_StopsJumpWithoutClipping" classname="LacViet.Tests.MotorPlayModeTests" runstate="Runnable" seed="307346374" result="Passed" start-time="2026-12-10 20:42:44Z" end-time="2026-12-10 20:42:44Z" duration="0.003601" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1046" name="Slope30_IsClimbable_Slope50_IsNot" fullname="LacViet.Tests.MotorPlayModeTests.Slope30_IsClimbable_Slope50_IsNot" methodname="Slope30_IsClimbable_Slope50_IsNot" classname="LacViet.Tests.MotorPlayModeTests" runstate="Runnable" seed="1492090828" result="Passed" start-time="2026-12-10 20:42:44Z" end-time="2026-12-10 20:42:44Z" duration="0.008656" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1039" name="Sprint_ReachesConfiguredSpeed" fullname="LacViet.Tests.MotorPlayModeTests.Sprint_ReachesConfiguredSpeed" methodname="Sprint_ReachesConfiguredSpeed" classname="LacViet.Tests.MotorPlayModeTests" runstate="Runnable" seed="528212326" result="Passed" start-time="2026-12-10 20:42:44Z" end-time="2026-12-10 20:42:44Z" duration="0.003857" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1047" name="Stairs_0_3m_AreClimbable" fullname="LacViet.Tests.MotorPlayModeTests.Stairs_0_3m_AreClimbable" methodname="Stairs_0_3m_AreClimbable" classname="LacViet.Tests.MotorPlayModeTests" runstate="Runnable" seed="1097901453" result="Passed" start-time="2026-12-10 20:42:44Z" end-time="2026-12-10 20:42:44Z" duration="0.004805" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1038" name="Walk_ReachesConfiguredSpeed" fullname="LacViet.Tests.MotorPlayModeTests.Walk_ReachesConfiguredSpeed" methodname="Walk_ReachesConfiguredSpeed" classname="LacViet.Tests.MotorPlayModeTests" runstate="Runnable" seed="2135018632" result="Passed" start-time="2026-12-10 20:42:44Z" end-time="2026-12-10 20:42:44Z" duration="0.003770" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1045" name="Wall_NeverPassedThrough_100Attempts" fullname="LacViet.Tests.MotorPlayModeTests.Wall_NeverPassedThrough_100Attempts" methodname="Wall_NeverPassedThrough_100Attempts" classname="LacViet.Tests.MotorPlayModeTests" runstate="Runnable" seed="1637716660" result="Passed" start-time="2026-12-10 20:42:44Z" end-time="2026-12-10 20:42:44Z" duration="0.141082" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/diepv/AppData/LocalLow/HieuDiep/Lac Viet_ Sinh Tu Giang Ho\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

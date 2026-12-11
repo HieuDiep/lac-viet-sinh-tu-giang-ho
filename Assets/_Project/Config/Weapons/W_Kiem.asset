@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5700a29b302bc349a2daf0db7a8ffbe, type: 3}
+  m_Name: W_Kiem
+  m_EditorClassIdentifier: LacViet.Combat::LacViet.Combat.WeaponConfig
+  weaponId: kiem
+  displayName: "Ki\u1EBFm"
+  type: 1
+  combo:
+  - name: "Ch\xE9m 1"
+    damage: 12
+    windup: 0.3
+    active: 0.12
+    recovery: 0.3
+    range: 2.2
+    arcDegrees: 100
+    staminaCost: 8
+    hitStun: 0.3
+  - name: "Ch\xE9m 2"
+    damage: 14
+    windup: 0.25
+    active: 0.12
+    recovery: 0.3
+    range: 2.2
+    arcDegrees: 110
+    staminaCost: 8
+    hitStun: 0.3
+  - name: "\u0110\xE2m 3"
+    damage: 20
+    windup: 0.35
+    active: 0.15
+    recovery: 0.5
+    range: 2.6
+    arcDegrees: 50
+    staminaCost: 12
+    hitStun: 0.5
+  heavy:
+    name: "Tr\u1ECDng k\xEDch"
+    damage: 32
+    windup: 0.65
+    active: 0.18
+    recovery: 0.6
+    range: 2.6
+    arcDegrees: 120
+    staminaCost: 22
+    hitStun: 0.7
+  pickupPrefab: {fileID: 0}

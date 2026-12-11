@@ -12,7 +12,7 @@ Mỗi milestone chỉ đóng khi toàn bộ tiêu chí có bằng chứng kiểm
 |---|---|---|---|
 | M0 | AI Agent Studio, tài liệu, quy trình | director | Đang review (PR) |
 | M1 | Nền tảng điều khiển | gameplay, character, mobile-ui | Đang làm (code xong, chờ Unity để compile/test) |
-| M2 | Chiến đấu và bot | combat, character, bot | Chưa bắt đầu |
+| M2 | Chiến đấu và bot | combat, character, bot | Đang làm: code + test viết xong, chờ Unity compile/test (T-020 → T-030) |
 | M3 | Bản đồ Hạ Long | world | Chưa bắt đầu |
 | M4 | Battle Royale offline | gameplay, bot, mobile-ui | Chưa bắt đầu |
 | M5 | Multiplayer | network | Hoãn (ADR-010): làm sau khi có số liệu bản offline |

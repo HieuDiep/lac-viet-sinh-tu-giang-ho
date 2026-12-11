@@ -1,0 +1,14 @@
+{
+    "name": "LacViet.Combat",
+    "rootNamespace": "LacViet.Combat",
+    "references": ["LacViet.Core"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
