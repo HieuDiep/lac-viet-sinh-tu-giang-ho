@@ -74,7 +74,7 @@ Lựa chọn khác: thêm trường vào `IInputSource` (đụng file M1 và m�
 Hệ quả: thêm 1 lớp nối nhỏ; logic chiến đấu và bot test được ngoài Unity.
 Người quyết: Claude theo ủy quyền toàn bộ của chủ dự án.
 
-### ADR-012: Chế độ "Sinh Tử" một mạng + lò rèn + mãnh thú làm vòng chơi chính bản offline — ACCEPTED (2026-12-11)
+### ADR-013: Chế độ "Sinh Tử" một mạng + lò rèn + mãnh thú làm vòng chơi chính bản offline — ACCEPTED (2026-12-11)
 Bối cảnh: chủ dự án yêu cầu rèn vũ khí, nâng cấp, chơi một mạng "chết là về mo", thêm quái thú farm kinh nghiệm và hỏi cách giữ chân người chơi.
 Quyết định:
 - Vòng chơi sinh tồn + thoát hiểm (GAME_DESIGN §11): lò rèn giữa các trận, trận một mạng có thuyền thoát hiểm, chết là xóa cả đời; chỉ bí kíp rèn và kỷ lục còn lại (truyền thừa).

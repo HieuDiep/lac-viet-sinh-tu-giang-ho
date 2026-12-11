@@ -5,7 +5,7 @@ namespace LacViet.Beasts
 {
     /// <summary>
     /// PLACEHOLDER beast body (ASSET_REGISTER U-020): a low-poly figure assembled from primitives with procedural gait,
-    /// hit flash and death pose, until rigged CC0 animal models are imported (T-055). Game logic never depends on it.
+    /// hit flash and death pose, until rigged CC0 animal models are swapped in (T-085). Game logic never depends on it.
     /// </summary>
     public sealed class BeastVisual : MonoBehaviour
     {

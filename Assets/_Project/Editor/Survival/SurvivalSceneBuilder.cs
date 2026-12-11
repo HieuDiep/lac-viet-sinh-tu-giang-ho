@@ -20,7 +20,7 @@ using UnityEngine.SceneManagement;
 namespace LacViet.EditorTools
 {
     /// <summary>
-    /// Builds the one-life survival loop (T-050): the forge hub scene and the "Sinh Tử" arena (a copy of the M2 arena
+    /// Builds the one-life survival loop (T-084): the forge hub scene and the "Sinh Tử" arena (a copy of the M2 arena
     /// without respawns, plus beasts, supply jars, the escape landing and the survival HUD), and creates the
     /// Progression/Beast config assets when missing (hand tuning is never overwritten). M2_Combat.unity is not modified.
     /// Menu: LacViet/Build Survival Scenes. Batchmode: -executeMethod LacViet.EditorTools.SurvivalSceneBuilder.BuildFromCommandLine -quit

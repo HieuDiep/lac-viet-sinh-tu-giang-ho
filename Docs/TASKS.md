@@ -52,15 +52,15 @@ Cột Vòng sửa: số vòng FIX đã dùng / tối đa 5.
 | T-043 | LOD cho tre (LOD1 ~3k tam giác, billboard xa) và núi đá vôi (LOD1) | world | TODO | 0/5 | Draw call/tam giác ArtShowcase giảm, đo bằng Frame Debugger |
 | T-044 | Animator nhân vật dùng clip UAL (Idle/Walk/Jog/Sprint/Jump/Roll) nối với CharacterMotor M1 | character | IN_REVIEW | 1/5 | Làm chung với T-009: `PlayerAnimatorBridge`, `Animations/Player.controller`, test TC-M1-ANIM-01..03 PASS |
 
-## Sinh Tử: một mạng, lò rèn, mãnh thú (nhánh `claude/project-thread-crv9je`, ADR-012)
+## Sinh Tử: một mạng, lò rèn, mãnh thú (nhánh `claude/project-thread-crv9je`, ADR-013)
 | ID | Nhiệm vụ | Owner | Trạng thái | Vòng sửa | Tiêu chí chấp nhận / Bằng chứng |
 |---|---|---|---|---|---|
-| T-060 | Thiết kế vòng chơi Sinh Tử (GAME_DESIGN §11, ADR-012) | director | DONE | 0/5 | Tài liệu trong commit |
-| T-061 | `LacViet.Progression`: lò rèn 4 cấp, 4 bậc kim loại, 6 bí kíp, tinh luyện, kho/hành trang, cấp + công phu, thoát hiểm cất đồ, tử trận xóa đời, thoát app = tử trận, lưu PlayerPrefs | gameplay | IN_TEST | 0/5 | 21 test `ProgressionServiceTests` + 10 `LootAndConfigTests` qua trên mono (logic run 95/95); chờ Unity |
-| T-062 | `LacViet.Beasts`: `BeastBrain` (hung dữ/giữ lãnh thổ/nhút nhát, xích hang, bỏ chạy, không đứng yên), `BeastController`, 5 mãnh thú (khỉ, hươu sao, trâu rừng, hổ, thuồng luồng), hồi sinh tại hang | bot | IN_TEST | 0/5 | 9 test `BeastBrainTests` qua trên mono; PlayMode TC-SURV-25..27 chờ Unity |
-| T-063 | `LacViet.Survival`: `MatchSession`, rơi đồ/chum/nhặt tự động, `ExtractionPoint`, HUD trận + màn Tử trận/Thoát hiểm, màn Lò rèn (5 tab, nút thật ≥ 88 px) | gameplay + mobile-ui | IN_TEST | 0/5 | PlayMode `SurvivalPlayModeTests` TC-SURV-20..24 chờ Unity |
-| T-064 | `SurvivalSceneBuilder`: config assets, scene `LoRen_Hub` + `SinhTu_Arena`, Build Settings | gameplay | IN_TEST | 0/5 | Builder chạy batchmode exit 0 trên máy dev |
-| T-065 | Thay placeholder mãnh thú bằng mô hình T-046 (`BeastRig`, nhánh `feature/T-045-armor-hats-beasts`) | character | TODO | 0/5 | Không còn `PH_BeastBody` trong scene |
-| T-066 | Chơi thử Sinh Tử 10 phút trên PC + Android: rèn → vào trận → thoát/tử trận → lò rèn | qa | TODO | 0/5 | 0 lỗi Console; ghi cảm nhận cân bằng |
-| T-067 | Đưa Sinh Tử lên bản đồ Hạ Long (M3) + 15 bot + chướng khí (M4): mãnh thú theo vùng, nhiều bến thuyền | gameplay + world | TODO | 0/5 | Sau khi M3/M4 merge |
+| T-080 | Thiết kế vòng chơi Sinh Tử (GAME_DESIGN §11, ADR-013) | director | DONE | 0/5 | Tài liệu trong commit |
+| T-081 | `LacViet.Progression`: lò rèn 4 cấp, 4 bậc kim loại, 6 bí kíp, tinh luyện, kho/hành trang, cấp + công phu, thoát hiểm cất đồ, tử trận xóa đời, thoát app = tử trận, lưu PlayerPrefs | gameplay | IN_TEST | 0/5 | 21 test `ProgressionServiceTests` + 10 `LootAndConfigTests` qua trên mono (logic run 95/95); chờ Unity |
+| T-082 | `LacViet.Beasts`: `BeastBrain` (hung dữ/giữ lãnh thổ/nhút nhát, xích hang, bỏ chạy, không đứng yên), `BeastController`, 5 mãnh thú (khỉ, hươu sao, trâu rừng, hổ, thuồng luồng), hồi sinh tại hang | bot | IN_TEST | 0/5 | 9 test `BeastBrainTests` qua trên mono; PlayMode TC-SURV-25..27 chờ Unity |
+| T-083 | `LacViet.Survival`: `MatchSession`, rơi đồ/chum/nhặt tự động, `ExtractionPoint`, HUD trận + màn Tử trận/Thoát hiểm, màn Lò rèn (5 tab, nút thật ≥ 88 px) | gameplay + mobile-ui | IN_TEST | 0/5 | PlayMode `SurvivalPlayModeTests` TC-SURV-20..24 chờ Unity |
+| T-084 | `SurvivalSceneBuilder`: config assets, scene `LoRen_Hub` + `SinhTu_Arena`, Build Settings | gameplay | IN_TEST | 0/5 | Builder chạy batchmode exit 0 trên máy dev |
+| T-085 | Thay placeholder mãnh thú bằng mô hình T-046 (`BeastRig`, nhánh `feature/T-045-armor-hats-beasts`) | character | TODO | 0/5 | Không còn `PH_BeastBody` trong scene |
+| T-086 | Chơi thử Sinh Tử 10 phút trên PC + Android: rèn → vào trận → thoát/tử trận → lò rèn | qa | TODO | 0/5 | 0 lỗi Console; ghi cảm nhận cân bằng |
+| T-087 | Đưa Sinh Tử lên bản đồ Hạ Long (M3) + 15 bot + chướng khí (M4): mãnh thú theo vùng, nhiều bến thuyền | gameplay + world | TODO | 0/5 | Sau khi M3/M4 merge |
 

@@ -2,12 +2,12 @@
 
 Chủ sở hữu: director. Ghi theo phiên, mới nhất ở trên. Chỉ ghi điều đã kiểm chứng; điều chưa kiểm chứng ghi rõ "chưa kiểm tra".
 
-## Phiên 2026-12-11 (3) — Sinh Tử: lò rèn, một mạng, mãnh thú (T-060..T-064)
+## Phiên 2026-12-11 (3) — Sinh Tử: lò rèn, một mạng, mãnh thú (T-080..T-084)
 
-- Thiết kế GAME_DESIGN §11, ADR-012. Code mới trong 3 module (`Progression`, `Beasts`, `Survival`) + builder; không sửa file M1/M2.
-- Kiểm tra ngoài Unity (mono 6.8, `Tools/LogicTests/run_logic_tests.sh`): **95/95 test logic qua** (55 cũ + 40 mới: tiến trình, bảng rơi, config, AI mãnh thú). Bằng chứng: `Docs/Evidence/T-061/logic-tests.xml`.
+- Thiết kế GAME_DESIGN §11, ADR-013. Code mới trong 3 module (`Progression`, `Beasts`, `Survival`) + builder; không sửa file M1/M2.
+- Kiểm tra ngoài Unity (mono 6.8, `Tools/LogicTests/run_logic_tests.sh`): **95/95 test logic qua** (55 cũ + 40 mới: tiến trình, bảng rơi, config, AI mãnh thú). Bằng chứng: `Docs/Evidence/T-081/logic-tests.xml`.
 - Kiểm tra kiểu: toàn bộ code runtime mới + test EditMode/PlayMode mới biên dịch 0 lỗi với mcs và thư viện tham chiếu UnityEngine 2021.3 (NuGet `unityengine.modules`) + stub uGUI/Input System. Builder editor chỉ báo lỗi do thư viện UnityEditor 2018 cũ thiếu overload `PrefabUtility.InstantiatePrefab(Object, Transform)` (M2 builder đang dùng overload này trên Unity 6).
-- **Chưa biên dịch bằng Unity**, PlayMode chưa chạy, scene chưa dựng: chờ chạy trên máy dev (T-064). Không task nào DONE trừ T-060 (tài liệu).
+- **Chưa biên dịch bằng Unity**, PlayMode chưa chạy, scene chưa dựng: chờ chạy trên máy dev (T-084). Không task nào DONE trừ T-080 (tài liệu).
 
 ## Phiên 2026-12-11 (2) — M2 trên nhân vật có hoạt ảnh T-009 (T-027)
 

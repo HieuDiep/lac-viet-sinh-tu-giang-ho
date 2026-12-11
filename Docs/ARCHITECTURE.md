@@ -120,7 +120,7 @@ Mọi component có `AutoTick` + `Tick(dt)` để test (và server sau này) t�
 - Widget cảm ứng nằm trong `LacViet.Input` (không phải `Scripts/UI`) để tránh phụ thuộc vòng Input ↔ UI; HUD ở M4 vẫn thuộc `LacViet.UI`.
 - Chưa có `LacViet.Core`: M1 chưa cần kiểu dùng chung; tạo khi M2 cần `IDamageable`/event bus.
 
-## 10. Sinh Tử: tiến trình một mạng và mãnh thú (ADR-012)
+## 10. Sinh Tử: tiến trình một mạng và mãnh thú (ADR-013)
 ```
 Progression  Config/ (ProgressionConfig, ProgressionPresets, dữ liệu Cost/Tier/Blueprint/Talent/LootTable)   -> Core, Combat
              Logic/  (ProgressionService, SaveData, MatchLoot, LootRoller, IProfileStore, ILootSource) — C# thuần

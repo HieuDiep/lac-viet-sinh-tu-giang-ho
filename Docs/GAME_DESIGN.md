@@ -64,7 +64,7 @@ Bản đồ đầu tiên **"Vịnh Hạ Long"** (~1 km × 1 km ban đầu, mở 
 ## 9. Meta (M6)
 Sảnh chờ, bạn bè, rank, skin, Battle Pass. Chỉ triển khai cosmetic, không pay-to-win. Mọi dịch vụ backend có phí cần phê duyệt.
 
-## 11. Chế độ "Sinh Tử" — một mạng, lò rèn, mãnh thú (T-060, ADR-012)
+## 11. Chế độ "Sinh Tử" — một mạng, lò rèn, mãnh thú (T-080, ADR-013)
 Chủ dự án muốn: rèn vũ khí, nâng cấp, chơi một mạng, "chết cái về mo luôn"; thêm quái thú để farm kinh nghiệm. Đây là thiết kế riêng của dự án theo thể loại sinh tồn một mạng + thoát hiểm (extraction), không lấy tên, hình ảnh hay nội dung của game nào.
 
 **Vòng chơi**

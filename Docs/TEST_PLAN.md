@@ -109,7 +109,7 @@ Mở http://127.0.0.1:8080/ trong Chrome. Kiểm tra: thấy sàn, tường, d�
 Kiểm tra sớm ngoài Unity (không thay Unity Test Runner): `Tools/LogicTests/run_logic_tests.sh` chạy test logic EditMode (Combat, AI, Progression, Beasts: 95 test) trên mono.
 Dựng scene: `& $UNITY -batchmode -quit -projectPath . -executeMethod LacViet.EditorTools.M2SceneBuilder.BuildFromCommandLine -logFile Logs\scene_m2.log`
 
-### Sinh Tử (T-061..T-064)
+### Sinh Tử (T-081..T-084)
 | ID | Nội dung | Loại | Test / Tiêu chí |
 |---|---|---|---|
 | TC-SURV-01..12 | Đời mới, rèn, bậc/lò/kho, tinh luyện, hành trang, nung, thoát hiểm cất đồ + lên cấp + học bí kíp, mất binh khí làm rơi, tử trận xóa đời, thoát app = tử trận, khóa lò khi trong trận, công phu | EditMode | `ProgressionServiceTests` |
