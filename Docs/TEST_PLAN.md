@@ -106,8 +106,21 @@ Mở http://127.0.0.1:8080/ trong Chrome. Kiểm tra: thấy sàn, tường, d�
 | TC-M2-26 | Tay không đánh → `Punch0`; cầm kiếm đánh → `Attack0`, `AttackSpeed` = 1 / thời lượng đòn; sau 2 s về `Locomotion` | PlayMode | Không kẹt trạng thái |
 | TC-M2-27 | Trúng đòn → `Hit`; chết → `Death` và giữ nguyên dù có nhảy/lăn; hồi sinh → `Locomotion` | PlayMode | Như mô tả |
 
-Kiểm tra sớm ngoài Unity (không thay Unity Test Runner): `Tools/LogicTests/run_logic_tests.sh` chạy 55 test logic EditMode trên mono.
+Kiểm tra sớm ngoài Unity (không thay Unity Test Runner): `Tools/LogicTests/run_logic_tests.sh` chạy test logic EditMode (Combat, AI, Progression, Beasts: 95 test) trên mono.
 Dựng scene: `& $UNITY -batchmode -quit -projectPath . -executeMethod LacViet.EditorTools.M2SceneBuilder.BuildFromCommandLine -logFile Logs\scene_m2.log`
+
+### Sinh Tử (T-061..T-064)
+| ID | Nội dung | Loại | Test / Tiêu chí |
+|---|---|---|---|
+| TC-SURV-01..12 | Đời mới, rèn, bậc/lò/kho, tinh luyện, hành trang, nung, thoát hiểm cất đồ + lên cấp + học bí kíp, mất binh khí làm rơi, tử trận xóa đời, thoát app = tử trận, khóa lò khi trong trận, công phu | EditMode | `ProgressionServiceTests` |
+| TC-SURV-13 | Config mặc định hợp lệ, đường cong XP, bảng rơi đúng trọng số | EditMode | `LootAndConfigTests` |
+| TC-BEAST-01..08 | Hung dữ đuổi/đánh có nhịp, giữ lãnh thổ, nhút nhát bỏ chạy, xích hang, bỏ chạy khi yếu (trùm không), không đứng yên, chết/hồi | EditMode | `BeastBrainTests` |
+| TC-SURV-20..21 | Màn Lò rèn: nút thật rèn/nâng lò/tinh luyện/mang/công phu/Vào trận; nút ≥ 88 px; thông báo đời trước tử trận | PlayMode | `SurvivalPlayModeTests.Hub_*` |
+| TC-SURV-22..24 | Trận: chết xóa đời + màn TỬ TRẬN; công phu và binh khí rèn áp vào nhân vật (asset gốc không đổi); nhặt đồ; thoát hiểm cất đồ; hạ hết đối thủ mở thuyền ngay | PlayMode | `SurvivalPlayModeTests.Match_*` |
+| TC-SURV-25..27 | Hổ đuổi và gây sát thương; mãnh thú rơi đồ khi chết và hồi sinh tại hang; mãnh thú không đánh nhau | PlayMode | `SurvivalPlayModeTests.Tiger_*`, `Beast_*`, `Beasts_*` |
+| TC-SURV-30 | Chơi thử: rèn Kiếm Đồng → vào trận → săn hươu/khỉ → lên thuyền → lò rèn có đồ mới; lần sau chết → về đời mới | Thủ công PC + Android | 0 lỗi Console |
+
+Dựng scene: `& $UNITY -batchmode -quit -projectPath . -executeMethod LacViet.EditorTools.SurvivalSceneBuilder.BuildFromCommandLine -logFile Logs\scene_survival.log`
 
 ## 5. Hiệu năng
 Chỉ báo FPS đo trên thiết bị thật: ghi máy, chip, OS, scene, thời lượng (≥ 5 phút), FPS trung bình và 1% low, cấu hình chất lượng. FPS trong Editor ghi rõ "không đại diện cho mobile".

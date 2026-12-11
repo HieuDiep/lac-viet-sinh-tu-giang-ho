@@ -2,6 +2,12 @@
 
 Chủ sở hữu: director. Ghi theo phiên, mới nhất ở trên. Chỉ ghi điều đã kiểm chứng; điều chưa kiểm chứng ghi rõ "chưa kiểm tra".
 
+## Phiên 2026-12-11 (3) — Sinh Tử: lò rèn, một mạng, mãnh thú (T-060..T-064)
+
+- Thiết kế GAME_DESIGN §11, ADR-012. Code mới trong 3 module (`Progression`, `Beasts`, `Survival`) + builder; không sửa file M1/M2.
+- Kiểm tra ngoài Unity (mono 6.8, `Tools/LogicTests/run_logic_tests.sh`): **95/95 test logic qua** (55 cũ + 40 mới: tiến trình, bảng rơi, config, AI mãnh thú). Bằng chứng: `Docs/Evidence/T-061/logic-tests.xml`.
+- **Chưa biên dịch bằng Unity**, PlayMode chưa chạy, scene chưa dựng: chờ chạy trên máy dev (T-064). Không task nào DONE trừ T-060 (tài liệu).
+
 ## Phiên 2026-12-11 (2) — M2 trên nhân vật có hoạt ảnh T-009 (T-027)
 
 - Gộp `feature/T-009-character-visuals` vào nhánh M2 (chỉ xung đột tài liệu). Người chơi và 3 bot dùng nhân vật Quaternius + `Fighter.controller` (combo kiếm A/B/C, đấm, đòn nặng, đỡ, phản đòn, trúng đòn, choáng, chết); vũ khí cầm tay phải; bỏ capsule và màu debug.

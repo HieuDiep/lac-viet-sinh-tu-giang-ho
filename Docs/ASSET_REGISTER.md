@@ -50,6 +50,9 @@ Quy tắc:
 | S-005 | Nón lá, chum sành, giếng làng, trống đồng | Đạo cụ | `Tools/artgen/props.py` | LẠC VIỆT studio | Độc quyền dự án | 0 đ | `Assets/_Project/Art/Generated/Props/` | IN_USE | Trống đồng chỉ có vành trang trí đơn giản, không sao chép hiện vật |
 | S-006 | Shader StylizedLit, StylizedWater, GradientSky | Shader HLSL URP | Viết tay | LẠC VIỆT studio | Độc quyền dự án | 0 đ | `Assets/_Project/Art/Shaders/` | IN_USE | Chưa biên dịch trong Unity (T-041) |
 | S-007 | Khối nền cỏ/cát trong ArtShowcase | Khối hộp | Unity primitive | — | — | 0 đ | `Assets/_Project/Scenes/Art/ArtShowcase.unity` (tạo bằng builder) | PLACEHOLDER | Thay bằng Terrain Hạ Long (M3) |
+| U-020 | Thân mãnh thú ghép khối (`PH_BeastBody`, `BeastVisual`) | Khối primitive + chuyển động thủ tục | Unity primitive | — | — | 0 đ | `Scenes/Survival/SinhTu_Arena.unity` (builder) | PLACEHOLDER | Thay bằng mô hình T-046 (T-065) |
+| U-021 | Túi đồ rơi (`PH_LootPouch`) | Khối hộp | Unity primitive | — | — | 0 đ | Sinh lúc chạy (`LootPickup.Spawn`) | PLACEHOLDER | Thay bằng túi vải/tay nải |
+| U-022 | Cột sáng bến thoát hiểm (`PH_EscapeBeacon`) | Trụ trong suốt | Unity primitive | — | — | 0 đ | `SinhTu_Arena.unity` | PLACEHOLDER | Thay bằng thuyền + cột khói/đèn lồng |
 
 ## Đã xem xét, chưa đưa vào repo
 | ID | Tên | Nguồn | Giấy phép | Chi phí | Trạng thái | Lý do |
