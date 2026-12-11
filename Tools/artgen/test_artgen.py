@@ -18,7 +18,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import palette  # noqa: E402
 from build_all import ITEMS  # noqa: E402
 
-BUDGETS = {"Bamboo_": 12000, "Karst_": 2000, "House_": 3000, "Pavilion_": 3000, "Gate_": 3000, "Prop_": 600}
+BUDGETS = {"Bamboo_Clump_A_LOD1": 2500, "Bamboo_Clump_B_LOD1": 2500, "Bamboo_Clump_C_LOD1": 2500,
+           "Karst_Arch": 4000, "Pagoda_": 4000, "Pier_": 1500, "Bridge_": 1500, "Rice_": 600, "Boat_": 1500,
+           "Bamboo_": 12000, "Karst_": 2000, "House_": 3000, "Pavilion_": 3000, "Gate_": 3000, "Prop_": 600}
 
 
 def budget_for(name):
