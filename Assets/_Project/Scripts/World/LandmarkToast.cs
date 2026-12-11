@@ -30,6 +30,7 @@ namespace LacViet.World
         [SerializeField] private Transform target;
         [SerializeField] private Text label;
         [SerializeField] private CanvasGroup group;
+        [SerializeField] private RectTransform banner;
         [SerializeField] private float holdSeconds = 3f;
         [SerializeField] private float fadeSeconds = 0.8f;
         [SerializeField] private float checkInterval = 0.25f;
@@ -44,11 +45,12 @@ namespace LacViet.World
         public IReadOnlyList<LandmarkEntry> Entries => landmarks;
         public string CurrentText => label != null ? label.text : null;
 
-        public void Setup(Transform player, Text text, CanvasGroup canvasGroup, List<LandmarkEntry> entries)
+        public void Setup(Transform player, Text text, CanvasGroup canvasGroup, RectTransform bannerRect, List<LandmarkEntry> entries)
         {
             target = player;
             label = text;
             group = canvasGroup;
+            banner = bannerRect;
             landmarks = entries;
         }
 
@@ -58,6 +60,13 @@ namespace LacViet.World
             foreach (LandmarkEntry e in landmarks) list.Add(e.ToResolved());
             _tracker = new LandmarkTracker(list);
             if (group != null) group.alpha = 0f;
+            // Keep the banner below the notch / status bar.
+            var canvas = GetComponentInParent<Canvas>();
+            if (banner != null && canvas != null && canvas.scaleFactor > 0f)
+            {
+                float topInset = Screen.height - Screen.safeArea.yMax;
+                banner.anchoredPosition -= new Vector2(0f, topInset / canvas.scaleFactor);
+            }
         }
 
         private void Update()

@@ -119,6 +119,10 @@ namespace LacViet.World
         public float deepDepth = 12f;
         [UnityEngine.Tooltip("Invisible wall radius = islandRadius + coastNoiseAmplitude + this.")]
         public float boundaryMargin = 60f;
+        [UnityEngine.Tooltip("OutOfBoundsGuard: rescue a character this far below the wading sea floor.")]
+        public float outOfBoundsDepth = 4f;
+        [UnityEngine.Tooltip("OutOfBoundsGuard: rescue a character this far outside the play boundary.")]
+        public float outOfBoundsMargin = 15f;
 
         [UnityEngine.Header("Lowland")]
         public float lowlandHeight = 5f;

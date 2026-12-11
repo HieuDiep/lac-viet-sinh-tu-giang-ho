@@ -90,6 +90,13 @@ namespace LacViet.Tests
             Assert.That(Vector3.Distance(Camera.main.transform.position, player.transform.position), Is.LessThan(10f));
         }
 
+        /// <summary>Point on the generated ground (or the wading sea floor) plus a small clearance.</summary>
+        private static Vector3 OnGround(Vector3 p)
+        {
+            HaLongHeightField field = Object.FindFirstObjectByType<HaLongTerrain>().Config.Field;
+            return new Vector3(p.x, field.Height(p.x, p.z) + 0.3f, p.z);
+        }
+
         private CharacterController Probe(Vector3 at)
         {
             _probe = new GameObject("Probe");
@@ -126,7 +133,7 @@ namespace LacViet.Tests
             foreach (Transform house in houses)
             {
                 Vector3 back = house.position - house.forward * 7f;
-                CharacterController cc = Probe(back + Vector3.up * 0.5f);
+                CharacterController cc = Probe(OnGround(back));
                 yield return Push(cc, house.forward, 6f, 2f);
                 float localZ = house.InverseTransformPoint(cc.transform.position).z;
                 Assert.That(localZ, Is.LessThan(-3.0f), $"{house.name}: character went through the back wall (z={localZ:F2})");
@@ -142,7 +149,7 @@ namespace LacViet.Tests
             yield return LoadMap();
             Transform house = GameObject.Find("LangCo").transform.Cast<Transform>()
                 .First(t => t.name.StartsWith("House_NhaBaGian"));
-            CharacterController cc = Probe(house.position + house.forward * 7f + Vector3.up * 0.5f);
+            CharacterController cc = Probe(OnGround(house.position + house.forward * 7f));
             yield return Push(cc, -house.forward, 4f, 3f);
             Vector3 local = house.InverseTransformPoint(cc.transform.position);
             Assert.That(local.z, Is.LessThan(1.0f), $"should be inside the hall, local {local}");
@@ -154,10 +161,17 @@ namespace LacViet.Tests
         {
             yield return LoadMap();
             float r = Terrain().Config.settings.BoundaryRadius;
-            foreach (float deg in new[] { 0f, 135f, 250f })
+            foreach (float startDeg in new[] { 0f, 135f, 250f })
             {
+                // Skip directions where a shallow-water islet sits on the probe's path.
+                float deg = startDeg;
                 Vector3 dir = Quaternion.Euler(0f, deg, 0f) * Vector3.forward;
-                CharacterController cc = Probe(dir * (r - 15f) + Vector3.up * 2f);
+                for (int k = 0; k < 40 && Physics.SphereCast(dir * (r - 30f) + Vector3.up * 1f, 0.5f, dir, out _, 26f); k++)
+                {
+                    deg += 7f;
+                    dir = Quaternion.Euler(0f, deg, 0f) * Vector3.forward;
+                }
+                CharacterController cc = Probe(OnGround(dir * (r - 15f)));
                 yield return Push(cc, dir, 9f, 4f);
                 Vector3 p = cc.transform.position;
                 Assert.That(new Vector2(p.x, p.z).magnitude, Is.LessThan(r + 1f), $"escaped at {deg}°: {p}");
@@ -175,7 +189,7 @@ namespace LacViet.Tests
             Assert.That(toast.Entries.Count, Is.GreaterThanOrEqualTo(12));
             var motor = GameObject.Find("Player").GetComponent<CharacterMotor>();
             LandmarkEntry pagoda = toast.Entries.First(e => e.kind == LandmarkKind.Pagoda);
-            motor.Teleport(new Vector3(pagoda.center.x + 12f, 4f, pagoda.center.y + 12f), 0f);
+            motor.Teleport(OnGround(new Vector3(pagoda.center.x + 12f, 0f, pagoda.center.y + 12f)), 0f);
             float end = Time.time + 1.5f;
             while (Time.time < end && toast.CurrentText != pagoda.displayName) yield return null;
             Assert.AreEqual(pagoda.displayName, toast.CurrentText);

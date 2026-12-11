@@ -65,8 +65,8 @@ namespace LacViet.EditorTools
 
             var guard = new GameObject("OutOfBoundsGuard").AddComponent<OutOfBoundsGuard>();
             guard.transform.SetParent(root, false);
-            guard.Setup(motors, spawns, config.settings.waterLevel - config.settings.wadeDepth - 4f,
-                        config.settings.BoundaryRadius + 15f);
+            guard.Setup(motors, spawns, config.settings.waterLevel - config.settings.wadeDepth - config.settings.outOfBoundsDepth,
+                        config.settings.BoundaryRadius + config.settings.outOfBoundsMargin);
             EditorUtility.SetDirty(guard);
 
             Camera cam = Camera.main;
@@ -231,10 +231,15 @@ namespace LacViet.EditorTools
                     case PlacementCollider.Trunk: Trunk(go); break;
                 }
                 ApplyLod(go, p, cache);
+                // Wind is computed from object-space height in LacViet/StylizedLit: static batching would bake the
+                // meshes into world space and make hill-top bamboo sway from the root. Foliage stays unbatched.
+                bool foliage = p.Lod == PlacementLod.Bamboo || p.Lod == PlacementLod.Grass ||
+                               p.Lod == PlacementLod.Rice || p.Lod == PlacementLod.Tree || p.Lod == PlacementLod.Shrub;
+                StaticEditorFlags flags = foliage
+                    ? StaticEditorFlags.OccludeeStatic
+                    : StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic;
                 foreach (Transform t in go.GetComponentsInChildren<Transform>(true))
-                    GameObjectUtility.SetStaticEditorFlags(t.gameObject,
-                        StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic |
-                        StaticEditorFlags.ContributeGI | StaticEditorFlags.ReflectionProbeStatic);
+                    GameObjectUtility.SetStaticEditorFlags(t.gameObject, flags);
                 count++;
             }
             return count;
@@ -314,7 +319,9 @@ namespace LacViet.EditorTools
             if (player == null) throw new System.InvalidOperationException("M2 scene has no Player");
             SpawnPoint ps = layout.PlayerStart;
             player.transform.SetPositionAndRotation(new Vector3(ps.X, ps.Y, ps.Z), Quaternion.Euler(0f, ps.Yaw, 0f));
-            motors.Add(player.GetComponent<CharacterMotor>());
+            var playerMotor = player.GetComponent<CharacterMotor>();
+            if (playerMotor == null) throw new System.InvalidOperationException("M2 Player has no CharacterMotor");
+            motors.Add(playerMotor);
 
             string[] bots = { "Bot_De", "Bot_Thuong", "Bot_Kho" };
             for (int i = 0; i < bots.Length; i++)
@@ -393,7 +400,7 @@ namespace LacViet.EditorTools
                 id = l.Id, displayName = l.DisplayName, kind = l.Kind, center = new Vector2(l.Center.x, l.Center.z), radius = l.Radius,
             }).ToList();
             var toast = canvasGo.AddComponent<LandmarkToast>();
-            toast.Setup(player, text, group, entries);
+            toast.Setup(player, text, group, rt, entries);
             EditorUtility.SetDirty(toast);
         }
 

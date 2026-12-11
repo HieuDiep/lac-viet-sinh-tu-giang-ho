@@ -63,7 +63,8 @@ namespace LacViet.World
                 var mr = go.AddComponent<MeshRenderer>();
                 mr.sharedMaterial = material;
                 mr.shadowCastingMode = ShadowCastingMode.On;
-                if (buildColliders) go.AddComponent<MeshCollider>().sharedMesh = mesh;
+                // Colliders only when playing: cooking 100 chunks on every Editor recompile slows the Editor down.
+                if (buildColliders && !preview) go.AddComponent<MeshCollider>().sharedMesh = mesh;
                 _chunks.Add(go);
                 _meshes.Add(mesh);
                 tris += data.TriangleCount;
