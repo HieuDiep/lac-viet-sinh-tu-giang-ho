@@ -43,6 +43,7 @@ Quy tắc:
 | S-004 | Nhà ba gian, Đình (thủy đình), Cổng làng | Mô hình kiến trúc | `Tools/artgen/props.py` | LẠC VIỆT studio | Độc quyền dự án | 0 đ | `Assets/_Project/Art/Generated/Architecture/` | IN_USE | Nhà có nội thất (bàn thờ, phản), gian giữa mở để đi vào; collider do world agent thêm |
 | S-005 | Nón lá, chum sành, giếng làng, trống đồng | Đạo cụ | `Tools/artgen/props.py` | LẠC VIỆT studio | Độc quyền dự án | 0 đ | `Assets/_Project/Art/Generated/Props/` | IN_USE | Trống đồng chỉ có vành trang trí đơn giản, không sao chép hiện vật |
 | S-006 | Shader StylizedLit, StylizedWater, GradientSky | Shader HLSL URP | Viết tay | LẠC VIỆT studio | Độc quyền dự án | 0 đ | `Assets/_Project/Art/Shaders/` | IN_USE | Chưa biên dịch trong Unity (T-041) |
+| S-008 | Trang phục Việt: áo giao lĩnh, áo tứ thân + yếm, váy/vạt áo, thắt lưng, khăn đóng, khăn mỏ quạ | Mesh skinned sinh bằng code trên thân A-003 | `Assets/_Project/Art/Editor/Costumes/CostumeMeshGenerator.cs` | LẠC VIỆT studio | Độc quyền dự án | 0 đ | `Assets/_Project/Art/Characters/Costumes/`, prefab `Assets/_Project/Prefabs/Characters/` | IN_USE | Tóc búi dùng `Hair_Buns` của A-003 (CC0). Màu lấy từ palette S-001 |
 | S-007 | Khối nền cỏ/cát trong ArtShowcase | Khối hộp | Unity primitive | — | — | 0 đ | `Assets/_Project/Scenes/Art/ArtShowcase.unity` (tạo bằng builder) | PLACEHOLDER | Thay bằng Terrain Hạ Long (M3) |
 
 ## Đã xem xét, chưa đưa vào repo

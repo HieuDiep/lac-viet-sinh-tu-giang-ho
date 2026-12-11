@@ -39,6 +39,7 @@ Thêm màu: thêm 1 ô vào `SWATCHES` (còn trống sau hàng 4), chạy lại 
 - **Kiến trúc**: nhà gỗ ba gian, mái ngói hai mái hơi võng, tường hồi bít đốc, cửa bức bàn; đình/thủy đình mái bốn mái đầu đao cong; cổng làng trụ biểu; giếng làng, cây đa, lũy tre, cầu tre, chùa một mái, bến thuyền.
 - **Thiên nhiên**: núi đá vôi Hạ Long (hàm ếch ở chân, chóp phủ cây), nước xanh ngọc, hang động, rừng tre, ruộng bậc thang (bản đồ sau), sương sớm.
 - **Trang phục**: áo giao lĩnh, áo tứ thân, khăn vấn/khăn đóng, nón lá, giáp vảy, đai lưng; tham khảo thời Lý–Trần–Lê. Không trộn trang phục Trung Hoa/Nhật Bản.
+- **Trang phục nhân vật (T-042, đã làm)**: sinh bằng `LacViet/Characters/Build Vietnamese Costumes` từ `CostumeSpec` (`Assets/_Project/Art/Characters/Costumes/*.asset`, đổi màu bằng tên ô palette). Võ sĩ: áo giao lĩnh chàm, cổ áo chéo màu kem, thắt lưng đỏ, vạt áo dài tới gối, quần đen, khăn đóng. Nữ hiệp: áo tứ thân nâu vàng, nẹp nâu, yếm đỏ, thắt lưng xanh lá, váy đen dài, khăn mỏ quạ. Cả hai búi tóc. Một mesh, một material palette cho cả bộ trang phục.
 - **Hoa văn**: trống đồng Đông Sơn, chim Lạc, mây, sóng nước, rồng thời Lý (thân uốn hình sin, không sừng to). Tự vẽ lại, không chụp/scan hiện vật.
 - **Binh khí**: kiếm thẳng, đao, thương, côn, song đao, quạt sắt, trang trí hoa văn Việt.
 
