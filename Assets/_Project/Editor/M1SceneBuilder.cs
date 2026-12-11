@@ -27,7 +27,7 @@ namespace LacViet.EditorTools
         private const string ConfigDir = "Assets/_Project/Config/Movement";
         public const string MovementConfigPath = ConfigDir + "/PlayerMovement.asset";
         public const string AnimationConfigPath = ConfigDir + "/PlayerAnimation.asset";
-        public const string CharacterModelPath = ArtPaths.CharacterModels + "Superhero_Male_FullBody.fbx";
+        public const string CharacterModelPath = "Assets/_Project/Prefabs/Characters/VN_Male_VoSi.prefab"; // T-042 costume on the Quaternius body
         public const string SwordPath = ArtPaths.Weapons + "FBX/Sword.fbx";
         private const float ModelYawOffset = 180f;
         private const float SwordLengthMeters = 0.95f; // visual only; weapon stats live in M2 combat configs
