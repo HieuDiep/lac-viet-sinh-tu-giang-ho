@@ -2,6 +2,52 @@
 
 Chủ sở hữu: director. Ghi theo phiên, mới nhất ở trên. Chỉ ghi điều đã kiểm chứng; điều chưa kiểm chứng ghi rõ "chưa kiểm tra".
 
+## Phiên 2026-12-11 (2) — M2 trên nhân vật có hoạt ảnh T-009 (T-027)
+
+- Gộp `feature/T-009-character-visuals` vào nhánh M2 (chỉ xung đột tài liệu). Người chơi và 3 bot dùng nhân vật Quaternius + `Fighter.controller` (combo kiếm A/B/C, đấm, đòn nặng, đỡ, phản đòn, trúng đòn, choáng, chết); vũ khí cầm tay phải; bỏ capsule và màu debug.
+- Trên máy anh Hiếu (Unity 6000.3.30f1, commit `c6fa702` + commit cục bộ): scene builder exit 0, không cảnh báo thiếu xương tay/model vũ khí. **EditMode 91/91, PlayMode 45/45 qua**. Bằng chứng: `Docs/Evidence/2026-12-11_m2anim_*.xml`, ảnh bot vung kiếm `Docs/Evidence/T-027/` (commit `f47ac8e` trên máy, chờ push).
+- Chưa làm: chơi thử bằng tay, build Android/Web có M2, đo FPS trên điện thoại (chưa đo).
+
+## Phiên 2026-12-11 — M2 kiểm thử trong Unity trên máy anh Hiếu (T-030)
+
+- Unity 6000.3.30f1, clone `D:\Claude code\lacviet-m2`, commit `56f01f9`.
+- Compile: 0 lỗi. **EditMode 78/78 qua. PlayMode 39/39 qua** (M1 + M2). Bằng chứng: `Docs/Evidence/2026-12-11_m2_editmode.xml`, `Docs/Evidence/2026-12-11_m2_playmode.xml` (commit `5c156cd` trên máy, chờ push).
+- Scene `M2_Combat` dựng bằng `M2SceneBuilder.BuildFromCommandLine` (-quit), exit 0.
+- 6 vòng chạy trên máy (vòng sửa 5/5 theo giới hạn). Lỗi tìm ra và đã sửa:
+  1. Scene builder crash khi gọi `EditorApplication.Exit` cùng `-quit` → bỏ Exit.
+  2. Bot bị kẹt rung qua lại trước tường → bám tường, giữ một phía cho mỗi lần gặp vật cản.
+  3. Bot phản ứng muộn với đòn đã kết thúc rồi phản đòn sai → bỏ phản ứng muộn.
+  4. **Bot không bao giờ đánh trúng nhau**: `Physics.OverlapSphere` không thấy CharacterController do motor điều khiển → dò đòn qua danh sách `Fighter.All` + toán nón đòn + raycast tường; `Center`/`BodyRadius` tính từ transform.
+- Chưa làm: chơi thử tay TC-M2-21→24, build Android/Web có M2, đo FPS trên điện thoại (chưa đo, không tuyên bố FPS).
+
+## Phiên 2026-12-10 (tối) — Milestone 2: chiến đấu, vũ khí, khinh công, bot (T-020 → T-025), nhánh `feature/T-020-m2-combat-bots`
+
+### Agent đã dùng
+director (lập kế hoạch), combat (T-021 → T-023), bot (T-024), gameplay (T-025, hook motor), reviewer (review vòng 1: REQUEST_CHANGES, 2 MAJOR + 9 MINOR → đã sửa ở vòng 1).
+
+### Đã làm (đã viết; **Unity chưa biên dịch**)
+- Core: interface chung cho chiến đấu, input hành động, trạng thái motor (ADR-011).
+- Combat (C# thuần, chạy được trên server sau này): `DamageCalculator`, `Health` (máu + giáp), `ResourcePool` (thể lực/nội lực), `ComboController`, `GuardState` (đỡ + cửa sổ phản đòn có hồi chiêu chống spam), `QingGongState`, `MeleeHitMath`, `AttackButtonInterpreter`.
+- Unity adapter: `Fighter` (hitbox bằng OverlapSphere + kiểm tra tầm nhìn → không đánh xuyên tường; soft lock; giữ hướng đỡ khi di chuyển; không bỏ sót đòn khi frame dài), `QingGongController`, `FighterAnimatorBridge`.
+- Vũ khí: 6 binh khí + tay không với combo 3–5 đòn và đòn nặng riêng; `WeaponInventory` 2 ô; `WeaponPickup`, `WeaponHolder`.
+- Bot: `BotBrain` (FSM thuần C#, seed cố định), `BotController` (dùng chung `IInputSource` + `IActionInputSource` với người chơi, nên tuân thủ cùng luật, thể lực, hồi chiêu), 3 cấu hình độ khó.
+- Gameplay: `CombatInputGate`, `CombatCharacter`, `PlayerActionInput` (chuột trái đánh, giữ = đòn nặng; chuột phải đỡ; E nhặt; Tab đổi; giữ Space bay lượn; gamepad; 4 nút cảm ứng thật), `FighterDebugVisual` (màu theo trạng thái, PLACEHOLDER), `ArenaRespawner` (chỉ cho scene thử).
+- Editor: `M2SceneBuilder` dựng `Scenes/Test/M2_Combat.unity` từ arena M1.
+- Thay đổi file M1 duy nhất: `CharacterMotor` thêm `VerticalSpeed`, `FallSpeedCap`, `LaunchVertical` (19 dòng, không đổi hành vi cũ).
+
+### Kiểm thử thực tế
+| Kiểm tra | Kết quả | Bằng chứng |
+|---|---|---|
+| Kiểm tra kiểu toàn bộ code runtime, editor M2 và test (mono `mcs` C# 7.2, thư viện tham chiếu UnityEngine 2021.3 từ NuGet + stub Input System/UI/Editor) | 0 lỗi, 0 cảnh báo; phụ thuộc assembly khớp asmdef | Lệnh trong phiên cloud, không phải Unity |
+| 55 test logic EditMode (Combat 45, AI 10) chạy bằng NUnitLite trên mono với `Tools/LogicTests/UnityShim.cs` (toán Vector3/Mathf thay Unity) | **55/55 qua** (lần đầu 53/55: 2 test có lỗi dựng tình huống, đã sửa test, không nới ngưỡng) | `Docs/evidence/T-020/logic-tests.xml`; chạy lại: `Tools/LogicTests/run_logic_tests.sh` |
+| 22 test PlayMode M2 | **Chưa chạy** (cần Unity) | — |
+| Unity compile, scene M2, chơi thử, build Android/Web | **Chưa làm** | — |
+
+### Việc tiếp theo
+1. Khi Unity 6000.3 có license: mở dự án, compile, chạy EditMode + PlayMode (M1 + M2), ghi `Logs/*.xml` (T-030).
+2. Chạy `M2SceneBuilder`, chơi thử theo TC-M2-21→24.
+3. T-027 animation chiến đấu, T-029 layer vật lý.
+
 ## Phiên 2026-12-11 (khuya) — T-009/T-044 nhân vật có hoạt ảnh và cảnh làng Việt, nhánh `feature/T-009-character-visuals`
 
 Lý do: chủ dự án xem ảnh bản M1 (capsule xanh, khối trơn) và nhận xét "đây mà là game à".

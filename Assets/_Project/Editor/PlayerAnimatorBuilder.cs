@@ -28,6 +28,10 @@ namespace LacViet.EditorTools
             AssetDatabase.LoadAssetAtPath<CharacterAnimationConfig>(M1SceneBuilder.AnimationConfigPath));
 
         public static AnimatorController Build(MovementConfig movement, CharacterAnimationConfig anim)
+            => Build(movement, anim, ControllerPath);
+
+        /// <summary>Builds the locomotion controller at <paramref name="path"/> (M2 extends a copy with combat states).</summary>
+        public static AnimatorController Build(MovementConfig movement, CharacterAnimationConfig anim, string path)
         {
             if (movement == null || anim == null) throw new System.ArgumentException("configs required");
 
@@ -35,11 +39,11 @@ namespace LacViet.EditorTools
                 sprint = Require("Sprint_Loop"), jumpStart = Require("Jump_Start"), jumpLoop = Require("Jump_Loop"),
                 jumpLand = Require("Jump_Land"), roll = Require("Roll");
 
-            string dir = Path.GetDirectoryName(ControllerPath)?.Replace('\\', '/');
+            string dir = Path.GetDirectoryName(path)?.Replace('\\', '/');
             ArtSetup.EnsureFolder(dir + "/");
-            if (AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath) != null)
-                AssetDatabase.DeleteAsset(ControllerPath);
-            var ac = AnimatorController.CreateAnimatorControllerAtPath(ControllerPath);
+            if (AssetDatabase.LoadAssetAtPath<AnimatorController>(path) != null)
+                AssetDatabase.DeleteAsset(path);
+            var ac = AnimatorController.CreateAnimatorControllerAtPath(path);
 
             ac.AddParameter("Speed", AnimatorControllerParameterType.Float);
             ac.AddParameter(new AnimatorControllerParameter
@@ -120,7 +124,7 @@ namespace LacViet.EditorTools
 
             EditorUtility.SetDirty(ac);
             AssetDatabase.SaveAssets();
-            Debug.Log($"[PlayerAnimatorBuilder] {ControllerPath}: walk@{walkAt:F2} jog@{movement.walkSpeed:F2} " +
+            Debug.Log($"[PlayerAnimatorBuilder] {path}: walk@{walkAt:F2} jog@{movement.walkSpeed:F2} " +
                       $"sprint@{movement.sprintSpeed:F2} m/s, roll speed x{rollState.speed:F2}");
             return ac;
         }
@@ -132,7 +136,7 @@ namespace LacViet.EditorTools
             t.interruptionSource = TransitionInterruptionSource.None;
         }
 
-        private static AnimationClip Require(string name)
+        public static AnimationClip Require(string name)
         {
             AnimationClip c = ArtShowcaseBuilder.FindClip(name);
             if (c == null) throw new System.InvalidOperationException($"Animation clip {name} not found in UAL FBX files");

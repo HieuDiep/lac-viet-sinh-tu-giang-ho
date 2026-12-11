@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ae63ad5f61896a4fa593e2be3007777, type: 3}
+  m_Name: Bot_De
+  m_EditorClassIdentifier: LacViet.AI::LacViet.AI.BotConfig
+  difficulty: 0
+  detectionRange: 14
+  loseTargetRange: 20
+  perceptionInterval: 0.2
+  pickupSearchRadius: 15
+  weaponDetourDistance: 10
+  reactionTime: 0.55
+  reactionJitter: 0.2
+  blockChance: 0.2
+  dodgeChance: 0.1
+  blockHoldTime: 0.6
+  engageRangeFactor: 1.6
+  preferredRangeFactor: 0.8
+  attackIntervalMin: 1.2
+  attackIntervalMax: 2.4
+  maxComboPresses: 2
+  comboPressInterval: 0.45
+  heavyChance: 0.05
+  heavyChanceVsBlock: 0.2
+  strafeSwitchTime: 1.5
+  sprintDistance: 8
+  wanderRadius: 14
+  wanderPauseMax: 1
+  wanderTimeout: 8
+  retreatHealthFraction: 0.25
+  retreatDuration: 3
+  retreatCooldown: 8
+  maxIdleSeconds: 2.5
+  stuckSpeedThreshold: 0.3
+  stuckTime: 0.8
+  detourDuration: 1
+  avoidDistance: 1.5
+  avoidProbeRadius: 0.25
+  avoidProbeHeight: 0.7
+  seed: 1234

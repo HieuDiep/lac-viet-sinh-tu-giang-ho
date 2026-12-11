@@ -62,6 +62,18 @@ Bối cảnh: chủ dự án yêu cầu "làm bản chơi với bot trước".
 Quyết định: ưu tiên M1 → M4 (1 người + 15 bot, offline), phát hành thử trên Web và Android để đo giữ chân người chơi. M5 (multiplayer, server) hoãn tới khi có số liệu từ bản thử.
 Hệ quả: vẫn giữ nguyên tắc ở ARCHITECTURE mục 8 (logic thuần C#, input tách hiển thị) để sau này chuyển lên server không phải viết lại. Bot dùng chung `IInputSource` với người chơi. Không triển khai server, không phát sinh chi phí hạ tầng trong giai đoạn này.
 
+### ADR-011: Module Core và input hành động tách riêng cho M2 — ACCEPTED (2026-12-10)
+Bối cảnh: M2 cần chiến đấu dùng chung cho người chơi và bot, không làm vỡ code M1 đang được thread khác hoàn thiện.
+Quyết định:
+- Tạo `LacViet.Core` (interface thuần): `IDamageable`, `DamageInfo`/`DamageResult`, `IActionInputSource` (đánh, đòn nặng, đỡ, nhặt, đổi, giữ nhảy, hướng ngắm), `IMotorState`, `IAerialMotor`.
+- Không mở rộng `IInputSource` của M1; input chiến đấu là interface riêng. Bot cài cả hai interface.
+- Combat không tham chiếu Player. `LacViet.Gameplay` là lớp nối (`CombatCharacter`, `CombatInputGate` bọc input di chuyển, adapter motor).
+- Chỉ sửa M1 ở 1 chỗ: hook khinh công trong `CharacterMotor` (thêm, không đổi hành vi).
+- Bot M2 lái thẳng + dò vật cản (spherecast) + xử lý kẹt; NavMesh khi có bản đồ M3 (T-028).
+Lựa chọn khác: thêm trường vào `IInputSource` (đụng file M1 và mọi nơi cài nó); để Combat gọi thẳng `CharacterMotor` (khóa logic chiến đấu vào Unity/Player, khó đưa lên server).
+Hệ quả: thêm 1 lớp nối nhỏ; logic chiến đấu và bot test được ngoài Unity.
+Người quyết: Claude theo ủy quyền toàn bộ của chủ dự án.
+
 ## Mẫu ADR
 ```
 ### ADR-xxx: <tiêu đề> — <trạng thái> (<ngày>)

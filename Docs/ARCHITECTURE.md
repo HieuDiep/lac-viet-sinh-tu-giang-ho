@@ -68,7 +68,28 @@ Mọi thông số cân bằng là ScriptableObject trong `Assets/_Project/Config
 | `VerticalSpeed` | float | Vận tốc dọc |
 | `Jump` | trigger | Bắt đầu nhảy |
 | `Dodge` | trigger | Bắt đầu né |
-(Combat bổ sung ở M2.)
+| `Attack` | trigger | Bắt đầu đòn nhẹ (M2) |
+| `HeavyAttack` | trigger | Bắt đầu đòn nặng |
+| `ComboIndex` | int | Bước combo hiện tại (0..4, -1 = đòn nặng) |
+| `WeaponType` | int | `LacViet.Combat.WeaponType` |
+| `Blocking` | bool | Đang đỡ |
+| `Stunned` | bool | Đang choáng |
+| `Hit` | trigger | Trúng đòn (không đỡ được) |
+| `Parried` | trigger | Phản đòn thành công (người đỡ) |
+| `Dead` | bool | Đã gục |
+`FighterAnimatorBridge` chỉ ghi tham số có trong controller.
+
+## 6b. M2: module chiến đấu (ADR-011)
+```
+Core      IDamageable, DamageInfo, IActionInputSource, IMotorState, IAerialMotor
+Combat    Logic/ (C# thuần: DamageCalculator, ComboController, GuardState, Health, ResourcePool, QingGongState)
+          Config/ (CombatConfig, WeaponConfig, QingGongConfig, WeaponPresets)  Unity/ (Fighter, QingGongController, FighterAnimatorBridge)
+Weapons   WeaponInventory (thuần), WeaponPickup, WeaponHolder            -> Core, Combat
+AI        BotBrain (thuần), BotConfig, BotController                     -> Core, Input, Combat, Weapons
+Gameplay  CombatCharacter, CombatInputGate, PlayerActionInput, adapter   -> tất cả ở trên + Player
+```
+Thứ tự chạy mỗi frame (`DefaultExecutionOrder`): PlayerInputSource/PlayerActionInput -100 → BotController -90 → CombatCharacter -80 → QingGongController -50 → CharacterMotor 0 → WeaponHolder 5 → Fighter 10.
+Mọi component có `AutoTick` + `Tick(dt)` để test (và server sau này) tự bước mô phỏng.
 
 ## 7. Ngân sách hiệu năng ban đầu (giả thuyết, sẽ hiệu chỉnh sau khi đo thiết bị thật)
 | Hạng mục | Mục tiêu mobile tầm trung |

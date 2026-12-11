@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5700a29b302bc349a2daf0db7a8ffbe, type: 3}
+  m_Name: W_SongDao
+  m_EditorClassIdentifier: LacViet.Combat::LacViet.Combat.WeaponConfig
+  weaponId: song_dao
+  displayName: "Song \u0111ao"
+  type: 5
+  combo:
+  - name: "Li\xEAn tr\u1EA3m 1"
+    damage: 7
+    windup: 0.15
+    active: 0.1
+    recovery: 0.2
+    range: 1.8
+    arcDegrees: 110
+    staminaCost: 5
+    hitStun: 0.2
+  - name: "Li\xEAn tr\u1EA3m 2"
+    damage: 7
+    windup: 0.15
+    active: 0.1
+    recovery: 0.2
+    range: 1.8
+    arcDegrees: 110
+    staminaCost: 5
+    hitStun: 0.2
+  - name: "Li\xEAn tr\u1EA3m 3"
+    damage: 8
+    windup: 0.15
+    active: 0.1
+    recovery: 0.2
+    range: 1.8
+    arcDegrees: 110
+    staminaCost: 5
+    hitStun: 0.2
+  - name: "Li\xEAn tr\u1EA3m 4"
+    damage: 8
+    windup: 0.15
+    active: 0.1
+    recovery: 0.22
+    range: 1.8
+    arcDegrees: 110
+    staminaCost: 5
+    hitStun: 0.25
+  - name: "Song s\xE1t"
+    damage: 14
+    windup: 0.25
+    active: 0.12
+    recovery: 0.45
+    range: 1.9
+    arcDegrees: 120
+    staminaCost: 9
+    hitStun: 0.45
+  heavy:
+    name: "L\u1ED1c xo\xE1y"
+    damage: 26
+    windup: 0.55
+    active: 0.3
+    recovery: 0.6
+    range: 1.9
+    arcDegrees: 360
+    staminaCost: 22
+    hitStun: 0.6
+  pickupPrefab: {fileID: 0}

@@ -1,0 +1,14 @@
+{
+    "name": "LacViet.AI",
+    "rootNamespace": "LacViet.AI",
+    "references": ["LacViet.Core", "LacViet.Input", "LacViet.Combat", "LacViet.Weapons"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
