@@ -53,6 +53,9 @@ Bằng chứng hợp lệ: file `*.xml` kết quả (số test, pass/fail), log,
 | TC-M1-06 | `MotorPlayModeTests.Slope30_IsClimbable_Slope50_IsNot` (đo độ cao lớn nhất đạt được, vì nhân vật đi tiếp và rơi khỏi đầu dốc; BUG-001) |
 | TC-M1-07 | `MotorPlayModeTests.Stairs_0_3m_AreClimbable` (đo độ cao lớn nhất, cùng lý do) |
 | TC-M1-SMOKE | `M1SceneSmokeTests.M1Scene_PlayerStandsOnFloor_CameraFollows_GeometryRenders`: nạp scene thật `M1_Movement`; sau 2 s nhân vật đứng trên sàn, camera cách dưới 8 m, mọi MeshRenderer có material và shader được hỗ trợ, nhân vật nằm trong khung hình |
+| TC-M1-ANIM-01 | `PlayerAnimationPlayModeTests.Idle_ThenRunning_BlendsLocomotionBySpeed`: đứng yên Speed≈0; chạy nhanh 1,2 s vẫn ở state Locomotion, Speed > walkSpeed, IsGrounded; hướng thân humanoid trùng hướng chạy (dot > 0,7) |
+| TC-M1-ANIM-02 | `PlayerAnimationPlayModeTests.Dodge_PlaysRoll_ThenReturnsToLocomotion`: né thì vào state Roll trong 0,4 s, rồi về Locomotion trong 2,5 s |
+| TC-M1-ANIM-03 | `PlayerAnimationPlayModeTests.Jump_GoesThroughJumpStates_AndLandsBackInLocomotion`: nhảy vào JumpStart/JumpLoop, tiếp đất và về Locomotion trong 3 s (không kẹt state) |
 | TC-M1-08 | `CameraPlayModeTests.Camera_NeverInsideGeometry_RotatingInCorner` (400 bước, 4 vòng 360°), `Camera_PitchIsClamped`, `Camera_UnobstructedKeepsFullDistance`, `Camera_FullRevolution_ReturnsToStartYaw` |
 | Bổ sung | `LowCeiling_StopsJumpWithoutClipping`; EditMode `ConfigTests` (giá trị mặc định và asset config hợp lệ, OrbitMath) |
 

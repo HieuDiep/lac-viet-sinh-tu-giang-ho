@@ -42,9 +42,24 @@ Trạng thái: `OPEN`, `IN_FIX`, `FIXED` (chờ retest), `VERIFIED`, `BLOCKED`, 
 ### BUG-003: Nhãn nút mất dấu tiếng Việt ("Nhảy" hiện "Nhy", "Chạy" hiện "Chy")
 - Nhiệm vụ: T-008 | Mức độ: MINOR | Trạng thái: VERIFIED | Người phát hiện: qa | Người sửa: mobile-ui
 - Nguyên nhân: font dựng sẵn `LegacyRuntime.ttf` thiếu ký tự Latin Extended Additional; WebGL không dùng được font hệ điều hành.
-- Cách sửa: nhúng Inter Regular (SIL OFL 1.1, ASSET_REGISTER A-006) và dùng trong `M1SceneBuilder`.
+- Cách sửa: nhúng Inter Regular (SIL OFL 1.1, ASSET_REGISTER U-006) và dùng trong `M1SceneBuilder`.
 - Bằng chứng: ảnh chụp bản Web hiện "Nhảy", "Né", "Chạy".
 - Vòng sửa: 1/5
+
+### BUG-004: Code đồ họa (nhánh art) không biên dịch trên Unity 6.3
+- Nhiệm vụ: T-041 | Mức độ: MAJOR | Trạng thái: VERIFIED | Người phát hiện: qa | Người sửa: character
+- Kết quả thực tế: `ArtSetup.cs` lỗi CS1061, `Material.enableGPUInstancing` không còn trong Unity 6000.3.
+- Cách sửa: bỏ 3 dòng gán `enableGPUInstancing = true` (URP dùng SRP Batcher, không cần). Không đổi gì khác trong code art.
+- Bằng chứng: compile 0 lỗi; 13 test art EditMode PASS trong `Logs/editmode.xml` (35/35).
+- Vòng sửa: 1/5
+
+### BUG-005: Ảnh xem trước T-009: kiếm dài 5 m, nhân vật chạy lùi, núi đá vôi lơ lửng, tường trơn
+- Nhiệm vụ: T-009 | Mức độ: MAJOR (hình ảnh) | Trạng thái: VERIFIED | Người phát hiện: qa (ảnh render) | Người sửa: character + world
+- Nguyên nhân: bone tay mang hệ số đơn vị FBX nên kiếm phóng to 5,05 m; mô hình Quaternius quay mặt về -Z còn motor dùng +Z; pivot núi đá không ở đáy; tường là khối trơn màu be.
+- Cách sửa: kiếm co về 0,95 m và đeo chéo sau lưng (bone `spine_03`), sẽ rút ra tay ở M2 khi có clip kiếm; xoay mô hình 180°; dìm chân núi đá dưới mặt nước; tường đá ong có bệ đá và mái ngói (chỉ phần hình, collider tường giữ nguyên); hoa nhỏ lại.
+- Test thêm: TC-M1-ANIM-01 kiểm tra hướng thân trùng hướng chạy.
+- Bằng chứng: `Docs/Evidence/T-009/10_run_arena.png`, `15_overview.png`; PlayMode 19/19.
+- Vòng sửa: 2/5
 
 ## Lỗi đang mở
 (Chưa có)

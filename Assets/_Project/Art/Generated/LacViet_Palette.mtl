@@ -1,0 +1,4 @@
+# LAC VIET shared palette material
+newmtl LacViet_Palette
+Kd 1 1 1
+map_Kd LacViet_Palette.png

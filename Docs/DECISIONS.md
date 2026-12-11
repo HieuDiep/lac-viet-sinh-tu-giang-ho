@@ -3,7 +3,9 @@
 Chủ sở hữu: architect (kỹ thuật), director (quy trình). Trạng thái: `PROPOSED`, `ACCEPTED`, `SUPERSEDED`, `REJECTED`.
 
 ## Chờ chủ dự án phê duyệt
-(Không có. Chủ dự án đồng ý toàn bộ đề xuất ngày 2026-12-11, xem bảng dưới.)
+| ID | Nội dung | Đề xuất |
+|---|---|---|
+| D-007 | Mua (tùy chọn) bản Source của Quaternius để có thêm animation võ thuật, 6 thân nhân vật, 20 kiểu tóc, 12 bộ trang phục, shader gió: UAL2 Source 14.99 USD, Universal Base Characters Source 19.99 USD, Modular Character Outfits Fantasy 15 USD (tổng ~50 USD). Đều CC0, cùng phong cách với asset đang dùng | Nên mua khi bắt đầu M2/T-042; chưa cần cho M1. Stylized Water 3 (50 USD) chỉ mua nếu shader nước tự viết không đạt |
 
 ## Đã duyệt ngày 2026-12-11 (chủ dự án: "đồng ý hết")
 | ID | Nội dung | Kết quả |
@@ -80,3 +82,8 @@ Quyết định:
 Lựa chọn khác đã cân nhắc:
 Hệ quả:
 ```
+
+### ADR-011: Hướng mỹ thuật "Hạ Long nắng chiều" — stylized low-poly, palette dùng chung, toon mềm — ACCEPTED (2026-12-10)
+Bối cảnh: chủ dự án yêu cầu đồ họa đẹp để giữ người chơi; game chạy Android tầm trung và Web (WebGL), máy dev chỉ có Intel HD 620; không mua asset khi chưa duyệt.
+Quyết định: bỏ hướng "bán tả thực" cũ, chuyển sang low-poly cách điệu flat-shaded, một texture bảng màu cho mọi đạo cụ tự dựng, shader `LacViet/StylizedLit` (ramp mềm + rim + gió), nước `LacViet/StylizedWater`, trời `LacViet/GradientSky`, hậu kỳ 2 mức (High/Low). Asset bên thứ ba ưu tiên CC0 cùng phong cách (Quaternius). Kiến trúc, núi đá vôi, tre, đạo cụ Việt tự dựng bằng code (`Tools/artgen`) để không phụ thuộc asset nước ngoài.
+Hệ quả: chi phí asset 0 đ; ít draw call (một material cho toàn bộ đạo cụ palette); dễ đổi màu cả thế giới. Đánh đổi: không có độ chi tiết tả thực; trang phục và binh khí Việt còn phải tự dựng (T-042, M2). Người quyết định: Claude (chủ dự án giao toàn quyền ngày 2026-12-11).
