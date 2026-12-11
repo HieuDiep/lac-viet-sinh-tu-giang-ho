@@ -145,9 +145,11 @@ namespace LacViet.Tests
 
         // ---------------- Match ----------------
 
+        private SurvivalHud _hud;
+
         private MatchSession MakeMatch(ProgressionService svc, Fighter player, WeaponHolder holder, ExtractionPoint boat, List<Fighter> rivals)
         {
-            var hud = Track(new GameObject("Hud")).AddComponent<SurvivalHud>();
+            var hud = _hud = Track(new GameObject("Hud")).AddComponent<SurvivalHud>();
             var session = Track(new GameObject("Match")).AddComponent<MatchSession>();
             session.AutoTick = false;
             session.LoadScenes = false;
@@ -173,7 +175,7 @@ namespace LacViet.Tests
             Assert.AreEqual(0, svc.Life.weapons.Count);
             for (int i = 0; i < 200 && !session.ResultShown; i++) session.Tick(Dt);
             Assert.IsTrue(session.ResultShown);
-            var hud = Object.FindAnyObjectByType<SurvivalHud>();
+            SurvivalHud hud = _hud;
             Assert.IsTrue(hud.ResultVisible);
             Assert.AreEqual("TỬ TRẬN", hud.ResultTitle);
             Assert.IsTrue(hud.ResultButton.interactable);
@@ -210,7 +212,7 @@ namespace LacViet.Tests
             pouch.Setup(bundle, null, 0f, 0f); // no collect delay in the test
             session.Tick(Dt);
             Assert.AreEqual(7, session.Loot.Carried.Silver, "walking over loot collects it");
-            StringAssert.Contains("7 bạc", Object.FindAnyObjectByType<SurvivalHud>().LootText);
+            StringAssert.Contains("7 bạc", _hud.LootText);
             for (int i = 0; i < 120 && session.Phase == MatchPhase.Playing; i++) session.Tick(Dt);
             Assert.AreEqual(MatchPhase.Extracted, session.Phase);
             Assert.IsFalse(svc.Life.inMatch);
