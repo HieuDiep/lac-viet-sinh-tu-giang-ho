@@ -60,7 +60,16 @@ namespace LacViet.Art.EditorTools
             "cloth_cream",
             "sash_green",
             "sash_pink",
-            "cloth_umber"
+            "cloth_umber",
+            "fur_orange",
+            "fur_white",
+            "hide_grey",
+            "fur_brown",
+            "scale_green",
+            "scale_jade",
+            "horn_ivory",
+            "eye_yellow"
+
 
         };
 

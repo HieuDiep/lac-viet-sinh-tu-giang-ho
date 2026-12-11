@@ -11,13 +11,16 @@ namespace LacViet.Art.Tests
     /// <summary>T-042: generated Vietnamese costumes.</summary>
     public sealed class CostumeTests
     {
-        private static CostumeSpec Spec(bool female)
+        private static CostumeSpec Spec(string preset)
         {
             var s = ScriptableObject.CreateInstance<CostumeSpec>();
-            s.name = female ? "TestFemale" : "TestMale";
-            if (female) s.ApplyFemaleDefaults(); else s.ApplyMaleDefaults();
+            s.name = "Test_" + preset;
+            s.ApplyPreset(preset);
             return s;
         }
+
+        private static readonly string[] Presets =
+            { CostumeSpec.PresetMale, CostumeSpec.PresetFemale, CostumeSpec.PresetGeneral, CostumeSpec.PresetFemaleHat };
 
         [Test]
         public void PaletteSwatches_MatchPythonPalette()
@@ -31,10 +34,10 @@ namespace LacViet.Art.Tests
         [Test]
         public void DefaultSpecs_UseOnlyPaletteColours()
         {
-            foreach (bool female in new[] { false, true })
+            foreach (string preset in Presets)
             {
-                CostumeSpec s = Spec(female);
-                foreach (string c in new[] { s.cloth, s.trim, s.inner, s.pants, s.skirt, s.belt, s.shoes, s.wrapColor }
+                CostumeSpec s = Spec(preset);
+                foreach (string c in new[] { s.cloth, s.trim, s.inner, s.pants, s.skirt, s.belt, s.shoes, s.wrapColor, s.armorColor, s.armorShade, s.armorTrim }
                                          .Concat(s.wrapBands.Select(b => b.color)))
                     Assert.IsTrue(PaletteSwatches.Contains(c), $"{s.name}: '{c}' is not a palette swatch");
                 Object.DestroyImmediate(s);
@@ -51,15 +54,20 @@ namespace LacViet.Art.Tests
             Assert.AreEqual(1f, w.weight0 + w.weight1 + w.weight2 + w.weight3, 1e-5f);
         }
 
-        [TestCase(false)]
-        [TestCase(true)]
-        public void Generator_BuildsEveryPieceWithinBudget(bool female)
+        [TestCase(CostumeSpec.PresetMale)]
+        [TestCase(CostumeSpec.PresetFemale)]
+        [TestCase(CostumeSpec.PresetGeneral)]
+        [TestCase(CostumeSpec.PresetFemaleHat)]
+        public void Generator_BuildsEveryPieceWithinBudget(string preset)
         {
-            CostumeSpec spec = Spec(female);
+            CostumeSpec spec = Spec(preset);
             CostumeMeshGenerator.Result r = CostumeBuilder.Generate(spec);
             try
             {
-                foreach (string piece in new[] { "Pants", "Shoes", "Tunic", "Collar", "Cuffs", "Skirt", "HeadWrap" })
+                var pieces = new System.Collections.Generic.List<string> { "Pants", "Shoes", "Tunic", "Collar", "Cuffs", "Skirt", "HeadWrap" };
+                if (spec.armor) pieces.Add("Armor");
+                if (spec.hat) pieces.Add("Hat");
+                foreach (string piece in pieces)
                 {
                     Assert.IsTrue(r.PieceTriangles.TryGetValue(piece, out int n), piece + " missing");
                     Assert.Greater(n, 0, piece + " is empty");

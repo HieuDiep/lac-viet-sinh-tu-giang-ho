@@ -19,13 +19,15 @@ namespace LacViet.Art.EditorTools
         public const string CostumeFolder = "Assets/_Project/Art/Characters/Costumes/";
         public const string PrefabFolder = "Assets/_Project/Prefabs/Characters/";
         public const string HairMaterial = ArtPaths.Materials + "LacViet_Hair.mat";
-        public const string EvidenceFolder = "Docs/Evidence/T-042/";
+        public const string EvidenceFolder = "Docs/Evidence/T-045/";
 
-        public static readonly (string id, bool female)[] Characters =
+        public static readonly (string id, string preset)[] Characters =
         {
-            ("VN_Male_VoSi", false),
-            ("VN_Female_NuHiep", true),
-        };
+            ("VN_Male_VoSi", CostumeSpec.PresetMale),
+            ("VN_Female_NuHiep", CostumeSpec.PresetFemale),
+            ("VN_Male_TuongQuan", CostumeSpec.PresetGeneral),
+            ("VN_Female_NonLa", CostumeSpec.PresetFemaleHat),
+        }
 
         public static string SpecPath(string id) => CostumeFolder + id + ".asset";
         public static string MeshPath(string id) => CostumeFolder + id + "_Costume.asset";
@@ -38,7 +40,7 @@ namespace LacViet.Art.EditorTools
             EditorUtility.DisplayDialog("LacViet", "Built:\n" + string.Join("\n", built), "OK");
         }
 
-        [MenuItem("LacViet/Characters/Capture Costume Preview (Docs/Evidence/T-042)")]
+        [MenuItem("LacViet/Characters/Capture Costume Preview (Docs/Evidence/T-045)")]
         public static void CaptureMenu()
         {
             if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) CapturePreview();
@@ -66,9 +68,9 @@ namespace LacViet.Art.EditorTools
             Material costumeMat = CostumeMaterial();
             Material hairMat = ArtSetup.GetOrCreateMaterial(HairMaterial, Shader.Find(ArtPaths.LitShader) ?? Shader.Find("Universal Render Pipeline/Lit"));
             var built = new List<string>();
-            foreach (var (id, female) in Characters)
+            foreach (var (id, preset) in Characters)
             {
-                CostumeSpec spec = GetOrCreateSpec(id, female);
+                CostumeSpec spec = GetOrCreateSpec(id, preset);
                 hairMat.SetColor("_BaseColor", spec.hairColor);
                 EditorUtility.SetDirty(hairMat);
                 built.Add(BuildCharacter(id, spec, costumeMat, hairMat));
@@ -77,12 +79,12 @@ namespace LacViet.Art.EditorTools
             return built;
         }
 
-        public static CostumeSpec GetOrCreateSpec(string id, bool female)
+        public static CostumeSpec GetOrCreateSpec(string id, string preset)
         {
             var spec = AssetDatabase.LoadAssetAtPath<CostumeSpec>(SpecPath(id));
             if (spec != null) return spec;
             spec = ScriptableObject.CreateInstance<CostumeSpec>();
-            if (female) spec.ApplyFemaleDefaults(); else spec.ApplyMaleDefaults();
+            spec.ApplyPreset(preset);
             AssetDatabase.CreateAsset(spec, SpecPath(id));
             return spec;
         }
@@ -221,7 +223,7 @@ namespace LacViet.Art.EditorTools
             // transform (root motion), so position and facing are set on the slot instead.
             var placed = new List<GameObject>();
             var slots = new List<Transform>();
-            float x = -0.7f;
+            float x = -0.55f * (Characters.Length - 1);
             foreach (var (id, _) in Characters)
             {
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath(id));
@@ -233,7 +235,7 @@ namespace LacViet.Art.EditorTools
                 go.transform.localRotation = Quaternion.identity;
                 placed.Add(go);
                 slots.Add(slot);
-                x += 1.4f;
+                x += 1.1f;
             }
 
             var camGo = new GameObject("Camera");
@@ -272,9 +274,9 @@ namespace LacViet.Art.EditorTools
             }
 
             // Quaternius models face +Z after the M1 setup rotates them 180°; the camera sits on +Z looking back.
-            Shot("unity_costumes_front.png", 180f, new Vector3(0f, 1.2f, 4.6f), new Vector3(0f, 0.95f, 0f));
-            Shot("unity_costumes_back.png", 0f, new Vector3(0f, 1.2f, 4.6f), new Vector3(0f, 0.95f, 0f));
-            Shot("unity_costumes_close.png", 180f, new Vector3(0f, 1.6f, 2.2f), new Vector3(0f, 1.45f, 0f));
+            Shot("unity_costumes_front.png", 180f, new Vector3(0f, 1.3f, 6.2f), new Vector3(0f, 0.95f, 0f));
+            Shot("unity_costumes_back.png", 0f, new Vector3(0f, 1.3f, 6.2f), new Vector3(0f, 0.95f, 0f));
+            Shot("unity_costumes_close.png", 180f, new Vector3(0f, 1.65f, 3.6f), new Vector3(0f, 1.4f, 0f));
             if (idle != null) AnimationMode.StopAnimationMode();
         }
 
