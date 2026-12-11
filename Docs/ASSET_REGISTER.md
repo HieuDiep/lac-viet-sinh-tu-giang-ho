@@ -32,7 +32,7 @@ Quy tắc:
 | U-007 | Vật liệu M1 `M1_RammedEarth`, `M1_Wood`, `M1_Terracotta`, `M1_RoofTile`, `M1_Stone`, `M1_Wall_DaOng` | Material (shader StylizedLit S-006) | Studio tự tạo (code `M1SceneBuilder`, `M1WallDressing`) | LẠC VIỆT studio | Độc quyền dự án | 0 | `Assets/_Project/Art/Materials/M1/` | IN_USE | Thay cho `PH_*.mat` trên tường và khối test |
 | U-008 | Texture tường đá ong `Wall_DaOng.png` 256² | Texture | Sinh bằng code `M1WallDressing.GenerateTexture` | LẠC VIỆT studio | Độc quyền dự án | 0 | `Assets/_Project/Art/Generated/M1/` | IN_USE | Viên đá ong so le, mạch vữa |
 | U-009 | Animator `Player.controller` | AnimatorController | Sinh bằng code `PlayerAnimatorBuilder` từ clip A-001 | LẠC VIỆT studio | Độc quyền dự án (clip CC0) | 0 | `Assets/_Project/Animations/Player.controller` | IN_USE | Tham số Speed/IsGrounded/VerticalSpeed/Jump/Dodge |
-| U-010 | Nhân vật Superhero_Male_FullBody (thân trần) + kiếm Sword | Mô hình | A-003, A-005 | Quaternius | CC0 | 0 | Trong scene `M1_Movement` | PLACEHOLDER | Chưa có trang phục Việt: thay ở T-042 |
+| U-010 | Nhân vật người chơi M1: prefab `VN_Male_VoSi` (thân Quaternius A-003 + trang phục võ sĩ Việt T-042) + kiếm Sword A-005 đeo lưng | Mô hình | A-003, A-005, trang phục studio tự sinh (T-042) | Quaternius; LẠC VIỆT studio | CC0 + độc quyền dự án | 0 | `Assets/_Project/Prefabs/Characters/VN_Male_VoSi.prefab`, dùng trong scene `M1_Movement` | IN_USE | Thay thân trần từ T-009 nhánh `feature/T-009-costume-player` |
 
 ## Studio tự tạo (tạo bằng code `Tools/artgen`, thuộc sở hữu dự án)
 | ID | Tên asset | Loại | Nguồn | Tác giả | Giấy phép | Chi phí | Đường dẫn trong dự án | Trạng thái | Ghi chú |
