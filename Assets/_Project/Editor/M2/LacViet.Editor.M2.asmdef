@@ -10,7 +10,8 @@
         "LacViet.Weapons",
         "LacViet.AI",
         "LacViet.Gameplay",
-        "UnityEngine.UI"
+        "UnityEngine.UI",
+        "LacViet.Art.Editor"
     ],
     "includePlatforms": [
         "Editor"

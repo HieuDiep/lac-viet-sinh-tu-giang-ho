@@ -53,6 +53,9 @@ Bằng chứng hợp lệ: file `*.xml` kết quả (số test, pass/fail), log,
 | TC-M1-06 | `MotorPlayModeTests.Slope30_IsClimbable_Slope50_IsNot` (đo độ cao lớn nhất đạt được, vì nhân vật đi tiếp và rơi khỏi đầu dốc; BUG-001) |
 | TC-M1-07 | `MotorPlayModeTests.Stairs_0_3m_AreClimbable` (đo độ cao lớn nhất, cùng lý do) |
 | TC-M1-SMOKE | `M1SceneSmokeTests.M1Scene_PlayerStandsOnFloor_CameraFollows_GeometryRenders`: nạp scene thật `M1_Movement`; sau 2 s nhân vật đứng trên sàn, camera cách dưới 8 m, mọi MeshRenderer có material và shader được hỗ trợ, nhân vật nằm trong khung hình |
+| TC-M1-ANIM-01 | `PlayerAnimationPlayModeTests.Idle_ThenRunning_BlendsLocomotionBySpeed`: đứng yên Speed≈0; chạy nhanh 1,2 s vẫn ở state Locomotion, Speed > walkSpeed, IsGrounded; hướng thân humanoid trùng hướng chạy (dot > 0,7) |
+| TC-M1-ANIM-02 | `PlayerAnimationPlayModeTests.Dodge_PlaysRoll_ThenReturnsToLocomotion`: né thì vào state Roll trong 0,4 s, rồi về Locomotion trong 2,5 s |
+| TC-M1-ANIM-03 | `PlayerAnimationPlayModeTests.Jump_GoesThroughJumpStates_AndLandsBackInLocomotion`: nhảy vào JumpStart/JumpLoop, tiếp đất và về Locomotion trong 3 s (không kẹt state) |
 | TC-M1-08 | `CameraPlayModeTests.Camera_NeverInsideGeometry_RotatingInCorner` (400 bước, 4 vòng 360°), `Camera_PitchIsClamped`, `Camera_UnobstructedKeepsFullDistance`, `Camera_FullRevolution_ReturnsToStartYaw` |
 | Bổ sung | `LowCeiling_StopsJumpWithoutClipping`; EditMode `ConfigTests` (giá trị mặc định và asset config hợp lệ, OrbitMath) |
 
@@ -99,6 +102,9 @@ Mở http://127.0.0.1:8080/ trong Chrome. Kiểm tra: thấy sàn, tường, d�
 | TC-M2-22 | Nút cảm ứng Đánh/Đỡ/Nhặt/Đổi trong Device Simulator | Thủ công | Nút hoạt động, trong safe area, không che joystick |
 | TC-M2-23 | 3 bot Dễ/Thường/Khó: khác biệt cảm nhận được, không đứng yên | Thủ công | Ghi nhận xét |
 | TC-M2-24 | Android thật | Thiết bị | Như TC-M2-22 |
+| TC-M2-25 | Scene M2: người chơi + 3 bot dùng nhân vật Quaternius (Humanoid), `Fighter.controller`, có vũ khí cầm tay, không còn capsule/màu debug | PlayMode `CombatAnimationPlayModeTests` | Đúng 4 nhân vật đạt |
+| TC-M2-26 | Tay không đánh → `Punch0`; cầm kiếm đánh → `Attack0`, `AttackSpeed` = 1 / thời lượng đòn; sau 2 s về `Locomotion` | PlayMode | Không kẹt trạng thái |
+| TC-M2-27 | Trúng đòn → `Hit`; chết → `Death` và giữ nguyên dù có nhảy/lăn; hồi sinh → `Locomotion` | PlayMode | Như mô tả |
 
 Kiểm tra sớm ngoài Unity (không thay Unity Test Runner): `Tools/LogicTests/run_logic_tests.sh` chạy 55 test logic EditMode trên mono.
 Dựng scene: `& $UNITY -batchmode -quit -projectPath . -executeMethod LacViet.EditorTools.M2SceneBuilder.BuildFromCommandLine -logFile Logs\scene_m2.log`

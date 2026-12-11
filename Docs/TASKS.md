@@ -19,8 +19,8 @@ Cột Vòng sửa: số vòng FIX đã dùng / tối đa 5.
 | T-006 | Camera người thứ ba 360° (tự viết, ADR-009), chống xuyên tường, độ nhạy cấu hình | gameplay | IN_REVIEW | 0/5 | Test camera không nằm trong collider sau 100 lần xoay sát tường. Bằng chứng 2026-12-11: `Logs/editmode.xml` 22/22, `Logs/playmode.xml` 16/16 (Unity 6000.3.30f1); chờ reviewer |
 | T-007 | Input Actions: bàn phím/chuột + gamepad | gameplay | IN_TEST | 0/5 | Thủ công + test input giả lập. Code compile và chạy trên Web; chờ chủ dự án chơi thử bằng bàn phím/chuột |
 | T-008 | Điều khiển cảm ứng: joystick trái, vùng xoay camera, nút Nhảy/Né, safe area | mobile-ui | IN_TEST | 1/5 | Device Simulator 16:9 & 19.5:9; máy Android thật. Joystick và nút hiện đúng trên Web, nhãn có dấu (BUG-003 đã sửa); chưa thử trên máy Android thật |
-| T-009 | Nhân vật placeholder humanoid + Animator (Idle/Walk/Run/Jump/Fall/Dodge) | character | TODO | 0/5 | Không trạng thái kẹt; đăng ký `PLACEHOLDER` |
-| T-010 | Build Android thử nghiệm M1 | optimization | TODO | 0/5 | APK cài được, chạy được; ghi thiết bị; FPS chỉ ghi nếu đo |
+| T-009 | Nhân vật humanoid + Animator (Idle/Walk/Jog/Sprint/Jump/Fall/Land/Roll), dựng cảnh làng Việt quanh sân test M1 | character | IN_REVIEW | 3/5 | EditMode 35/35, PlayMode 19/19 (TC-M1-ANIM-01..03); ảnh `Docs/Evidence/T-009/`; build Web chạy trên Chrome. Nhánh `feature/T-009-character-visuals` |
+| T-010 | Build Android thử nghiệm M1 | optimization | IN_TEST | 0/5 | APK cài được, chạy được; ghi thiết bị; FPS chỉ ghi nếu đo. 2026-12-11: APK build thành công 33,5 MB (ARM64, IL2CPP); chưa cài lên máy thật |
 | T-012 | Thử build Web (WebGL2) scene M1: đo kích thước tải, thời gian tải, FPS trên Chrome desktop và Chrome Android | optimization | IN_PROGRESS | 1/5 | Số liệu đo thật ghi vào PROGRESS; làm cơ sở chốt ADR-008. Build Web chạy được: 16,3 MB, build 303 s (máy 2 nhân); FPS chưa đo |
 | T-011 | QA tổng M1 + review | qa, reviewer | TODO | 0/5 | Báo cáo PASS/FAIL đầy đủ |
 
@@ -36,9 +36,18 @@ Cột Vòng sửa: số vòng FIX đã dùng / tối đa 5.
 | T-024 | Bot đối kháng: FSM Wander/SeekWeapon/Chase/Fight/Retreat, phản xạ theo độ khó (Dễ/Thường/Khó), đỡ/né sau thời gian phản xạ, combo, đi vòng, chống đứng yên + chống kẹt, `BotConfig` | bot | REVIEW | 5/5 | EditMode 10/10 qua (ngoài Unity); PlayMode TC-M2-14→18 chưa chạy |
 | T-025 | Glue gameplay: `CombatCharacter`, `CombatInputGate` (khóa di chuyển khi đánh/choáng, chậm khi đỡ, thể lực chạy/né), `PlayerActionInput` (PC, gamepad, cảm ứng) | gameplay | REVIEW | 5/5 | TC-M2-11, 12 |
 | T-026 | Scene `M2_Combat` (dựng từ code: arena M1 + 3 bot + 7 vũ khí + nút cảm ứng Đánh/Đỡ/Nhặt/Đổi + hồi sinh) | gameplay | IN_TEST | 1/5 | Chạy `M2SceneBuilder`, chơi thử 5 phút, 0 lỗi Console |
-| T-027 | Animator chiến đấu (tham số trong ARCHITECTURE §6) thay màu debug `FighterDebugVisual` | character | TODO | 0/5 | Không kẹt trạng thái; đăng ký asset |
+| T-027 | Animator chiến đấu (tham số trong ARCHITECTURE §6) thay màu debug `FighterDebugVisual`; bot dùng nhân vật T-009; vũ khí cầm tay | character | IN_TEST | 1/5 | `CombatAnimatorBuilder` → `Fighter.controller`; TC-M2-25→27 (chưa chạy trong Unity); đăng ký U-015, U-016 |
 | T-028 | Bot dùng NavMesh khi có bản đồ M3 (hiện lái thẳng + dò vật cản) | bot | TODO | 0/5 | Bot đi từ làng ra bến không kẹt |
 | T-029 | Layer `Character`, gán `hurtboxMask`/`obstacleMask` (giảm truy vấn vật lý) | architect | TODO | 0/5 | Profiler: số collider mỗi truy vấn giảm |
 | T-030 | QA M2: compile Unity, chạy EditMode + PlayMode, chơi thử TC-M2-21→24, review lại | qa, reviewer | IN_TEST (test tự động xong, còn chơi thử) | 5/5 | `Logs/*.xml` + báo cáo |
 
 > Ghi chú 2026-12-10: toàn bộ code M2 **chưa được Unity biên dịch**. Đã kiểm tra kiểu bằng mono (C# 7.2) với thư viện tham chiếu Unity 2021.3 + stub Input System/UI/Editor: 0 lỗi. Logic thuần đã chạy 55 test ngoài Unity (xem PROGRESS). Không task nào DONE cho tới khi có kết quả Unity Test Runner.
+
+## Mỹ thuật (song song M1–M3)
+| ID | Nhiệm vụ | Owner | Trạng thái | Vòng sửa | Tiêu chí chấp nhận / Bằng chứng |
+|---|---|---|---|---|---|
+| T-040 | Chốt hướng mỹ thuật, tìm và tải asset CC0, tự dựng asset Việt, shader toon/nước/trời, hậu kỳ mobile, scene trưng bày | world + character | IN_REVIEW | 0/5 | `python Tools/artgen/test_artgen.py` ALL PASS (15 props); ảnh `Docs/Evidence/T-040/`. Chưa biên dịch Unity → T-041 |
+| T-041 | Mở dự án trên máy có Unity: chạy `LacViet/Art/1→4`, biên dịch 3 shader, chạy EditMode `LacViet.Art.Tests.Editor`, chụp ArtShowcase trong Game view | qa | IN_PROGRESS | 1/5 | Đã chạy `ArtSetup.RunAllFromCommandLine`, 3 shader biên dịch, 13 test art EditMode PASS (sau khi bỏ `enableGPUInstancing`, BUG-004). Còn thiếu ảnh ArtShowcase |
+| T-042 | Trang phục Việt cho thân Quaternius: áo giao lĩnh, áo tứ thân, khăn vấn, nón lá đội đầu, giáp vảy | character | TODO | 0/5 | ≤ 15k tam giác/nhân vật; đúng ART_STYLE mục 4 |
+| T-043 | LOD cho tre (LOD1 ~3k tam giác, billboard xa) và núi đá vôi (LOD1) | world | TODO | 0/5 | Draw call/tam giác ArtShowcase giảm, đo bằng Frame Debugger |
+| T-044 | Animator nhân vật dùng clip UAL (Idle/Walk/Jog/Sprint/Jump/Roll) nối với CharacterMotor M1 | character | IN_REVIEW | 1/5 | Làm chung với T-009: `PlayerAnimatorBridge`, `Animations/Player.controller`, test TC-M1-ANIM-01..03 PASS |

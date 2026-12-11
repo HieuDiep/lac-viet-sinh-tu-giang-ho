@@ -1,4 +1,6 @@
 using System.IO;
+using System.Linq;
+using LacViet.Art.EditorTools;
 using LacViet.CameraSystem;
 using LacViet.Input;
 using LacViet.Input.Touch;
@@ -9,6 +11,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -22,7 +25,14 @@ namespace LacViet.EditorTools
     {
         public const string ScenePath = "Assets/_Project/Scenes/Test/M1_Movement.unity";
         private const string ConfigDir = "Assets/_Project/Config/Movement";
-        private const string MaterialDir = "Assets/_Project/Art/Placeholder/Materials";
+        public const string MovementConfigPath = ConfigDir + "/PlayerMovement.asset";
+        public const string AnimationConfigPath = ConfigDir + "/PlayerAnimation.asset";
+        public const string CharacterModelPath = ArtPaths.CharacterModels + "Superhero_Male_FullBody.fbx";
+        public const string SwordPath = ArtPaths.Weapons + "FBX/Sword.fbx";
+        private const float ModelYawOffset = 180f;
+        private const float SwordLengthMeters = 0.95f; // visual only; weapon stats live in M2 combat configs
+        // Stylized (LacViet/StylizedLit) materials for the test geometry; colours only, no textures.
+        private const string MaterialDir = "Assets/_Project/Art/Materials/M1";
         private const string UiFontPath = "Assets/_Project/Art/Fonts/Inter-Regular.ttf";
 
         [MenuItem("LacViet/Build M1 Movement Scene")]
@@ -52,24 +62,30 @@ namespace LacViet.EditorTools
             EnsureFolder(MaterialDir);
             EnsureFolder(Path.GetDirectoryName(ScenePath).Replace('\\', '/'));
 
-            var movement = LoadOrCreate<MovementConfig>($"{ConfigDir}/PlayerMovement.asset");
+            var movement = LoadOrCreate<MovementConfig>(MovementConfigPath);
+            var animCfg = LoadOrCreate<CharacterAnimationConfig>(AnimationConfigPath);
             var cameraCfg = LoadOrCreate<CameraConfig>($"{ConfigDir}/PlayerCamera.asset");
             var inputCfg = LoadOrCreate<InputConfig>($"{ConfigDir}/PlayerInput.asset");
 
-            var matGround = LoadOrCreateMaterial("PH_Ground", new Color(0.36f, 0.42f, 0.30f));
-            var matWall = LoadOrCreateMaterial("PH_Wall", new Color(0.62f, 0.58f, 0.50f));
-            var matRamp = LoadOrCreateMaterial("PH_Ramp", new Color(0.55f, 0.40f, 0.28f));
-            var matProp = LoadOrCreateMaterial("PH_Prop", new Color(0.70f, 0.30f, 0.22f));
-            var matPlayer = LoadOrCreateMaterial("PH_Player", new Color(0.15f, 0.35f, 0.70f));
+            var matGround = AssetDatabase.LoadAssetAtPath<Material>(ArtPaths.GroundMaterial)
+                            ?? LoadOrCreateMaterial("M1_Ground", new Color32(0x7a, 0xa6, 0x4a, 0xff));
+            var matWall = LoadOrCreateMaterial("M1_RammedEarth", new Color32(0xb8, 0x9a, 0x74, 0xff));
+            var matRamp = LoadOrCreateMaterial("M1_Wood", new Color32(0x8a, 0x5a, 0x36, 0xff));
+            var matProp = LoadOrCreateMaterial("M1_Terracotta", new Color32(0xa8, 0x55, 0x38, 0xff));
+            var controller = PlayerAnimatorBuilder.Build(movement, animCfg);
 
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
             BuildLighting();
             var arena = new GameObject("Arena").transform;
             BuildArena(arena, matGround, matWall, matRamp, matProp);
+            M1WallDressing.Dress(arena,
+                LoadOrCreateMaterial("M1_RoofTile", new Color32(0x9c, 0x4a, 0x2e, 0xff)),
+                LoadOrCreateMaterial("M1_Stone", new Color32(0x6e, 0x6a, 0x62, 0xff)));
+            M1SceneDressing.Dress(arena, matGround);
 
             GameObject touchRoot = BuildTouchUi(inputCfg, out TouchControls touchControls);
-            BuildPlayerAndCamera(movement, cameraCfg, inputCfg, touchControls, matPlayer);
+            BuildPlayerAndCamera(movement, animCfg, controller, cameraCfg, inputCfg, touchControls);
             touchRoot.transform.SetAsLastSibling();
 
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -85,15 +101,23 @@ namespace LacViet.EditorTools
             var sun = new GameObject("Sun");
             var light = sun.AddComponent<Light>();
             light.type = LightType.Directional;
-            light.intensity = 1.2f;
-            light.color = new Color(1f, 0.95f, 0.85f);
+            light.intensity = 1.5f;
+            light.color = new Color32(0xff, 0xe7, 0xc2, 0xff);
             light.shadows = LightShadows.Soft;
-            sun.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+            light.shadowStrength = 0.8f;
+            sun.transform.rotation = Quaternion.Euler(42f, -35f, 0f);
 
+            var sky = AssetDatabase.LoadAssetAtPath<Material>(ArtPaths.SkyMaterial);
+            if (sky != null) RenderSettings.skybox = sky;
             RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color(0.55f, 0.65f, 0.80f);
-            RenderSettings.ambientEquatorColor = new Color(0.45f, 0.45f, 0.42f);
-            RenderSettings.ambientGroundColor = new Color(0.25f, 0.23f, 0.20f);
+            RenderSettings.ambientSkyColor = new Color32(0x9c, 0xc3, 0xe6, 0xff);
+            RenderSettings.ambientEquatorColor = new Color32(0xd8, 0xcd, 0xb0, 0xff);
+            RenderSettings.ambientGroundColor = new Color32(0x6b, 0x64, 0x50, 0xff);
+            RenderSettings.fog = true;
+            RenderSettings.fogMode = FogMode.Linear;
+            RenderSettings.fogColor = new Color32(0xcf, 0xd9, 0xd2, 0xff);
+            RenderSettings.fogStartDistance = 70f;
+            RenderSettings.fogEndDistance = 380f;
             RenderSettings.sun = light;
         }
 
@@ -207,8 +231,8 @@ namespace LacViet.EditorTools
 
         // ---------- Player & camera ----------
 
-        private static void BuildPlayerAndCamera(MovementConfig movement, CameraConfig cameraCfg, InputConfig inputCfg,
-            TouchControls touch, Material playerMat)
+        private static void BuildPlayerAndCamera(MovementConfig movement, CharacterAnimationConfig animCfg,
+            RuntimeAnimatorController controller, CameraConfig cameraCfg, InputConfig inputCfg, TouchControls touch)
         {
             var player = new GameObject("Player");
             player.transform.position = new Vector3(0f, 0.05f, -4f);
@@ -217,29 +241,27 @@ namespace LacViet.EditorTools
             input.Setup(inputCfg, touch);
             var motor = player.AddComponent<CharacterMotor>();
 
-            // PLACEHOLDER visual (see Docs/ASSET_REGISTER.md): capsule body + facing marker.
-            var body = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            body.name = "PH_Body";
-            Object.DestroyImmediate(body.GetComponent<Collider>());
-            body.transform.SetParent(player.transform, false);
-            body.transform.localPosition = new Vector3(0f, movement.height / 2f, 0f);
-            body.transform.localScale = new Vector3(movement.radius * 2f, movement.height / 2f, movement.radius * 2f);
-            body.GetComponent<MeshRenderer>().sharedMaterial = playerMat;
-
-            var nose = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            nose.name = "PH_Facing";
-            Object.DestroyImmediate(nose.GetComponent<Collider>());
-            nose.transform.SetParent(player.transform, false);
-            nose.transform.localPosition = new Vector3(0f, movement.height * 0.8f, movement.radius);
-            nose.transform.localScale = new Vector3(0.2f, 0.12f, 0.25f);
-            nose.GetComponent<MeshRenderer>().sharedMaterial = playerMat;
+            Animator animator = BuildCharacterVisual(player.transform, movement, controller);
+            var bridge = player.AddComponent<PlayerAnimatorBridge>();
+            bridge.Setup(motor, animator, animCfg);
 
             var camGo = new GameObject("Main Camera") { tag = "MainCamera" };
             var cam = camGo.AddComponent<Camera>();
             cam.nearClipPlane = 0.1f;
-            cam.farClipPlane = 300f;
+            cam.farClipPlane = 600f;
             cam.fieldOfView = 60f;
             camGo.AddComponent<AudioListener>();
+            var camData = cam.GetUniversalAdditionalCameraData();
+            camData.renderPostProcessing = true;
+            camData.antialiasing = AntialiasingMode.FastApproximateAntialiasing;
+
+            var post = AssetDatabase.LoadAssetAtPath<VolumeProfile>(ArtPaths.PostHigh);
+            if (post != null)
+            {
+                var volume = new GameObject("Global Volume").AddComponent<Volume>();
+                volume.isGlobal = true;
+                volume.sharedProfile = post;
+            }
             var orbit = camGo.AddComponent<ThirdPersonCamera>();
             orbit.Setup(cameraCfg, player.transform, input);
 
@@ -248,6 +270,102 @@ namespace LacViet.EditorTools
             EditorUtility.SetDirty(input);
             EditorUtility.SetDirty(motor);
             EditorUtility.SetDirty(orbit);
+            EditorUtility.SetDirty(bridge);
+        }
+
+        /// <summary>
+        /// Quaternius base character (CC0, ASSET_REGISTER A-003), scaled so its height matches the
+        /// CharacterController. Purely visual: no colliders, no root motion.
+        /// </summary>
+        private static Animator BuildCharacterVisual(Transform player, MovementConfig movement, RuntimeAnimatorController controller)
+            => BuildCharacterVisual(player, movement, controller, CharacterModelPath, true);
+
+        /// <summary>Shared with M2 (bots, other body models). <paramref name="sheathedSword"/> adds the M1 back sword.</summary>
+        public static Animator BuildCharacterVisual(Transform player, MovementConfig movement, RuntimeAnimatorController controller,
+            string modelPath, bool sheathedSword)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(modelPath);
+            if (prefab == null) throw new System.InvalidOperationException($"Character model missing: {modelPath}");
+            var model = (GameObject)PrefabUtility.InstantiatePrefab(prefab, player);
+            model.name = "Character";
+            model.transform.localPosition = Vector3.zero;
+            // The Quaternius FBX faces -Z; turn it so the character looks where the motor moves (+Z).
+            model.transform.localRotation = Quaternion.Euler(0f, ModelYawOffset, 0f);
+            model.transform.localScale = Vector3.one;
+
+            var renderers = model.GetComponentsInChildren<Renderer>();
+            if (renderers.Length > 0)
+            {
+                Bounds b = renderers[0].bounds;
+                foreach (var r in renderers) b.Encapsulate(r.bounds);
+                if (b.size.y > 0.01f) model.transform.localScale = Vector3.one * (movement.height / b.size.y);
+                // Re-measure after scaling and stand the feet on the controller's base.
+                Bounds s2 = renderers[0].bounds;
+                foreach (var r in renderers) s2.Encapsulate(r.bounds);
+                model.transform.position += Vector3.up * (player.position.y - s2.min.y);
+                Debug.Log($"[M1SceneBuilder] Character bounds {b.size} -> scale {model.transform.localScale.x:F3}");
+            }
+            foreach (var c in model.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c);
+            foreach (var smr in model.GetComponentsInChildren<SkinnedMeshRenderer>())
+                smr.updateWhenOffscreen = false;
+
+            var animator = model.GetComponent<Animator>() ?? model.AddComponent<Animator>();
+            animator.runtimeAnimatorController = controller;
+            animator.applyRootMotion = false;
+            animator.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
+
+            if (sheathedSword) AttachSword(model);
+            return animator;
+        }
+
+        /// <summary>
+        /// Sword sheathed diagonally across the back (hilt over the right shoulder). The M1 clips are unarmed
+        /// locomotion, so a sword in the fist swings through the body; M2 draws it into hand_r with sword clips.
+        /// </summary>
+        private static void AttachSword(GameObject model)
+        {
+            Transform[] bones = model.GetComponentsInChildren<Transform>();
+            Transform back = bones.FirstOrDefault(t => t.name.ToLowerInvariant() is "spine_03" or "chest" or "spine.003")
+                             ?? bones.FirstOrDefault(t => t.name.ToLowerInvariant().StartsWith("spine"));
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(SwordPath);
+            if (back == null || prefab == null)
+            {
+                Debug.LogWarning("[M1SceneBuilder] spine bone or sword missing; character stays unarmed.");
+                return;
+            }
+            var sword = (GameObject)PrefabUtility.InstantiatePrefab(prefab, back);
+            sword.name = "Sword_Sheathed";
+            foreach (var c in sword.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c);
+
+            var mf = sword.GetComponentInChildren<MeshFilter>();
+            var rs = sword.GetComponentsInChildren<Renderer>();
+            if (mf == null || mf.sharedMesh == null || rs.Length == 0) return;
+
+            // Scale the blade to a real one-handed length (the bone carries the FBX unit scale).
+            Bounds wb = WorldBounds(rs);
+            float longest = Mathf.Max(wb.size.x, Mathf.Max(wb.size.y, wb.size.z));
+            if (longest > 1e-3f) sword.transform.localScale *= SwordLengthMeters / longest;
+
+            // Align the mesh's long axis with a diagonal across the back, hilt (mesh +axis end) up-right.
+            Vector3 ext = mf.sharedMesh.bounds.extents;
+            Vector3 axis = ext.x >= ext.y && ext.x >= ext.z ? Vector3.right : ext.y >= ext.z ? Vector3.up : Vector3.forward;
+            Vector3 current = mf.transform.TransformDirection(axis).normalized;
+            Transform root = model.transform.parent != null ? model.transform.parent : model.transform; // player axes
+            Vector3 target = (root.up * 0.85f + root.right * 0.5f).normalized;
+            sword.transform.rotation = Quaternion.FromToRotation(current, target) * sword.transform.rotation;
+
+            // Centre it just behind the shoulder blades.
+            wb = WorldBounds(rs);
+            Vector3 anchor = back.position - root.forward * 0.2f + root.up * 0.05f;
+            sword.transform.position += anchor - wb.center;
+            Debug.Log($"[M1SceneBuilder] Sword sheathed on {back.name}, length {longest:F2} m -> {SwordLengthMeters} m");
+        }
+
+        private static Bounds WorldBounds(Renderer[] rs)
+        {
+            Bounds b = rs[0].bounds;
+            foreach (var r in rs) b.Encapsulate(r.bounds);
+            return b;
         }
 
         // ---------- Touch UI ----------
@@ -367,14 +485,17 @@ namespace LacViet.EditorTools
         private static Material LoadOrCreateMaterial(string name, Color color)
         {
             string path = $"{MaterialDir}/{name}.mat";
+            Shader shader = Shader.Find(ArtPaths.LitShader);
+            if (shader == null) shader = Shader.Find("Universal Render Pipeline/Lit");
             var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
-            if (mat != null) return mat;
-            Shader shader = Shader.Find("Universal Render Pipeline/Lit");
-            if (shader == null) shader = Shader.Find("Standard");
-            mat = new Material(shader);
+            if (mat == null)
+            {
+                mat = new Material(shader);
+                AssetDatabase.CreateAsset(mat, path);
+            }
+            else if (mat.shader != shader) mat.shader = shader;
             if (mat.HasProperty("_BaseColor")) mat.SetColor("_BaseColor", color);
-            if (mat.HasProperty("_Color")) mat.SetColor("_Color", color);
-            AssetDatabase.CreateAsset(mat, path);
+            EditorUtility.SetDirty(mat);
             return mat;
         }
 
