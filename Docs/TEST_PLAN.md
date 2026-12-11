@@ -142,7 +142,7 @@ PlayMode `LacViet.Tests.World.PlayMode` (`M3MapPlayModeTests`, nạp scene thậ
 | TC-M3-26 | Tre, lúa, cỏ có gió | `Foliage_HasWind` |
 | TC-M3-27 | Bot không đứng yên trên bản đồ mới | `Bots_Move_OnTheMap` |
 | TC-M3-30 | Chơi thử: đi hết 12 địa danh, leo Đỉnh Bài Thơ, qua Hang Xuyên Thủy, lên nhà bè | Thủ công |
-| TC-M3-31 | FPS trên Android tầm trung | Thiết bị (T-056) |
+| TC-M3-31 | FPS trên Android tầm trung | Thiết bị (T-066) |
 
 Dựng scene: `& $UNITY -batchmode -quit -projectPath . -executeMethod LacViet.EditorTools.M3SceneBuilder.BuildFromCommandLine -logFile Logs\scene_m3.log`
 

@@ -427,7 +427,7 @@ def trong_dong() -> Mesh:
     return m
 
 
-# =============================================================== M3 Hạ Long map props (T-051)
+# =============================================================== M3 Hạ Long map props (T-061)
 def _deck(m: Mesh, x0, x1, z0, z1, top_y, plank=0.5, colors=("wood_light", "wood_mid")):
     """Plank deck along x from x0 to x1 (planks across), top at top_y, 0.12 m thick."""
     n = max(1, int(round((x1 - x0) / plank)))

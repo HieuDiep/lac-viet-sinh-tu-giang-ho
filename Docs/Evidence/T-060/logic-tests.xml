@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <test-run id="2" name="LogicTests.exe" fullname="/tmp/tmp.OJIz885wbj/LogicTests.exe" testcasecount="75" result="Passed" start-time="2026-12-11T17:38:10.7974160Z" end-time="2026-12-11T17:38:11.5990800Z" duration="0.801602" total="75" passed="75" failed="0" inconclusive="0" skipped="0" warnings="0" asserts="52916" random-seed="1704576626">
-  <command-line><![CDATA[/tmp/tmp.OJIz885wbj/LogicTests.exe --result=/home/user/lac-viet-sinh-tu-giang-ho/Docs/Evidence/T-050/logic-tests.xml]]></command-line>
+  <command-line><![CDATA[/tmp/tmp.OJIz885wbj/LogicTests.exe --result=/home/user/lac-viet-sinh-tu-giang-ho/Docs/Evidence/T-060/logic-tests.xml]]></command-line>
   <filter />
   <test-suite type="Assembly" id="1084" name="LogicTests.exe" fullname="/tmp/tmp.OJIz885wbj/LogicTests.exe" runstate="Runnable" testcasecount="75" result="Passed" start-time="2026-12-11T17:38:10.7974160Z" end-time="2026-12-11T17:38:11.5990800Z" duration="0.801602" total="75" passed="75" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="52916">
     <environment framework-version="3.13.3.0" clr-version="4.0.30319.42000" os-version="Unix 6.18.44.1523" platform="Unix" cwd="/tmp/tmp.OJIz885wbj" machine-name="vm" user="root" user-domain="vm" culture="" uiculture="" os-architecture="x64" />

@@ -46,14 +46,14 @@ Cột Vòng sửa: số vòng FIX đã dùng / tối đa 5.
 ## Milestone 3 — Bản đồ Hạ Long (nhánh `claude/project-thread-q83xgm`)
 | ID | Nhiệm vụ | Owner | Trạng thái | Vòng sửa | Tiêu chí chấp nhận / Ghi chú |
 |---|---|---|---|---|---|
-| T-050 | Module `LacViet.World`: hàm độ cao đảo ~1 km (bờ biển, bãi cát, đồi, ruộng bậc thang, nền phẳng, hồ, suối), terrain low-poly chia 100 chunk sinh lúc load, `HaLongMapConfig` | world | IN_TEST | 0/5 | EditMode TC-M3-01→16 (75/75 logic test qua trên mono); ảnh `Docs/Evidence/T-050/map_overview_logic.png`; chờ Unity |
-| T-051 | Mô hình mới (artgen): nhà bè Cửa Vạn, chùa một cột + cầu dẫn, cầu tàu, cầu gỗ, vòm đá Hang Xuyên Thủy, thuyền thúng, thuyền nan, ruộng lúa, nhà ba gian biến thể B (nội thất khác) | world | IN_TEST | 0/5 | `python Tools/artgen/test_artgen.py` ALL PASS (27 props) |
-| T-052 | Bố trí 12 địa danh, nội thất, cầu qua suối, tre, thông, lúa, cỏ, đá; 16 điểm hồi sinh (dùng cho M4) | world | IN_TEST | 0/5 | TC-M3-07→15 |
-| T-053 | Tên địa danh hiện khi đi tới (`LandmarkToast`), tường biên vô hình, `OutOfBoundsGuard` | world + gameplay | IN_TEST | 0/5 | TC-M3-24, 25 |
-| T-054 | `M3SceneBuilder` → `Scenes/Maps/M3_HaLong.unity` (lấy người chơi, bot, vũ khí từ M2), ánh sáng nắng chiều, sương 90→520 m, LODGroup | world | IN_TEST | 0/5 | Dựng scene exit 0; PlayMode TC-M3-20→27 |
+| T-060 | Module `LacViet.World`: hàm độ cao đảo ~1 km (bờ biển, bãi cát, đồi, ruộng bậc thang, nền phẳng, hồ, suối), terrain low-poly chia 100 chunk sinh lúc load, `HaLongMapConfig` | world | IN_TEST | 0/5 | EditMode TC-M3-01→16 (75/75 logic test qua trên mono); ảnh `Docs/Evidence/T-060/map_overview_logic.png`; chờ Unity |
+| T-061 | Mô hình mới (artgen): nhà bè Cửa Vạn, chùa một cột + cầu dẫn, cầu tàu, cầu gỗ, vòm đá Hang Xuyên Thủy, thuyền thúng, thuyền nan, ruộng lúa, nhà ba gian biến thể B (nội thất khác) | world | IN_TEST | 0/5 | `python Tools/artgen/test_artgen.py` ALL PASS (27 props) |
+| T-062 | Bố trí 12 địa danh, nội thất, cầu qua suối, tre, thông, lúa, cỏ, đá; 16 điểm hồi sinh (dùng cho M4) | world | IN_TEST | 0/5 | TC-M3-07→15 |
+| T-063 | Tên địa danh hiện khi đi tới (`LandmarkToast`), tường biên vô hình, `OutOfBoundsGuard` | world + gameplay | IN_TEST | 0/5 | TC-M3-24, 25 |
+| T-064 | `M3SceneBuilder` → `Scenes/Maps/M3_HaLong.unity` (lấy người chơi, bot, vũ khí từ M2), ánh sáng nắng chiều, sương 90→520 m, LODGroup | world | IN_TEST | 0/5 | Dựng scene exit 0; PlayMode TC-M3-20→27 |
 | T-043 | LOD1 cho tre (1.0k–2.5k tam giác) | world | IN_TEST | 0/5 | Dùng trong LODGroup của M3 |
-| T-055 | QA M3 trong Unity + chụp ảnh + build Web | qa | TODO | 0/5 | `Logs/*.xml`, ảnh `Docs/Evidence/T-050/` |
-| T-056 | Đo FPS bản đồ M3 trên Android tầm trung | optimization | TODO | 0/5 | Chỉ ghi số đo thật |
+| T-065 | QA M3 trong Unity + chụp ảnh + build Web | qa | TODO | 0/5 | `Logs/*.xml`, ảnh `Docs/Evidence/T-060/` |
+| T-066 | Đo FPS bản đồ M3 trên Android tầm trung | optimization | TODO | 0/5 | Chỉ ghi số đo thật |
 | T-028 | Bot dùng NavMesh trên bản đồ M3 | bot | TODO | 0/5 | Bot đi từ làng ra bến không kẹt |
 
 ## Mỹ thuật (song song M1–M3)

@@ -83,7 +83,7 @@ Quyết định:
 - Nước là một mặt phẳng ở cao độ 0; suối và hồ là chỗ đất khoét dưới 0. Quanh đảo là vùng nước nông lội được (sâu 1.1 m) tới tường biên vô hình (bán kính 560 m); ngoài đó là vịnh sâu và núi đá vôi trang trí.
 - 12 địa danh (làng cổ, rừng tre, ruộng bậc thang, Đỉnh Bài Thơ, Hang Xuyên Thủy, chùa Liên Trì, làng chài Cửa Vạn, Bãi Ti Tốp, Hòn Gà Chọi, Hòn Trống Mái, Đồi Thông Gò Nam, Miếu Sơn Thần); tên hiện khi người chơi tới.
 Lựa chọn khác: Unity Terrain + splat map; mesh terrain lưu thành asset (tăng dung lượng repo/Web vài MB).
-Hệ quả: tải scene tốn thêm thời gian sinh terrain + cook collider (đo trên máy thật ở T-056); bơi chưa có (lội nước nông). Người quyết: Claude theo ủy quyền của chủ dự án.
+Hệ quả: tải scene tốn thêm thời gian sinh terrain + cook collider (đo trên máy thật ở T-066); bơi chưa có (lội nước nông). Người quyết: Claude theo ủy quyền của chủ dự án.
 
 ## Mẫu ADR
 ```
