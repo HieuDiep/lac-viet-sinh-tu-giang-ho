@@ -1,0 +1,27 @@
+{
+    "name": "LacViet.Network",
+    "rootNamespace": "LacViet.Network",
+    "references": [
+        "LacViet.Core",
+        "LacViet.Input",
+        "LacViet.Player",
+        "LacViet.Combat",
+        "LacViet.Gameplay",
+        "LacViet.CameraSystem",
+        "Unity.Netcode.Runtime",
+        "Unity.Networking.Transport",
+        "Unity.Services.Core",
+        "Unity.Services.Authentication",
+        "Unity.Services.Multiplayer",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

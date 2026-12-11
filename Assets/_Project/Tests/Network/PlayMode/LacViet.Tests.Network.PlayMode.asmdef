@@ -1,0 +1,26 @@
+{
+    "name": "LacViet.Tests.Network.PlayMode",
+    "rootNamespace": "LacViet.Tests",
+    "references": [
+        "UnityEngine.TestRunner",
+        "LacViet.Core",
+        "LacViet.Combat",
+        "LacViet.Player",
+        "LacViet.Network",
+        "Unity.Netcode.Runtime",
+        "Unity.Networking.Transport"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
