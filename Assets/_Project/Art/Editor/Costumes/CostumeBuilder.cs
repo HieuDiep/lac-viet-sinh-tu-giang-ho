@@ -217,22 +217,23 @@ namespace LacViet.Art.EditorTools
 
             var idle = FindClip("Idle_Loop");
             if (idle != null) AnimationMode.StartAnimationMode();
+            // Each character sits under its own slot: sampling a humanoid clip writes the character root's
+            // transform (root motion), so position and facing are set on the slot instead.
             var placed = new List<GameObject>();
-            float x = -0.6f;
+            var slots = new List<Transform>();
+            float x = -0.7f;
             foreach (var (id, _) in Characters)
             {
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath(id));
                 if (prefab == null) continue;
-                var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
-                go.transform.position = new Vector3(x, 0f, 0f);
-                if (idle != null)
-                {
-                    AnimationMode.BeginSampling();
-                    AnimationMode.SampleAnimationClip(go, idle, 0.5f);
-                    AnimationMode.EndSampling();
-                }
+                var slot = new GameObject("Slot_" + id).transform;
+                slot.position = new Vector3(x, 0f, 0f);
+                var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, slot);
+                go.transform.localPosition = Vector3.zero;
+                go.transform.localRotation = Quaternion.identity;
                 placed.Add(go);
-                x += 1.2f;
+                slots.Add(slot);
+                x += 1.4f;
             }
 
             var camGo = new GameObject("Camera");
@@ -241,13 +242,35 @@ namespace LacViet.Art.EditorTools
             cam.backgroundColor = new Color(0.81f, 0.88f, 0.91f);
             cam.fieldOfView = 32f;
 
+            // All characters must be sampled inside ONE Begin/EndSampling block: a new block reverts earlier samples.
+            void Pose()
+            {
+                if (idle == null) return;
+                AnimationMode.BeginSampling();
+                foreach (var go in placed) AnimationMode.SampleAnimationClip(go, idle, 0.5f);
+                AnimationMode.EndSampling();
+            }
+
+            // Horizontal centre of the posed characters, so the camera frames them whatever the mesh pivots are.
+            float CentreX()
+            {
+                var rs = placed.SelectMany(g => g.GetComponentsInChildren<Renderer>()).ToList();
+                if (rs.Count == 0) return 0f;
+                Bounds b = rs[0].bounds;
+                foreach (var r in rs) b.Encapsulate(r.bounds);
+                return b.center.x;
+            }
+
             void Shot(string file, float yaw, Vector3 camPos, Vector3 look)
             {
-                foreach (var go in placed) go.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
-                cam.transform.position = camPos;
-                cam.transform.LookAt(look);
+                foreach (var slot in slots) slot.rotation = Quaternion.Euler(0f, yaw, 0f);
+                Pose();
+                float cx = CentreX();
+                cam.transform.position = camPos + new Vector3(cx, 0f, 0f);
+                cam.transform.LookAt(look + new Vector3(cx, 0f, 0f));
                 Save(cam, EvidenceFolder + file, 1280, 720);
             }
+
             // Quaternius models face +Z after the M1 setup rotates them 180°; the camera sits on +Z looking back.
             Shot("unity_costumes_front.png", 180f, new Vector3(0f, 1.2f, 4.6f), new Vector3(0f, 0.95f, 0f));
             Shot("unity_costumes_back.png", 0f, new Vector3(0f, 1.2f, 4.6f), new Vector3(0f, 0.95f, 0f));
@@ -255,13 +278,8 @@ namespace LacViet.Art.EditorTools
             if (idle != null) AnimationMode.StopAnimationMode();
         }
 
-        private static AnimationClip FindClip(string name)
-        {
-            foreach (string lib in new[] { "UAL1_Standard.fbx", "UAL2_Standard.fbx" })
-                foreach (Object o in AssetDatabase.LoadAllAssetsAtPath(ArtPaths.AnimationLibrary + lib))
-                    if (o is AnimationClip c && !c.name.StartsWith("__preview") && c.name.EndsWith(name)) return c;
-            return null;
-        }
+        // Exact-name match: a suffix match would pick "Crouch_Idle_Loop" before "Idle_Loop".
+        private static AnimationClip FindClip(string name) => ArtShowcaseBuilder.FindClip(name);
 
         private static void Save(Camera cam, string path, int w, int h)
         {
