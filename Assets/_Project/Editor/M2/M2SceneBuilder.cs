@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using LacViet.Art.EditorTools;
 using LacViet.AI;
 using LacViet.Combat;
 using LacViet.Gameplay;
@@ -78,7 +80,9 @@ namespace LacViet.EditorTools
             var botNormal = LoadOrCreate<BotConfig>($"{AIDir}/Bot_Thuong.asset", b => b.ApplyPreset(BotDifficulty.Normal));
             var botHard = LoadOrCreate<BotConfig>($"{AIDir}/Bot_Kho.asset", b => b.ApplyPreset(BotDifficulty.Hard));
 
-            var matBot = LoadOrCreateMaterial("PH_Bot", new Color(0.70f, 0.18f, 0.15f));
+            var animCfg = AssetDatabase.LoadAssetAtPath<CharacterAnimationConfig>(M1SceneBuilder.AnimationConfigPath);
+            if (animCfg == null) throw new System.InvalidOperationException("Missing " + M1SceneBuilder.AnimationConfigPath);
+            RuntimeAnimatorController fighterController = CombatAnimatorBuilder.Build(movement, animCfg);
             var matWeapon = LoadOrCreateMaterial("PH_Weapon", new Color(0.85f, 0.75f, 0.35f));
 
             // 3. Touch buttons for combat (live under the M1 SafeArea, so they hide/show with the other touch controls).
@@ -110,14 +114,17 @@ namespace LacViet.EditorTools
             qg.Setup(qingGong, actions, null);
             var link = player.AddComponent<CombatCharacter>();
             link.SetReferences(rawInput, qg);
-            AddDebugVisual(player, fighter, new Color(0.15f, 0.35f, 0.70f));
-            MarkDirty(actions, fighter, holder, qg, link);
+            Animator playerAnimator = player.GetComponentInChildren<Animator>();
+            if (playerAnimator == null) throw new System.InvalidOperationException("M1 player has no Animator (T-009 character missing)");
+            playerAnimator.runtimeAnimatorController = fighterController;
+            AddCombatVisuals(player, fighter, playerAnimator);
+            MarkDirty(actions, fighter, holder, qg, link, playerAnimator);
 
             // 5. Bots.
             var tracked = new List<Fighter> { fighter };
-            tracked.Add(CreateBot("Bot_De", new Vector3(-25f, 0.05f, -6f), botEasy, 1, movement, combat, unarmed, matBot));
-            tracked.Add(CreateBot("Bot_Thuong", new Vector3(25f, 0.05f, -8f), botNormal, 2, movement, combat, unarmed, matBot));
-            tracked.Add(CreateBot("Bot_Kho", new Vector3(0f, 0.05f, 26f), botHard, 3, movement, combat, unarmed, matBot));
+            tracked.Add(CreateBot("Bot_De", new Vector3(-25f, 0.05f, -6f), botEasy, 1, movement, animCfg, fighterController, combat, unarmed));
+            tracked.Add(CreateBot("Bot_Thuong", new Vector3(25f, 0.05f, -8f), botNormal, 2, movement, animCfg, fighterController, combat, unarmed));
+            tracked.Add(CreateBot("Bot_Kho", new Vector3(0f, 0.05f, 26f), botHard, 3, movement, animCfg, fighterController, combat, unarmed));
 
             // 6. Weapon pickups (two near the player, the rest spread around the arena).
             var pickupRoot = new GameObject("WeaponPickups").transform;
@@ -142,8 +149,24 @@ namespace LacViet.EditorTools
 
         // ---------- Bots & pickups ----------
 
+        /// <summary>Bots use the female Quaternius body (player is male) so they read apart at a glance.</summary>
+        public const string BotModelPath = ArtPaths.CharacterModels + "Superhero_Female_FullBody.fbx";
+
+        /// <summary>Hand-held model per WeaponType (index) and its visual length in metres. PLACEHOLDER: European
+        /// Quaternius weapons (ASSET_REGISTER A-005) until Vietnamese weapon models exist.</summary>
+        private static readonly (string file, float length)[] WeaponModels =
+        {
+            (null, 0f),               // Unarmed
+            ("Sword.fbx", 0.95f),     // Kiếm
+            ("Sword_2.fbx", 0.9f),    // Đao
+            ("Spear.fbx", 2.0f),      // Thương
+            ("Spear.fbx", 1.8f),      // Côn (placeholder)
+            ("Dagger.fbx", 0.55f),    // Song đao (right hand only for now)
+            ("Dagger_2.fbx", 0.4f),   // Quạt sắt (placeholder)
+        };
+
         private static Fighter CreateBot(string name, Vector3 position, BotConfig botConfig, int index, MovementConfig movement,
-            CombatConfig combat, WeaponConfig unarmed, Material mat)
+            CharacterAnimationConfig animCfg, RuntimeAnimatorController controller, CombatConfig combat, WeaponConfig unarmed)
         {
             var go = new GameObject(name);
             go.transform.position = position;
@@ -160,35 +183,71 @@ namespace LacViet.EditorTools
             bot.Setup(botConfig, fighter, holder, index);
             link.SetReferences(bot, null);
 
-            // PLACEHOLDER body (ASSET_REGISTER A-001).
-            var body = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            body.name = "PH_Body";
-            Object.DestroyImmediate(body.GetComponent<Collider>());
-            body.transform.SetParent(go.transform, false);
-            body.transform.localPosition = new Vector3(0f, movement.height / 2f, 0f);
-            body.transform.localScale = new Vector3(movement.radius * 2f, movement.height / 2f, movement.radius * 2f);
-            body.GetComponent<MeshRenderer>().sharedMaterial = mat;
+            // Same rig, clips and controller as the player (T-009), no sheathed sword.
+            Animator animator = M1SceneBuilder.BuildCharacterVisual(go.transform, movement, controller, BotModelPath, false);
+            var locomotion = go.AddComponent<PlayerAnimatorBridge>();
+            locomotion.Setup(motor, animator, animCfg);
+            AddCombatVisuals(go, fighter, animator);
 
-            var nose = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            nose.name = "PH_Facing";
-            Object.DestroyImmediate(nose.GetComponent<Collider>());
-            nose.transform.SetParent(go.transform, false);
-            nose.transform.localPosition = new Vector3(0f, movement.height * 0.8f, movement.radius);
-            nose.transform.localScale = new Vector3(0.2f, 0.12f, 0.25f);
-            nose.GetComponent<MeshRenderer>().sharedMaterial = mat;
-
-            AddDebugVisual(go, fighter, new Color(0.70f, 0.18f, 0.15f));
-            MarkDirty(motor, fighter, holder, bot, link);
+            MarkDirty(motor, fighter, holder, bot, link, locomotion);
             return fighter;
         }
 
-        private static void AddDebugVisual(GameObject character, Fighter fighter, Color color)
+        /// <summary>Combat animation bridge plus hand-held weapon models for one character.</summary>
+        private static void AddCombatVisuals(GameObject character, Fighter fighter, Animator animator)
         {
-            var renderers = new List<Renderer>();
-            foreach (var r in character.GetComponentsInChildren<MeshRenderer>()) renderers.Add(r);
-            var visual = character.AddComponent<FighterDebugVisual>();
-            visual.Setup(fighter, renderers.ToArray(), color);
-            EditorUtility.SetDirty(visual);
+            var bridge = character.AddComponent<FighterAnimatorBridge>();
+            bridge.Setup(fighter, animator);
+
+            Transform[] bones = animator.GetComponentsInChildren<Transform>(true);
+            Transform hand = bones.FirstOrDefault(t => IsRightHand(t.name));
+            var models = new GameObject[WeaponModels.Length];
+            if (hand == null) Debug.LogWarning($"[M2SceneBuilder] {character.name}: right hand bone not found; no held weapons");
+            else
+            {
+                for (int i = 0; i < WeaponModels.Length; i++)
+                {
+                    if (WeaponModels[i].file == null) continue;
+                    GameObject m = InstantiateWeapon(WeaponModels[i].file, WeaponModels[i].length, hand);
+                    if (m == null) continue;
+                    m.name = "Held_" + (WeaponType)i;
+                    m.SetActive(false);
+                    models[i] = m;
+                }
+            }
+            GameObject sheathed = bones.Select(t => t.gameObject).FirstOrDefault(g => g.name == "Sword_Sheathed");
+            var held = character.AddComponent<HeldWeaponVisual>();
+            held.Setup(fighter, models, sheathed);
+            MarkDirty(bridge, held);
+        }
+
+        private static bool IsRightHand(string boneName)
+        {
+            string n = boneName.ToLowerInvariant();
+            return n == "hand_r" || n == "hand.r" || n == "righthand";
+        }
+
+        /// <summary>
+        /// Instantiates a Quaternius weapon under <paramref name="parent"/> scaled to <paramref name="length"/> metres.
+        /// Under a hand bone the FBX's own pivot and axes are kept (the packs share Quaternius conventions).
+        /// </summary>
+        private static GameObject InstantiateWeapon(string file, float length, Transform parent)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(ArtPaths.Weapons + "FBX/" + file);
+            if (prefab == null) { Debug.LogWarning($"[M2SceneBuilder] weapon model missing: {file}"); return null; }
+            var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent);
+            go.transform.localPosition = Vector3.zero;
+            go.transform.localRotation = Quaternion.identity;
+            foreach (var c in go.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c);
+            var rs = go.GetComponentsInChildren<Renderer>();
+            if (rs.Length > 0)
+            {
+                Bounds b = rs[0].bounds;
+                foreach (var r in rs) b.Encapsulate(r.bounds);
+                float longest = Mathf.Max(b.size.x, Mathf.Max(b.size.y, b.size.z));
+                if (longest > 1e-3f) go.transform.localScale *= length / longest;
+            }
+            return go;
         }
 
         private static void CreatePickup(Transform parent, WeaponConfig weapon, Vector3 position, Material mat)
@@ -196,14 +255,30 @@ namespace LacViet.EditorTools
             var go = new GameObject("Pickup_" + weapon.weaponId);
             go.transform.SetParent(parent, false);
             go.transform.position = position;
-            // PLACEHOLDER visual (ASSET_REGISTER A-007): a bar whose length follows the weapon's reach.
-            var visual = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            visual.name = "PH_WeaponVisual";
-            Object.DestroyImmediate(visual.GetComponent<Collider>());
-            visual.transform.SetParent(go.transform, false);
-            visual.transform.localPosition = new Vector3(0f, 0.15f, 0f);
-            visual.transform.localScale = new Vector3(0.12f, 0.12f, Mathf.Max(0.6f, weapon.OpeningRange * 0.5f));
-            visual.GetComponent<MeshRenderer>().sharedMaterial = mat;
+            int type = (int)weapon.type;
+            GameObject model = type > 0 && type < WeaponModels.Length && WeaponModels[type].file != null
+                ? InstantiateWeapon(WeaponModels[type].file, WeaponModels[type].length, go.transform) : null;
+            if (model != null)
+            {
+                // Lay the weapon flat: rotate its longest axis onto the ground, then lift it to rest on the floor.
+                var rs = model.GetComponentsInChildren<Renderer>();
+                Bounds b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
+                if (b.size.y >= b.size.x && b.size.y >= b.size.z) model.transform.rotation = Quaternion.Euler(90f, 0f, 0f) * model.transform.rotation;
+                b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
+                model.transform.position += new Vector3(position.x - b.center.x, position.y + 0.05f - b.min.y, position.z - b.center.z);
+                model.name = "WeaponVisual";
+            }
+            else
+            {
+                // PLACEHOLDER visual (ASSET_REGISTER U-011): a bar whose length follows the weapon's reach.
+                var visual = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                visual.name = "PH_WeaponVisual";
+                Object.DestroyImmediate(visual.GetComponent<Collider>());
+                visual.transform.SetParent(go.transform, false);
+                visual.transform.localPosition = new Vector3(0f, 0.15f, 0f);
+                visual.transform.localScale = new Vector3(0.12f, 0.12f, Mathf.Max(0.6f, weapon.OpeningRange * 0.5f));
+                visual.GetComponent<MeshRenderer>().sharedMaterial = mat;
+            }
             var pickup = go.AddComponent<WeaponPickup>();
             pickup.Setup(weapon, 0f);
             EditorUtility.SetDirty(pickup);

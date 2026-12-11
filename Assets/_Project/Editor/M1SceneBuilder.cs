@@ -278,9 +278,14 @@ namespace LacViet.EditorTools
         /// CharacterController. Purely visual: no colliders, no root motion.
         /// </summary>
         private static Animator BuildCharacterVisual(Transform player, MovementConfig movement, RuntimeAnimatorController controller)
+            => BuildCharacterVisual(player, movement, controller, CharacterModelPath, true);
+
+        /// <summary>Shared with M2 (bots, other body models). <paramref name="sheathedSword"/> adds the M1 back sword.</summary>
+        public static Animator BuildCharacterVisual(Transform player, MovementConfig movement, RuntimeAnimatorController controller,
+            string modelPath, bool sheathedSword)
         {
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(CharacterModelPath);
-            if (prefab == null) throw new System.InvalidOperationException($"Character model missing: {CharacterModelPath}");
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(modelPath);
+            if (prefab == null) throw new System.InvalidOperationException($"Character model missing: {modelPath}");
             var model = (GameObject)PrefabUtility.InstantiatePrefab(prefab, player);
             model.name = "Character";
             model.transform.localPosition = Vector3.zero;
@@ -309,7 +314,7 @@ namespace LacViet.EditorTools
             animator.applyRootMotion = false;
             animator.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
 
-            AttachSword(model);
+            if (sheathedSword) AttachSword(model);
             return animator;
         }
 

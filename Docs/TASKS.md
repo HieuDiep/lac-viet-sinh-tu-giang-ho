@@ -36,7 +36,7 @@ Cột Vòng sửa: số vòng FIX đã dùng / tối đa 5.
 | T-024 | Bot đối kháng: FSM Wander/SeekWeapon/Chase/Fight/Retreat, phản xạ theo độ khó (Dễ/Thường/Khó), đỡ/né sau thời gian phản xạ, combo, đi vòng, chống đứng yên + chống kẹt, `BotConfig` | bot | REVIEW | 5/5 | EditMode 10/10 qua (ngoài Unity); PlayMode TC-M2-14→18 chưa chạy |
 | T-025 | Glue gameplay: `CombatCharacter`, `CombatInputGate` (khóa di chuyển khi đánh/choáng, chậm khi đỡ, thể lực chạy/né), `PlayerActionInput` (PC, gamepad, cảm ứng) | gameplay | REVIEW | 5/5 | TC-M2-11, 12 |
 | T-026 | Scene `M2_Combat` (dựng từ code: arena M1 + 3 bot + 7 vũ khí + nút cảm ứng Đánh/Đỡ/Nhặt/Đổi + hồi sinh) | gameplay | IN_TEST | 1/5 | Chạy `M2SceneBuilder`, chơi thử 5 phút, 0 lỗi Console |
-| T-027 | Animator chiến đấu (tham số trong ARCHITECTURE §6) thay màu debug `FighterDebugVisual` | character | TODO | 0/5 | Không kẹt trạng thái; đăng ký asset |
+| T-027 | Animator chiến đấu (tham số trong ARCHITECTURE §6) thay màu debug `FighterDebugVisual`; bot dùng nhân vật T-009; vũ khí cầm tay | character | IN_TEST | 1/5 | `CombatAnimatorBuilder` → `Fighter.controller`; TC-M2-25→27 (chưa chạy trong Unity); đăng ký U-015, U-016 |
 | T-028 | Bot dùng NavMesh khi có bản đồ M3 (hiện lái thẳng + dò vật cản) | bot | TODO | 0/5 | Bot đi từ làng ra bến không kẹt |
 | T-029 | Layer `Character`, gán `hurtboxMask`/`obstacleMask` (giảm truy vấn vật lý) | architect | TODO | 0/5 | Profiler: số collider mỗi truy vấn giảm |
 | T-030 | QA M2: compile Unity, chạy EditMode + PlayMode, chơi thử TC-M2-21→24, review lại | qa, reviewer | IN_TEST (test tự động xong, còn chơi thử) | 5/5 | `Logs/*.xml` + báo cáo |

@@ -102,6 +102,9 @@ Mở http://127.0.0.1:8080/ trong Chrome. Kiểm tra: thấy sàn, tường, d�
 | TC-M2-22 | Nút cảm ứng Đánh/Đỡ/Nhặt/Đổi trong Device Simulator | Thủ công | Nút hoạt động, trong safe area, không che joystick |
 | TC-M2-23 | 3 bot Dễ/Thường/Khó: khác biệt cảm nhận được, không đứng yên | Thủ công | Ghi nhận xét |
 | TC-M2-24 | Android thật | Thiết bị | Như TC-M2-22 |
+| TC-M2-25 | Scene M2: người chơi + 3 bot dùng nhân vật Quaternius (Humanoid), `Fighter.controller`, có vũ khí cầm tay, không còn capsule/màu debug | PlayMode `CombatAnimationPlayModeTests` | Đúng 4 nhân vật đạt |
+| TC-M2-26 | Tay không đánh → `Punch0`; cầm kiếm đánh → `Attack0`, `AttackSpeed` = 1 / thời lượng đòn; sau 2 s về `Locomotion` | PlayMode | Không kẹt trạng thái |
+| TC-M2-27 | Trúng đòn → `Hit`; chết → `Death` và giữ nguyên dù có nhảy/lăn; hồi sinh → `Locomotion` | PlayMode | Như mô tả |
 
 Kiểm tra sớm ngoài Unity (không thay Unity Test Runner): `Tools/LogicTests/run_logic_tests.sh` chạy 55 test logic EditMode trên mono.
 Dựng scene: `& $UNITY -batchmode -quit -projectPath . -executeMethod LacViet.EditorTools.M2SceneBuilder.BuildFromCommandLine -logFile Logs\scene_m2.log`
