@@ -74,6 +74,17 @@ Lựa chọn khác: thêm trường vào `IInputSource` (đụng file M1 và m�
 Hệ quả: thêm 1 lớp nối nhỏ; logic chiến đấu và bot test được ngoài Unity.
 Người quyết: Claude theo ủy quyền toàn bộ của chủ dự án.
 
+### ADR-012: Bản đồ Hạ Long sinh bằng code, terrain low-poly tự dựng — ACCEPTED (2026-12-11)
+Bối cảnh: chủ dự án muốn "bản đồ rộng để đi khám phá" và "nhiều địa danh"; game chạy Android tầm trung và Web; phong cách flat-shaded (ADR-011).
+Quyết định:
+- Đảo ~1 km (vùng địa hình 1.28 km × 1.28 km, ô 4 m, 100 chunk × 2048 tam giác = 205k tam giác, chỉ chunk trong tầm nhìn được vẽ). Không dùng Unity Terrain (shading mượt, texture splat, nặng hơn cho Web; khó đạt flat-shaded).
+- Hàm độ cao C# thuần (`HaLongHeightField`) + bố trí xác định theo seed (`HaLongLayout`): test được ngoài Unity, dùng lại cho server/mini-map.
+- Terrain **sinh lúc load** (`HaLongTerrain`), không lưu mesh vào scene/asset: scene và bản Web nhỏ; đổi bản đồ chỉ cần sửa `Config/World/HaLongMap.asset`.
+- Nước là một mặt phẳng ở cao độ 0; suối và hồ là chỗ đất khoét dưới 0. Quanh đảo là vùng nước nông lội được (sâu 1.1 m) tới tường biên vô hình (bán kính 560 m); ngoài đó là vịnh sâu và núi đá vôi trang trí.
+- 12 địa danh (làng cổ, rừng tre, ruộng bậc thang, Đỉnh Bài Thơ, Hang Xuyên Thủy, chùa Liên Trì, làng chài Cửa Vạn, Bãi Ti Tốp, Hòn Gà Chọi, Hòn Trống Mái, Đồi Thông Gò Nam, Miếu Sơn Thần); tên hiện khi người chơi tới.
+Lựa chọn khác: Unity Terrain + splat map; mesh terrain lưu thành asset (tăng dung lượng repo/Web vài MB).
+Hệ quả: tải scene tốn thêm thời gian sinh terrain + cook collider (đo trên máy thật ở T-056); bơi chưa có (lội nước nông). Người quyết: Claude theo ủy quyền của chủ dự án.
+
 ## Mẫu ADR
 ```
 ### ADR-xxx: <tiêu đề> — <trạng thái> (<ngày>)

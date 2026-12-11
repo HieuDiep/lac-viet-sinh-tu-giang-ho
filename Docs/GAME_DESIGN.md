@@ -44,7 +44,10 @@ Yêu cầu: không xuyên tường/sàn, bước lên bậc thang thấp, trư�
 Trạng thái: Tuần tra/Tìm loot → Phát hiện địch → Tiếp cận → Giao chiến (đánh, đỡ, né theo độ khó) → Rút lui khi yếu → Né chướng khí. Bot không được đứng yên quá ngưỡng cấu hình. Độ khó: Dễ/Thường/Khó (thời gian phản xạ, tỉ lệ đỡ, độ chính xác).
 
 ## 6. Bản đồ (M3)
-Bản đồ đầu tiên **"Vịnh Hạ Long"** (~1 km × 1 km ban đầu, mở rộng sau đo hiệu năng):
+Bản đồ đầu tiên **"Vịnh Hạ Long"** (~1 km × 1 km ban đầu, mở rộng sau đo hiệu năng). Đã dựng ở M3 (ADR-012), 12 địa danh, tên hiện lên khi đi tới:
+- Làng Cổ Lạc Việt (đình, cây đa, giếng, 9 nhà ba gian có nội thất, cổng làng, lũy tre), Rừng Tre Trúc Lâm + Suối Tre (2 cầu gỗ), Ruộng Bậc Thang, Đỉnh Bài Thơ (chòi vọng cảnh, rừng thông), Hang Xuyên Thủy (vòm đá đi xuyên qua), Chùa Liên Trì (chùa một cột giữa hồ), Làng Chài Cửa Vạn (nhà bè, cầu tàu, thuyền), Bãi Ti Tốp, Hòn Gà Chọi, Hòn Trống Mái, Đồi Thông Gò Nam, Miếu Sơn Thần.
+- Quanh đảo là nước nông lội được tới tường biên; bơi và lướt nước bằng khinh công làm sau.
+Thiết kế ban đầu:
 - Núi đá vôi nhô lên từ mặt nước, hang động.
 - Mặt nước (bơi chậm, khinh công lướt).
 - Rừng tre (che tầm nhìn, cây cỏ chuyển động theo gió).
