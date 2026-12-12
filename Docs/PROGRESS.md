@@ -170,3 +170,8 @@ Lý do: chủ dự án xem ảnh bản M1 (capsule xanh, khối trơn) và nhậ
 - Viết 3 shader URP (`StylizedLit`, `StylizedWater`, `GradientSky`), công cụ Editor (import tự động, material, hậu kỳ High/Low, URP mobile, builder scene `ArtShowcase`), 12 EditMode test.
 - Bằng chứng: `Docs/Evidence/T-040/artgen_test.log` (ALL PASS 15/15, 0 tam giác suy biến; lần chạy đầu phát hiện tam giác suy biến ở đỉnh nón/mái và đã sửa), ảnh render thử WebGL `Docs/Evidence/T-040/*.png`.
 - **Chưa kiểm chứng**: biên dịch shader/C# trong Unity, EditMode test Unity, FPS. Lý do: máy dev chưa cài Unity, môi trường đám mây không có Unity. Việc này là T-041.
+
+## 2026-12-12 — T-050 Bản chơi thử trên điện thoại (nhánh `claude/project-thread-3cjl3z`)
+- Dựng lại `M2_Combat.unity` có trận đấu (hạ 3 bot → CHIẾN THẮNG / THẤT BẠI, nút "Chơi lại", thanh máu). Biên dịch Unity 6000.3.30f1: 0 lỗi.
+- Lỗi phát hiện: `ArenaMatch` dừng `Time.timeScale = 0` 1,2 giây sau khi người chơi chết, làm TC-M2-27 (`CombatAnimationPlayModeTests.Damage_PlaysHit_KillPlaysDeath_ReviveReturnsToLocomotion`) treo quá 180 giây. Sửa: bỏ việc dừng thời gian, giữ bảng kết quả (vòng sửa 1/5). Không sửa test.
+- Kết quả: EditMode 96/96 đạt (chạy trước khi sửa, thay đổi chỉ ở script runtime), PlayMode 47/47 đạt sau khi sửa. Bằng chứng: `Docs/Evidence/T-050/editmode.xml`, `Docs/Evidence/T-050/playmode.xml`.

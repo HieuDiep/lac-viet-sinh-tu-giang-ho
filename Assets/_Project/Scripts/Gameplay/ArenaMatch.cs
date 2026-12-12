@@ -16,13 +16,11 @@ namespace LacViet.Gameplay
         [SerializeField] private Fighter player;
         [SerializeField] private List<Fighter> opponents = new List<Fighter>();
         [SerializeField] private Font font;
-        [SerializeField] private float freezeDelay = 1.2f;
 
         private ArenaMatchRules _rules;
         private Text _objective, _health, _title, _subtitle;
         private Image _healthFill;
         private GameObject _panel;
-        private float _endTime = -1f;
         private int _shownDefeated = -1;
         private int _shownHealth = -1;
 
@@ -57,9 +55,8 @@ namespace LacViet.Gameplay
 
             if (_rules.Tick(Time.deltaTime, player.IsAlive, alive)) ShowResult();
             RefreshHud();
-
-            if (_endTime >= 0f && Time.timeScale > 0f && Time.unscaledTime - _endTime >= freezeDelay)
-                Time.timeScale = 0f; // let the final blow / fall animation play, then freeze the arena
+            // No Time.timeScale freeze on the result screen: freezing scaled time stalls every timer and coroutine
+            // that waits on Time.time (death/revive flow, TC-M2-27 timed out). The panel covers the arena instead.
         }
 
         public void Replay()
@@ -76,7 +73,6 @@ namespace LacViet.Gameplay
 
         private void ShowResult()
         {
-            _endTime = Time.unscaledTime;
             bool win = _rules.Outcome == MatchOutcome.Victory;
             _title.text = win ? "CHIẾN THẮNG" : "THẤT BẠI";
             _title.color = win ? new Color(1f, 0.82f, 0.3f) : new Color(0.95f, 0.35f, 0.3f);
