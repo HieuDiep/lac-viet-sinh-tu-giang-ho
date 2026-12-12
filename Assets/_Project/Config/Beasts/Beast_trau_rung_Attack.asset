@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5700a29b302bc349a2daf0db7a8ffbe, type: 3}
+  m_Name: Beast_trau_rung_Attack
+  m_EditorClassIdentifier: LacViet.Combat::LacViet.Combat.WeaponConfig
+  weaponId: beast_trau_rung
+  displayName: "S\u1EEBng tr\xE2u"
+  type: 0
+  combo:
+  - name: "H\xFAc"
+    damage: 16
+    windup: 0.5
+    active: 0.15
+    recovery: 0.7
+    range: 2.2
+    arcDegrees: 80
+    staminaCost: 0
+    hitStun: 0.5
+  heavy:
+    name: "H\xFAc lao"
+    damage: 30
+    windup: 0.9
+    active: 0.25
+    recovery: 1
+    range: 3
+    arcDegrees: 60
+    staminaCost: 0
+    hitStun: 0.9
+  pickupPrefab: {fileID: 0}

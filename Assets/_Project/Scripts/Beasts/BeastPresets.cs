@@ -93,7 +93,7 @@ namespace LacViet.Beasts
                     attack.displayName = "Nanh thuồng luồng";
                     attack.combo = new[] { A("Đớp", 18f, 0.55f, 0.18f, 0.6f, 3.0f, 70f, 0.5f), A("Quật đuôi", 22f, 0.6f, 0.2f, 0.8f, 3.4f, 200f, 0.6f) };
                     attack.heavy = A("Cuộn siết", 38f, 1.0f, 0.3f, 1.1f, 3.6f, 140f, 1.0f);
-                    move.walkSpeed = 2.0f; move.sprintSpeed = 4.5f; move.height = 1.4f; move.radius = 0.8f;
+                    move.walkSpeed = 2.0f; move.sprintSpeed = 4.5f; move.height = 1.4f; move.radius = 0.65f; // capsule needs height >= 2 * radius
                     break;
             }
             move.jumpHeight = 0.5f;

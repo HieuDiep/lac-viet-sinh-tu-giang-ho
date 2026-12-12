@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9df2c15cdc9764646a7afd61a920af68, type: 3}
+  m_Name: Beast_ho
+  m_EditorClassIdentifier: LacViet.Beasts::LacViet.Beasts.BeastConfig
+  beastId: ho
+  displayName: "H\u1ED5"
+  temperament: 0
+  isBoss: 0
+  combat: {fileID: 11400000, guid: ee89a4ea7f974b445ba656f8565f9f08, type: 2}
+  attack: {fileID: 11400000, guid: 8c9857390d93fd04db964fdf3df315c1, type: 2}
+  movement: {fileID: 11400000, guid: e0c90b4dacecdbd4f9bd38148343340e, type: 2}
+  aggroRange: 12
+  loseRange: 22
+  territoryRadius: 9
+  leashRange: 26
+  perceptionInterval: 0.25
+  provokedMemory: 8
+  roamMoveScale: 0.5
+  roamPauseMax: 1.5
+  maxIdleSeconds: 3
+  roamTimeout: 8
+  stuckTime: 1
+  attackRangeFactor: 0.9
+  attackIntervalMin: 1
+  attackIntervalMax: 2
+  heavyChance: 0.25
+  fleeHealthFraction: 0.15
+  fleeDuration: 4
+  xpReward: 45
+  loot:
+    rolls: 2
+    silverMin: 5
+    silverMax: 15
+    entries:
+    - materialId: sat
+      min: 1
+      max: 2
+      weight: 40
+    - materialId: thep
+      min: 1
+      max: 2
+      weight: 25
+    - materialId: dong
+      min: 1
+      max: 3
+      weight: 30
+    - materialId: huyen_thiet
+      min: 1
+      max: 1
+      weight: 5
+    scrollChance: 0.06
+  respawnSeconds: 60
+  shape: 0
+  bodyColor: {r: 0.9, g: 0.55, b: 0.15, a: 1}
+  accentColor: {r: 0.15, g: 0.12, b: 0.1, a: 1}
+  bodySize: {x: 1.9, y: 1, z: 0.65}
