@@ -6,10 +6,19 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Project/Scenes/Survival/LoRen_Hub.unity
+    guid: f2151ccd367b63a44b5f5b37824988fb
+  - enabled: 1
+    path: Assets/_Project/Scenes/Survival/SinhTu_Arena.unity
+    guid: 17c7c854aad686540a1f38a39bf950f5
+  - enabled: 1
     path: Assets/_Project/Scenes/Test/M2_Combat.unity
     guid: 7db8cb3b41959b24784129db22b8288f
   - enabled: 1
     path: Assets/_Project/Scenes/Test/M1_Movement.unity
     guid: fe39280534d45334ca2d00511891f4ce
+  - enabled: 1
+    path: Assets/_Project/Scenes/Maps/M3_HaLong.unity
+    guid: f4806dfbfc50fed49ae28728979ea772
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

@@ -16,6 +16,13 @@ Chủ sở hữu: director. Ghi theo phiên, mới nhất ở trên. Chỉ ghi �
 ### Chưa làm / hạn chế
 - Thú chưa gắn vào chế độ Sinh Tử (T-085). Chưa đo FPS.
 
+## Phiên 2026-12-11 (3) — Sinh Tử: lò rèn, một mạng, mãnh thú (T-080..T-084)
+
+- Thiết kế GAME_DESIGN §11, ADR-013. Code mới trong 3 module (`Progression`, `Beasts`, `Survival`) + builder; không sửa file M1/M2.
+- Kiểm tra ngoài Unity (mono 6.8, `Tools/LogicTests/run_logic_tests.sh`): **95/95 test logic qua** (55 cũ + 40 mới: tiến trình, bảng rơi, config, AI mãnh thú). Bằng chứng: `Docs/Evidence/T-081/logic-tests.xml`.
+- Kiểm tra kiểu: toàn bộ code runtime mới + test EditMode/PlayMode mới biên dịch 0 lỗi với mcs và thư viện tham chiếu UnityEngine 2021.3 (NuGet `unityengine.modules`) + stub uGUI/Input System. Builder editor chỉ báo lỗi do thư viện UnityEditor 2018 cũ thiếu overload `PrefabUtility.InstantiatePrefab(Object, Transform)` (M2 builder đang dùng overload này trên Unity 6).
+- **Chưa biên dịch bằng Unity**, PlayMode chưa chạy, scene chưa dựng: chờ chạy trên máy dev (T-084). Không task nào DONE trừ T-080 (tài liệu).
+
 ## Phiên 2026-12-11 (đêm) — Nhân vật người chơi M1 mặc trang phục Việt, nhánh `feature/T-009-costume-player`
 
 ### Đã làm
@@ -219,3 +226,17 @@ Lý do: chủ dự án xem ảnh bản M1 (capsule xanh, khối trơn) và nhậ
 - Viết 3 shader URP (`StylizedLit`, `StylizedWater`, `GradientSky`), công cụ Editor (import tự động, material, hậu kỳ High/Low, URP mobile, builder scene `ArtShowcase`), 12 EditMode test.
 - Bằng chứng: `Docs/Evidence/T-040/artgen_test.log` (ALL PASS 15/15, 0 tam giác suy biến; lần chạy đầu phát hiện tam giác suy biến ở đỉnh nón/mái và đã sửa), ảnh render thử WebGL `Docs/Evidence/T-040/*.png`.
 - **Chưa kiểm chứng**: biên dịch shader/C# trong Unity, EditMode test Unity, FPS. Lý do: máy dev chưa cài Unity, môi trường đám mây không có Unity. Việc này là T-041.
+
+## 2026-12-12 — T-084 Kiểm chứng Sinh Tử trong Unity (nhánh `claude/project-thread-crv9je`)
+- Unity 6000.3.30f1 trên máy dev: biên dịch không lỗi, `SurvivalSceneBuilder` tạo `LoRen_Hub` + `SinhTu_Arena`, 5 mãnh thú, `ProgressionConfig`, Build Settings.
+- EditMode lần 1: 135/136 (BUG-T082-01 collider thuồng luồng) → sửa → EditMode 136/136, PlayMode 53/53.
+- Bằng chứng: `Docs/Evidence/T-081/2026-12-12_sinhtu_editmode.xml`, `..._playmode.xml`, `..._scene_builder_tail.log`.
+- Chưa làm: chơi thử bằng tay (T-086), thay placeholder mãnh thú (T-085), đo FPS trên thiết bị.
+
+## 2026-12-13 — M3 Bản đồ Hạ Long kiểm chứng trong Unity (nhánh `claude/project-thread-q83xgm`, PR #8)
+- Unity 6000.3.30f1 trên PC: `M3SceneBuilder` dựng `Scenes/Maps/M3_HaLong.unity`, 0 lỗi biên dịch: 3160 object, 12 địa danh, 16 điểm xuất phát, biên 560 m.
+- EditMode 155/155, PlayMode 61/61 (`Docs/Evidence/T-065/editmode.xml`, `playmode.xml`).
+- [M3] terrain 100 chunk, 204 800 tam giác, dựng 847 ms trong Editor; 20 081 tia xuống trong biên, 0 lọt; bot di chuyển 5,4 / 4,1 / 3,9 m trong 8 s.
+- Vòng sửa 1: test ngân sách tam giác thiếu mục cho prop mới (Bridge_CauGo) → thêm ngân sách khớp `Tools/artgen/test_artgen.py` (fe60d79).
+- Ảnh: `Docs/Evidence/T-060/m3_*.png` (ảnh tổng quan 450 m bị sương phủ).
+- Chưa làm: build Web/Android với M3, đo FPS thiết bị thật (T-066), NavMesh bot (T-028).

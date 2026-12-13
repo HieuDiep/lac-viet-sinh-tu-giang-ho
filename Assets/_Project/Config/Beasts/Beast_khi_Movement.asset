@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d817c65451010ef49900233e0426a6b5, type: 3}
+  m_Name: Beast_khi_Movement
+  m_EditorClassIdentifier: LacViet.Player::LacViet.Player.MovementConfig
+  walkSpeed: 3.5
+  sprintSpeed: 6.8
+  groundAcceleration: 40
+  groundDeceleration: 50
+  airControl: 0.35
+  turnSpeedDegrees: 900
+  jumpHeight: 0.5
+  gravity: 25
+  maxFallSpeed: 40
+  groundStickSpeed: 2
+  coyoteTime: 0.12
+  jumpBufferTime: 0.15
+  dodgeDistance: 4
+  dodgeDuration: 0.35
+  dodgeCooldown: 0.8
+  dodgeInvulnerableStart: 0.05
+  dodgeInvulnerableEnd: 0.25
+  canDodgeInAir: 0
+  height: 0.7
+  radius: 0.3
+  slopeLimit: 45
+  stepOffset: 0.35
+  skinWidth: 0.04

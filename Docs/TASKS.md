@@ -43,6 +43,19 @@ Cột Vòng sửa: số vòng FIX đã dùng / tối đa 5.
 
 > Ghi chú 2026-12-10: toàn bộ code M2 **chưa được Unity biên dịch**. Đã kiểm tra kiểu bằng mono (C# 7.2) với thư viện tham chiếu Unity 2021.3 + stub Input System/UI/Editor: 0 lỗi. Logic thuần đã chạy 55 test ngoài Unity (xem PROGRESS). Không task nào DONE cho tới khi có kết quả Unity Test Runner.
 
+## Milestone 3 — Bản đồ Hạ Long (nhánh `claude/project-thread-q83xgm`)
+| ID | Nhiệm vụ | Owner | Trạng thái | Vòng sửa | Tiêu chí chấp nhận / Ghi chú |
+|---|---|---|---|---|---|
+| T-060 | Module `LacViet.World`: hàm độ cao đảo ~1 km (bờ biển, bãi cát, đồi, ruộng bậc thang, nền phẳng, hồ, suối), terrain low-poly chia 100 chunk sinh lúc load, `HaLongMapConfig` | world | DONE | 1/5 | EditMode TC-M3-01→16 (75/75 logic test qua trên mono); ảnh `Docs/Evidence/T-060/map_overview_logic.png`; Unity 6000.3.30f1: EditMode 155/155, PlayMode 61/61 (`Docs/Evidence/T-065/`) |
+| T-061 | Mô hình mới (artgen): nhà bè Cửa Vạn, chùa một cột + cầu dẫn, cầu tàu, cầu gỗ, vòm đá Hang Xuyên Thủy, thuyền thúng, thuyền nan, ruộng lúa, nhà ba gian biến thể B (nội thất khác) | world | DONE | 1/5 | `python Tools/artgen/test_artgen.py` ALL PASS (27 props); Unity 6000.3.30f1: EditMode 155/155, PlayMode 61/61 (`Docs/Evidence/T-065/`) |
+| T-062 | Bố trí 12 địa danh, nội thất, cầu qua suối, tre, thông, lúa, cỏ, đá; 16 điểm hồi sinh (dùng cho M4) | world | DONE | 1/5 | TC-M3-07→15; Unity 6000.3.30f1: EditMode 155/155, PlayMode 61/61 (`Docs/Evidence/T-065/`) |
+| T-063 | Tên địa danh hiện khi đi tới (`LandmarkToast`), tường biên vô hình, `OutOfBoundsGuard` | world + gameplay | DONE | 1/5 | TC-M3-24, 25; Unity 6000.3.30f1: EditMode 155/155, PlayMode 61/61 (`Docs/Evidence/T-065/`) |
+| T-064 | `M3SceneBuilder` → `Scenes/Maps/M3_HaLong.unity` (lấy người chơi, bot, vũ khí từ M2), ánh sáng nắng chiều, sương 90→520 m, LODGroup | world | DONE | 1/5 | Dựng scene exit 0; PlayMode TC-M3-20→27; Unity 6000.3.30f1: EditMode 155/155, PlayMode 61/61 (`Docs/Evidence/T-065/`) |
+| T-043 | LOD1 cho tre (1.0k–2.5k tam giác) | world | IN_TEST | 0/5 | Dùng trong LODGroup của M3 |
+| T-065 | QA M3 trong Unity + chụp ảnh + build Web | qa | DONE (Web build chưa chạy) | 1/5 | EditMode 155/155, PlayMode 61/61 `Docs/Evidence/T-065/`; 6 ảnh `Docs/Evidence/T-060/m3_*.png` |
+| T-066 | Đo FPS bản đồ M3 trên Android tầm trung | optimization | TODO | 0/5 | Chỉ ghi số đo thật |
+| T-028 | Bot dùng NavMesh trên bản đồ M3 | bot | TODO | 0/5 | Bot đi từ làng ra bến không kẹt |
+
 ## Mỹ thuật (song song M1–M3)
 | ID | Nhiệm vụ | Owner | Trạng thái | Vòng sửa | Tiêu chí chấp nhận / Bằng chứng |
 |---|---|---|---|---|---|
@@ -51,5 +64,18 @@ Cột Vòng sửa: số vòng FIX đã dùng / tối đa 5.
 | T-042 | Trang phục Việt cho thân Quaternius: võ sĩ áo giao lĩnh + khăn đóng, nữ hiệp áo tứ thân + yếm + khăn mỏ quạ, búi tóc (nhánh `feature/T-042-vietnamese-costumes`) | character | DONE | 2/5 | Prefab `Assets/_Project/Prefabs/Characters/VN_Male_VoSi.prefab`, `VN_Female_NuHiep.prefab`; trang phục ≤ 15k tam giác, 1 material palette; EditMode `CostumeTests` PASS; ảnh `Docs/Evidence/T-042/`. Nón lá, giáp vảy làm ở T-045 |
 | T-045 | Trang phục v2: nón lá đội đầu, giáp vảy (lá giáp đồng chồng lớp + giáp vai), cổ áo/yếm mượt hơn; thêm prefab `VN_Male_TuongQuan`, `VN_Female_NonLa` (nhánh `feature/T-045-armor-hats-beasts`) | character | IN_PROGRESS | 0/5 | 4 prefab nhân vật; EditMode `CostumeTests` PASS; ảnh `Docs/Evidence/T-045/` |
 | T-046 | Thú hoang tự dựng low-poly: hổ, trâu rừng, khỉ, rắn, boss Thuồng Luồng; 1 mesh skinned + `BeastRig` hoạt ảnh thủ tục (đi, tấn công, chết) | character + world | IN_PROGRESS | 0/5 | Prefab `Assets/_Project/Prefabs/Beasts/`; mỗi thú 1 draw call, ≤ 3k tam giác (boss ≤ 6k); EditMode `BeastTests` PASS; ảnh `Docs/Evidence/T-046/` |
-| T-043 | LOD cho tre (LOD1 ~3k tam giác, billboard xa) và núi đá vôi (LOD1) | world | TODO | 0/5 | Draw call/tam giác ArtShowcase giảm, đo bằng Frame Debugger |
+| T-043 | LOD cho tre (LOD1 ~3k tam giác, billboard xa) và núi đá vôi (LOD1) | world | IN_TEST | 0/5 | Tre LOD1 xong (xem Milestone 3); núi đá vôi chưa |
 | T-044 | Animator nhân vật dùng clip UAL (Idle/Walk/Jog/Sprint/Jump/Roll) nối với CharacterMotor M1 | character | IN_REVIEW | 1/5 | Làm chung với T-009: `PlayerAnimatorBridge`, `Animations/Player.controller`, test TC-M1-ANIM-01..03 PASS |
+
+## Sinh Tử: một mạng, lò rèn, mãnh thú (nhánh `claude/project-thread-crv9je`, ADR-013)
+| ID | Nhiệm vụ | Owner | Trạng thái | Vòng sửa | Tiêu chí chấp nhận / Bằng chứng |
+|---|---|---|---|---|---|
+| T-080 | Thiết kế vòng chơi Sinh Tử (GAME_DESIGN §11, ADR-013) | director | DONE | 0/5 | Tài liệu trong commit |
+| T-081 | `LacViet.Progression`: lò rèn 4 cấp, 4 bậc kim loại, 6 bí kíp, tinh luyện, kho/hành trang, cấp + công phu, thoát hiểm cất đồ, tử trận xóa đời, thoát app = tử trận, lưu PlayerPrefs | gameplay | DONE | 0/5 | 21 test `ProgressionServiceTests` + 10 `LootAndConfigTests`; Unity 6000.3.30f1: EditMode 136/136, PlayMode 53/53 (`Docs/Evidence/T-081/2026-12-12_sinhtu_*.xml`) |
+| T-082 | `LacViet.Beasts`: `BeastBrain` (hung dữ/giữ lãnh thổ/nhút nhát, xích hang, bỏ chạy, không đứng yên), `BeastController`, 5 mãnh thú (khỉ, hươu sao, trâu rừng, hổ, thuồng luồng), hồi sinh tại hang | bot | DONE | 1/5 | 9 test `BeastBrainTests` + PlayMode TC-SURV-25..27; Unity 6000.3.30f1: EditMode 136/136, PlayMode 53/53 (`Docs/Evidence/T-081/2026-12-12_sinhtu_*.xml`); sửa BUG collider thuồng luồng |
+| T-083 | `LacViet.Survival`: `MatchSession`, rơi đồ/chum/nhặt tự động, `ExtractionPoint`, HUD trận + màn Tử trận/Thoát hiểm, màn Lò rèn (5 tab, nút thật ≥ 88 px) | gameplay + mobile-ui | DONE | 0/5 | PlayMode `SurvivalPlayModeTests` TC-SURV-20..24; Unity 6000.3.30f1: EditMode 136/136, PlayMode 53/53 (`Docs/Evidence/T-081/2026-12-12_sinhtu_*.xml`) |
+| T-084 | `SurvivalSceneBuilder`: config assets, scene `LoRen_Hub` + `SinhTu_Arena`, Build Settings | gameplay | DONE | 0/5 | Builder batchmode exit 0, 0 lỗi Console (`Docs/Evidence/T-081/2026-12-12_sinhtu_scene_builder_tail.log`); M1/M2 scene không đổi |
+| T-085 | Thay placeholder mãnh thú bằng mô hình T-046 (`BeastRig`, nhánh `feature/T-045-armor-hats-beasts`) | character | TODO | 0/5 | Không còn `PH_BeastBody` trong scene |
+| T-086 | Chơi thử Sinh Tử 10 phút trên PC + Android: rèn → vào trận → thoát/tử trận → lò rèn | qa | TODO | 0/5 | 0 lỗi Console; ghi cảm nhận cân bằng |
+| T-087 | Đưa Sinh Tử lên bản đồ Hạ Long (M3) + 15 bot + chướng khí (M4): mãnh thú theo vùng, nhiều bến thuyền | gameplay + world | TODO | 0/5 | Sau khi M3/M4 merge |
+

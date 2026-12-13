@@ -1,0 +1,15 @@
+{
+    "name": "LacViet.Survival",
+    "rootNamespace": "LacViet.Survival",
+    "references": ["LacViet.Core", "LacViet.Input", "LacViet.Player", "LacViet.Combat", "LacViet.Weapons", "LacViet.AI",
+                   "LacViet.Progression", "LacViet.Beasts", "UnityEngine.UI", "Unity.InputSystem"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

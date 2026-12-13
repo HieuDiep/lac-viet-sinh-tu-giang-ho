@@ -61,6 +61,11 @@ Trạng thái: `OPEN`, `IN_FIX`, `FIXED` (chờ retest), `VERIFIED`, `BLOCKED`, 
 - Bằng chứng: `Docs/Evidence/T-009/10_run_arena.png`, `15_overview.png`; PlayMode 19/19.
 - Vòng sửa: 2/5
 
+### BUG-T082-01: Collider thuồng luồng sai kích thước
+- Phát hiện: 2026-12-12, EditMode `ConfigTests.ProjectConfigAssets_IfPresent_AreValid` báo `Beast_thuong_luong_Movement.asset`: "height must be >= 2 * radius" (height 1.4, radius 0.8).
+- Sửa: `BeastPresets.cs` radius 0.8 → 0.65 (vừa thân cao 1.3 m), tạo lại asset. EditMode 136/136 sau khi sửa.
+- Vòng sửa: 1/5
+
 ## Lỗi đang mở
 (Chưa có)
 
