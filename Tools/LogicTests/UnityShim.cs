@@ -42,4 +42,6 @@ namespace UnityEngine {
   [AttributeUsage(AttributeTargets.All)] public class TooltipAttribute : Attribute { public TooltipAttribute(string s){} }
   [AttributeUsage(AttributeTargets.All)] public class MinAttribute : Attribute { public MinAttribute(float f){} }
   [AttributeUsage(AttributeTargets.All)] public class RangeAttribute : Attribute { public RangeAttribute(float a,float b){} }
+  public struct Color { public float r,g,b,a; public Color(float r,float g,float b,float a=1f){this.r=r;this.g=g;this.b=b;this.a=a;}
+    public static Color white=>new Color(1,1,1,1); public static Color gray=>new Color(0.5f,0.5f,0.5f,1); }
 }

@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5700a29b302bc349a2daf0db7a8ffbe, type: 3}
+  m_Name: Beast_thuong_luong_Attack
+  m_EditorClassIdentifier: LacViet.Combat::LacViet.Combat.WeaponConfig
+  weaponId: beast_thuong_luong
+  displayName: "Nanh thu\u1ED3ng lu\u1ED3ng"
+  type: 0
+  combo:
+  - name: "\u0110\u1EDBp"
+    damage: 18
+    windup: 0.55
+    active: 0.18
+    recovery: 0.6
+    range: 3
+    arcDegrees: 70
+    staminaCost: 0
+    hitStun: 0.5
+  - name: "Qu\u1EADt \u0111u\xF4i"
+    damage: 22
+    windup: 0.6
+    active: 0.2
+    recovery: 0.8
+    range: 3.4
+    arcDegrees: 200
+    staminaCost: 0
+    hitStun: 0.6
+  heavy:
+    name: "Cu\u1ED9n si\u1EBFt"
+    damage: 38
+    windup: 1
+    active: 0.3
+    recovery: 1.1
+    range: 3.6
+    arcDegrees: 140
+    staminaCost: 0
+    hitStun: 1
+  pickupPrefab: {fileID: 0}

@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5700a29b302bc349a2daf0db7a8ffbe, type: 3}
+  m_Name: Beast_ho_Attack
+  m_EditorClassIdentifier: LacViet.Combat::LacViet.Combat.WeaponConfig
+  weaponId: beast_ho
+  displayName: "Vu\u1ED1t h\u1ED5"
+  type: 0
+  combo:
+  - name: "V\u1ED3"
+    damage: 14
+    windup: 0.45
+    active: 0.15
+    recovery: 0.5
+    range: 2
+    arcDegrees: 90
+    staminaCost: 0
+    hitStun: 0.35
+  - name: "C\xE0o"
+    damage: 12
+    windup: 0.3
+    active: 0.12
+    recovery: 0.6
+    range: 2
+    arcDegrees: 110
+    staminaCost: 0
+    hitStun: 0.3
+  heavy:
+    name: "Lao v\u1ED3"
+    damage: 26
+    windup: 0.7
+    active: 0.2
+    recovery: 0.9
+    range: 2.6
+    arcDegrees: 70
+    staminaCost: 0
+    hitStun: 0.7
+  pickupPrefab: {fileID: 0}

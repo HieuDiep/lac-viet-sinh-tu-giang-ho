@@ -63,6 +63,12 @@ namespace LacViet.Art.EditorTools
             windMat.SetFloat("_WindStrength", 0.35f);
             windMat.SetFloat("_WindHeight", 10f);
 
+            Material windLowMat = GetOrCreateMaterial(ArtPaths.PaletteWindLowMaterial, lit);
+            windLowMat.SetTexture("_BaseMap", palette);
+            windLowMat.SetFloat("_WindStrength", 0.3f);
+            windLowMat.SetFloat("_WindHeight", 1f);
+            windLowMat.SetFloat("_Cull", (float)CullMode.Off);
+
             Material ground = GetOrCreateMaterial(ArtPaths.GroundMaterial, lit);
             ground.SetColor("_BaseColor", new Color32(0x7a, 0xa6, 0x4a, 0xff));
             Material sand = GetOrCreateMaterial(ArtPaths.SandMaterial, lit);
@@ -71,18 +77,19 @@ namespace LacViet.Art.EditorTools
             GetOrCreateMaterial(ArtPaths.WaterMaterial, water);
             GetOrCreateMaterial(ArtPaths.SkyMaterial, sky);
 
-            RemapGeneratedModels(paletteMat, windMat);
+            RemapGeneratedModels(paletteMat, windMat, windLowMat);
             ConvertNatureKitMaterials(lit);
 
             AssetDatabase.SaveAssets();
             Debug.Log("[LacViet.Art] Materials ready.");
         }
 
-        private static void RemapGeneratedModels(Material paletteMat, Material windMat)
+        private static void RemapGeneratedModels(Material paletteMat, Material windMat, Material windLowMat)
         {
             foreach (string path in FindModels(ArtPaths.Generated))
             {
-                Material target = Path.GetFileName(path).StartsWith("Bamboo_") ? windMat : paletteMat;
+                string file = Path.GetFileName(path);
+                Material target = file.StartsWith("Bamboo_") ? windMat : file.StartsWith("Rice_") ? windLowMat : paletteMat;
                 RemapAllEmbeddedMaterials(path, _ => target);
             }
         }

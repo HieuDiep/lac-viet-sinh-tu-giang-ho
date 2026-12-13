@@ -1,0 +1,338 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c308e5d3de3b8e48a7a70ff4d716c5e, type: 3}
+  m_Name: HaLongMap
+  m_EditorClassIdentifier: LacViet.World::LacViet.World.HaLongMapConfig
+  settings:
+    seed: 1337
+    halfSize: 640
+    cellSize: 4
+    chunkCells: 32
+    waterLevel: 0
+    islandRadius: 450
+    coastNoiseAmplitude: 50
+    coastNoiseFrequency: 2.2
+    beachWidth: 30
+    beachTop: 1.2
+    shoreDepth: 0.3
+    wadeDepth: 1.1
+    deepDepth: 12
+    boundaryMargin: 60
+    outOfBoundsDepth: 4
+    outOfBoundsMargin: 15
+    lowlandHeight: 5
+    rollingAmplitude: 3
+    rollingScale: 0.011111111
+    hills:
+    - name: "N\xFAi B\xE0i Th\u01A1"
+      center:
+        x: 210
+        z: 300
+      height: 42
+      radius: 120
+      ruggedness: 0.18
+    - name: "\u0110\u1ED3i ru\u1ED9ng"
+      center:
+        x: 280
+        z: 40
+      height: 24
+      radius: 115
+      ruggedness: 0.05
+    - name: "Kh\u1ED1i \u0111\xE1 Xuy\xEAn Th\u1EE7y"
+      center:
+        x: 40
+        z: 150
+      height: 15
+      radius: 85
+      ruggedness: 0.3
+    - name: "\u0110\u1ED3i T\xE2y"
+      center:
+        x: -330
+        z: 170
+      height: 16
+      radius: 90
+      ruggedness: 0.15
+    - name: "G\xF2 Nam"
+      center:
+        x: 160
+        z: -230
+      height: 13
+      radius: 85
+      ruggedness: 0.1
+    terraces:
+    - name: "Ru\u1ED9ng b\u1EADc thang"
+      center:
+        x: 280
+        z: 40
+      radius: 95
+      step: 2.4
+    flats:
+    - name: "L\xE0ng"
+      center:
+        x: -190
+        z: 20
+      radius: 64
+      blend: 30
+      height: 6
+      useNaturalHeight: 0
+    - name: "\u0110\u1EC9nh"
+      center:
+        x: 210
+        z: 300
+      radius: 10
+      blend: 16
+      height: 0
+      useNaturalHeight: 1
+    - name: "L\xF2ng hang"
+      center:
+        x: 40
+        z: 150
+      radius: 16
+      blend: 24
+      height: 0
+      useNaturalHeight: 1
+    - name: "S\xE2n mi\u1EBFu"
+      center:
+        x: -330
+        z: 170
+      radius: 9
+      blend: 12
+      height: 0
+      useNaturalHeight: 1
+    - name: "S\xE2n ch\xF9a"
+      center:
+        x: -30
+        z: -170
+      radius: 28
+      blend: 18
+      height: 3
+      useNaturalHeight: 0
+    ponds:
+    - name: "H\u1ED3 sen"
+      center:
+        x: -30
+        z: -170
+      radius: 9
+      depth: 1.2
+      bank: 2.5
+    streams:
+    - name: "Su\u1ED1i Tre"
+      points:
+      - x: -230
+        z: 360
+      - x: -165
+        z: 240
+      - x: -100
+        z: 130
+      - x: -55
+        z: 20
+      - x: -72
+        z: -90
+      - x: -125
+        z: -300
+      - x: -150
+        z: -520
+      halfWidth: 5
+      depth: 0.9
+      bank: 7
+    paths:
+    - name: "\u0110\u01B0\u1EDDng l\xEAn B\xE0i Th\u01A1"
+      points:
+      - x: -126
+        z: 20
+      - x: -40
+        z: 60
+      - x: 40
+        z: 150
+      - x: 130
+        z: 230
+      - x: 205
+        z: 293
+      halfWidth: 2.2
+      depth: 0
+      bank: 0
+    - name: "\u0110\u01B0\u1EDDng ra Ti T\u1ED1p"
+      points:
+      - x: -190
+        z: -44
+      - x: -120
+        z: -110
+      - x: -30
+        z: -140
+      - x: 30
+        z: -200
+      - x: 50
+        z: -300
+      - x: 60
+        z: -400
+      halfWidth: 2.2
+      depth: 0
+      bank: 0
+    - name: "\u0110\u01B0\u1EDDng ra C\u1EEDa V\u1EA1n"
+      points:
+      - x: -232
+        z: -34
+      - x: -290
+        z: -190
+      - x: -305
+        z: -298
+      halfWidth: 2.2
+      depth: 0
+      bank: 0
+    - name: "\u0110\u01B0\u1EDDng ru\u1ED9ng"
+      points:
+      - x: 40
+        z: 150
+      - x: 160
+        z: 90
+      - x: 280
+        z: 40
+      - x: 390
+        z: -80
+      halfWidth: 2.2
+      depth: 0
+      bank: 0
+    - name: "\u0110\u01B0\u1EDDng G\xF2 Nam"
+      points:
+      - x: 50
+        z: -300
+      - x: 160
+        z: -232
+      - x: 300
+        z: -150
+      - x: 390
+        z: -80
+      halfWidth: 2.2
+      depth: 0
+      bank: 0
+    - name: "\u0110\u01B0\u1EDDng l\xEAn mi\u1EBFu"
+      points:
+      - x: -252
+        z: 30
+      - x: -300
+        z: 110
+      - x: -326
+        z: 162
+      halfWidth: 2.2
+      depth: 0
+      bank: 0
+    - name: "\u0110\u01B0\u1EDDng r\u1EEBng tre"
+      points:
+      - x: -190
+        z: 84
+      - x: -200
+        z: 200
+      - x: -215
+        z: 330
+      halfWidth: 2.2
+      depth: 0
+      bank: 0
+    landmarks:
+    - id: lang_co
+      displayName: "L\xE0ng C\u1ED5 L\u1EA1c Vi\u1EC7t"
+      kind: 0
+      center:
+        x: -190
+        z: 20
+      radius: 85
+      offshore: 0
+    - id: rung_tre
+      displayName: "R\u1EEBng Tre Tr\xFAc L\xE2m"
+      kind: 1
+      center:
+        x: -200
+        z: 285
+      radius: 110
+      offshore: 0
+    - id: ruong_bac_thang
+      displayName: "Ru\u1ED9ng B\u1EADc Thang"
+      kind: 2
+      center:
+        x: 280
+        z: 40
+      radius: 95
+      offshore: 0
+    - id: dinh_bai_tho
+      displayName: "\u0110\u1EC9nh B\xE0i Th\u01A1"
+      kind: 3
+      center:
+        x: 210
+        z: 300
+      radius: 45
+      offshore: 0
+    - id: hang_xuyen_thuy
+      displayName: "Hang Xuy\xEAn Th\u1EE7y"
+      kind: 4
+      center:
+        x: 40
+        z: 150
+      radius: 40
+      offshore: 0
+    - id: chua_lien_tri
+      displayName: "Ch\xF9a Li\xEAn Tr\xEC"
+      kind: 5
+      center:
+        x: -30
+        z: -170
+      radius: 45
+      offshore: 0
+    - id: cua_van
+      displayName: "L\xE0ng Ch\xE0i C\u1EEDa V\u1EA1n"
+      kind: 6
+      center:
+        x: -1
+        z: -1
+      radius: 70
+      offshore: 22
+    - id: doi_thong
+      displayName: "\u0110\u1ED3i Th\xF4ng G\xF2 Nam"
+      kind: 9
+      center:
+        x: 160
+        z: -230
+      radius: 70
+      offshore: 0
+    - id: mieu_son_than
+      displayName: "Mi\u1EBFu S\u01A1n Th\u1EA7n"
+      kind: 10
+      center:
+        x: -330
+        z: 170
+      radius: 40
+      offshore: 0
+    - id: bai_ti_top
+      displayName: "B\xE3i Ti T\u1ED1p"
+      kind: 7
+      center:
+        x: 60
+        z: -420
+      radius: 75
+      offshore: 0
+    - id: hon_ga_choi
+      displayName: "H\xF2n G\xE0 Ch\u1ECDi"
+      kind: 8
+      center:
+        x: 1
+        z: -0.25
+      radius: 45
+      offshore: 34
+    - id: hon_trong_mai
+      displayName: "H\xF2n Tr\u1ED1ng M\xE1i"
+      kind: 8
+      center:
+        x: 0.62
+        z: -1
+      radius: 40
+      offshore: 30
+    spawnPointCount: 16
+    spawnMinSpacing: 110
+    foliageDensity: 1

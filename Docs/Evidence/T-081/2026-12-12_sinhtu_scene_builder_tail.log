@@ -1,0 +1,60 @@
+﻿  Id: F4-VMZ3-W9XE-H7KY-M9NW-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: 2027-01-18T03:09:21Z
+[Licensing::Module] License group:
+  Id: 18966809474681-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+Unloading 1 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 43 unused Assets / (447.6 KB). Loaded Objects now: 7654.
+Memory consumption went from 185.1 MB to 184.7 MB.
+Total: 14.553800 ms (FindLiveObjects: 0.793000 ms CreateObjectMapping: 0.739800 ms MarkObjects: 12.874700 ms  DeleteObjects: 0.144700 ms)
+
+Curl error 7: Failed to connect to cdp.cloud.unity3d.com:443 after 1 ms: Could not connect to server
+Start importing Assets/_Project/Scenes/Survival/LoRen_Hub.unity using Guid(f2151ccd367b63a44b5f5b37824988fb) (DefaultImporter) -> (artifact id: 'ea75e51802e8b6a00af53fe9434a937a') in 0.001145 seconds
+Refreshing native plugins compatible for Editor in 1.51 ms, found 4 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=8c73720bfcfc63141b0c363dcebfb8b6): Total: 0.049 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Opening scene 'Assets/_Project/Scenes/Test/M2_Combat.unity'
+Unloading 43 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/_Project/Scenes/Test/M2_Combat.unity'
+	Deserialize:            317.194 ms
+	Integration:            2503.149 ms
+	Integration of assets:  1.543 ms
+	Thread Wait Time:       -0.081 ms
+	Total Operation Time:   2821.805 ms
+Unloading 177 unused Assets / (7.4 MB). Loaded Objects now: 12542.
+Memory consumption went from 223.4 MB to 215.9 MB.
+Total: 12.614300 ms (FindLiveObjects: 1.485600 ms CreateObjectMapping: 0.766200 ms MarkObjects: 10.027200 ms  DeleteObjects: 0.334300 ms)
+
+Start importing Assets/_Project/Scenes/Survival/SinhTu_Arena.unity using Guid(17c7c854aad686540a1f38a39bf950f5) (DefaultImporter) -> (artifact id: 'b368e29b449342b0edad1e698773ae8f') in 0.0031628 seconds
+Refreshing native plugins compatible for Editor in 1.58 ms, found 4 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=96816ab164b15684d94487b1603e7a4c): Total: 0.111 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[SurvivalSceneBuilder] Built Assets/_Project/Scenes/Survival/LoRen_Hub.unity and Assets/_Project/Scenes/Survival/SinhTu_Arena.unity
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+LacViet.EditorTools.SurvivalSceneBuilder:Build () (at Assets/_Project/Editor/Survival/SurvivalSceneBuilder.cs:64)
+LacViet.EditorTools.SurvivalSceneBuilder:BuildFromCommandLine () (at Assets/_Project/Editor/Survival/SurvivalSceneBuilder.cs:47)
+
+(Filename: Assets/_Project/Editor/Survival/SurvivalSceneBuilder.cs Line: 64)
+
+Batchmode quit successfully invoked - shutting down!
+Killing ADB server in 2,0851698 seconds.
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-diepv-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-diepv channel disconnected successfully.
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+Exiting batchmode successfully now!
+Exiting without the bug reporter. Application will terminate with return code 0
