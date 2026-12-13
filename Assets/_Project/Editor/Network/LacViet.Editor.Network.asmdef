@@ -1,0 +1,30 @@
+{
+    "name": "LacViet.Editor.Network",
+    "rootNamespace": "LacViet.EditorTools",
+    "references": [
+        "LacViet.Editor",
+        "LacViet.Editor.M2",
+        "LacViet.Core",
+        "LacViet.Input",
+        "LacViet.Player",
+        "LacViet.Combat",
+        "LacViet.Weapons",
+        "LacViet.Gameplay",
+        "LacViet.CameraSystem",
+        "LacViet.Network",
+        "Unity.Netcode.Runtime",
+        "Unity.Networking.Transport",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

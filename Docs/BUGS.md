@@ -66,6 +66,12 @@ Trạng thái: `OPEN`, `IN_FIX`, `FIXED` (chờ retest), `VERIFIED`, `BLOCKED`, 
 - Sửa: `BeastPresets.cs` radius 0.8 → 0.65 (vừa thân cao 1.3 m), tạo lại asset. EditMode 136/136 sau khi sửa.
 - Vòng sửa: 1/5
 
+### BUG-M5-01: Trận mạng LAN: 2 người xuất hiện cùng chỗ, sau đó đứng hai bên tường không đánh trúng nhau (T-073) — ĐÃ SỬA, chờ test lại
+- Phát hiện: test LAN 1 máy chủ + 2 client bot (`Docs/Evidence/T-073`, `run2`).
+- Nguyên nhân 1: duyệt kết nối đếm người đã spawn; 2 client vào cùng lúc nhận cùng điểm. Sửa: giữ chỗ điểm xuất hiện vừa cấp (602a207).
+- Nguyên nhân 2: điểm xuất hiện (0, 10) nằm sau `ThinWall` (z = 8) của arena M1; bot đi thẳng bị tường chặn, mọi đòn có `los=False` (đúng luật: không đánh xuyên tường). Logic chiến đấu không lỗi. Sửa: điểm xuất hiện trên nền trống, bot test tự né sang ngang khi bị kẹt.
+- Vòng sửa: 1/5
+
 ## Lỗi đang mở
 (Chưa có)
 

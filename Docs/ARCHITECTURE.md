@@ -13,7 +13,7 @@ Chủ sở hữu: architect. Mọi thay đổi lớn cần ADR trong `DECISIONS.
 | UI | uGUI + TextMeshPro (HUD); UI Toolkit cân nhắc cho menu | Đề xuất |
 | AI | NavMesh (`com.unity.ai.navigation`) + FSM tự viết | Đề xuất |
 | Test | Unity Test Framework (EditMode, PlayMode) | Đề xuất |
-| Mạng | Chưa chọn (M5) — ứng viên: Netcode for GameObjects, Mirror, Fish-Net | Chờ ADR + duyệt |
+| Mạng | Netcode for GameObjects 2.9 + Unity Transport; Unity Multiplayer Services 2.2 (Lobby + Relay, gói miễn phí) | ACCEPTED (ADR-070) |
 
 Tất cả package trên miễn phí.
 
@@ -115,6 +115,15 @@ World không phụ thuộc module gameplay nào. Xem trước bản đồ không
 - Logic chiến đấu, zone, loot viết dạng C# thuần, dữ liệu xác định (deterministic khi có thể).
 - Input tách khỏi hiển thị, để server nhận input và quyết định kết quả.
 - Không để client tự quyết sát thương.
+
+## 8b. Triển khai multiplayer (ADR-070)
+| Assembly | Thư mục | Nội dung |
+|---|---|---|
+| `LacViet.Network` | `Scripts/Network/` | `NetInputFrame`/`NetInputCodec` (gói input), `NetInputCollector` (client gom input), `NetworkInputSource` (server: IInputSource + IActionInputSource từ gói mạng), `NetworkPlayer` (mô phỏng trên server, NetworkVariable máu/thể lực/vũ khí/điểm, hồi sinh), `LocalInputRig` (thiết bị + camera của người chơi máy này, autopilot `-mpBot`), `MultiplayerBootstrap` (LAN/máy chủ riêng, phòng internet, Quick Join, dòng lệnh test), `MultiplayerUI` (menu + HUD), `MatchRules`, `MpLaunchArgs`, `NetworkMatchConfig` |
+| `LacViet.Editor.Network` | `Editor/Network/` | `MPSceneBuilder` (arena M2 → `MP_Arena` + prefab `NetPlayer`), `NetworkBuildScripts` (Windows/Web/Android chỉ chứa scene MP) |
+
+- Luồng: thiết bị (`PlayerInputSource`, `PlayerActionInput` trên `LocalInput`) → `NetInputCollector` → RPC `SubmitInputRpc` mỗi tick → server `NetworkInputSource` (-110) → `CombatCharacter`/`QingGong`/`CharacterMotor`/`Fighter` như offline → `NetworkTransform`/`NetworkAnimator`/`NetworkVariable` → client.
+- Trên client các thành phần mô phỏng bị tắt (`NetworkPlayer.SetSimulationEnabled(false)`); chỉ hiển thị.
 
 ## 9. Triển khai M1 (nhánh `feature/T-005-m1-movement`)
 | Assembly | Thư mục | Nội dung |

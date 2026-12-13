@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a838117593272714ab5c12c85eeff8f3, type: 3}
+  m_Name: NetworkMatchConfig
+  m_EditorClassIdentifier: LacViet.Network::LacViet.Network.NetworkMatchConfig
+  maxPlayers: 4
+  directPort: 7777
+  tickRate: 30
+  quickJoinTimeoutSeconds: 4
+  respawnSeconds: 5
+  loadout:
+  - {fileID: 11400000, guid: cfaed8a162e62ea418742231072112d5, type: 2}
+  - {fileID: 11400000, guid: 7d7d7bd673e3e3047b5a379b1a285abb, type: 2}
+  - {fileID: 11400000, guid: 00facaaa6d23d9b4099efb7210f3d7b4, type: 2}
+  - {fileID: 11400000, guid: 2fe5dbaa35db7e64ea665ceff7bd020a, type: 2}
+  spawnPoints:
+  - {x: -8, y: 0.1, z: -4}
+  - {x: 8, y: 0.1, z: 2}
+  - {x: 8, y: 0.1, z: -4}
+  - {x: -8, y: 0.1, z: 2}
+  botAttackRange: 1.8
+  botAttackInterval: 0.9

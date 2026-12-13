@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="9" result="Passed" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-13 07:25:12Z" end-time="2026-12-13 07:25:12Z" duration="0,0815773">
+  <test-suite type="TestSuite" id="1000" name="Lac Viet_ Sinh Tu Giang Ho" fullname="Lac Viet_ Sinh Tu Giang Ho" runstate="Runnable" testcasecount="178" result="Passed" start-time="2026-12-13 07:25:12Z" end-time="2026-12-13 07:25:12Z" duration="0.081577" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1153" name="LacViet.Tests.Network.EditMode.dll" fullname="D:/Claude code/lacviet-mp/Library/ScriptAssemblies/LacViet.Tests.Network.EditMode.dll" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-13 07:25:12Z" end-time="2026-12-13 07:25:12Z" duration="0.064995" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="11568" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1154" name="LacViet" fullname="LacViet" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-13 07:25:12Z" end-time="2026-12-13 07:25:12Z" duration="0.064475" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1155" name="Tests" fullname="LacViet.Tests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-13 07:25:12Z" end-time="2026-12-13 07:25:12Z" duration="0.064174" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1143" name="NetworkLogicTests" fullname="LacViet.Tests.NetworkLogicTests" classname="LacViet.Tests.NetworkLogicTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-13 07:25:12Z" end-time="2026-12-13 07:25:12Z" duration="0.062157" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1144" name="Axis_Quantization_RoundTripsWithinOneStep" fullname="LacViet.Tests.NetworkLogicTests.Axis_Quantization_RoundTripsWithinOneStep" methodname="Axis_Quantization_RoundTripsWithinOneStep" classname="LacViet.Tests.NetworkLogicTests" runstate="Runnable" seed="451707396" result="Passed" start-time="2026-12-13 07:25:12Z" end-time="2026-12-13 07:25:12Z" duration="0.022574" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1148" name="Collector_CountsPressesBetweenTicks_AndPacksHeldButtons" fullname="LacViet.Tests.NetworkLogicTests.Collector_CountsPressesBetweenTicks_AndPacksHeldButtons" methodname="Collector_CountsPressesBetweenTicks_AndPacksHeldButtons" classname="LacViet.Tests.NetworkLogicTests" runstate="Runnable" seed="103287038" result="Passed" start-time="2026-12-13 07:25:12Z" end-time="2026-12-13 07:25:12Z" duration="0.001980" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1149" name="InputSource_FirstFrameIsBaseline_PressLastsOneStep_OldFramesIgnored" fullname="LacViet.Tests.NetworkLogicTests.InputSource_FirstFrameIsBaseline_PressLastsOneStep_OldFramesIgnored" methodname="InputSource_FirstFrameIsBaseline_PressLastsOneStep_OldFramesIgnored" classname="LacViet.Tests.NetworkLogicTests" runstate="Runnable" seed="1102687174" result="Passed" start-time="2026-12-13 07:25:12Z" end-time="2026-12-13 07:25:12Z" duration="0.009267" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1152" name="LaunchArgs_ParseTestAndServerFlags" fullname="LacViet.Tests.NetworkLogicTests.LaunchArgs_ParseTestAndServerFlags" methodname="LaunchArgs_ParseTestAndServerFlags" classname="LacViet.Tests.NetworkLogicTests" runstate="Runnable" seed="1261430360" result="Passed" start-time="2026-12-13 07:25:12Z" end-time="2026-12-13 07:25:12Z" duration="0.002591" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1150" name="MatchRules_CanJoin_RespectsMaxPlayers" fullname="LacViet.Tests.NetworkLogicTests.MatchRules_CanJoin_RespectsMaxPlayers" methodname="MatchRules_CanJoin_RespectsMaxPlayers" classname="LacViet.Tests.NetworkLogicTests" runstate="Runnable" seed="411127262" result="Passed" start-time="2026-12-13 07:25:12Z" end-time="2026-12-13 07:25:12Z" duration="0.000312" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1151" name="MatchRules_PickSpawn_FarthestFromOthers_OrFallbackOrder" fullname="LacViet.Tests.NetworkLogicTests.MatchRules_PickSpawn_FarthestFromOthers_OrFallbackOrder" methodname="MatchRules_PickSpawn_FarthestFromOthers_OrFallbackOrder" classname="LacViet.Tests.NetworkLogicTests" runstate="Runnable" seed="211915230" result="Passed" start-time="2026-12-13 07:25:12Z" end-time="2026-12-13 07:25:12Z" duration="0.000789" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1147" name="PressCounter_FiresOncePerChange_IncludingByteWrap" fullname="LacViet.Tests.NetworkLogicTests.PressCounter_FiresOncePerChange_IncludingByteWrap" methodname="PressCounter_FiresOncePerChange_IncludingByteWrap" classname="LacViet.Tests.NetworkLogicTests" runstate="Runnable" seed="1060068897" result="Passed" start-time="2026-12-13 07:25:12Z" end-time="2026-12-13 07:25:12Z" duration="0.000275" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1146" name="Sequence_IsNewer_HandlesWrapAround" fullname="LacViet.Tests.NetworkLogicTests.Sequence_IsNewer_HandlesWrapAround" methodname="Sequence_IsNewer_HandlesWrapAround" classname="LacViet.Tests.NetworkLogicTests" runstate="Runnable" seed="43152957" result="Passed" start-time="2026-12-13 07:25:12Z" end-time="2026-12-13 07:25:12Z" duration="0.000254" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1145" name="Yaw_Quantization_WrapsAndIsPrecise" fullname="LacViet.Tests.NetworkLogicTests.Yaw_Quantization_WrapsAndIsPrecise" methodname="Yaw_Quantization_WrapsAndIsPrecise" classname="LacViet.Tests.NetworkLogicTests" runstate="Runnable" seed="502360981" result="Passed" start-time="2026-12-13 07:25:12Z" end-time="2026-12-13 07:25:12Z" duration="0.000310" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/diepv/AppData/LocalLow/HieuDiep/Lac Viet_ Sinh Tu Giang Ho\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
