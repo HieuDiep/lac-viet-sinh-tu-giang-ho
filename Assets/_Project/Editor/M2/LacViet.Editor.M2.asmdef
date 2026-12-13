@@ -11,7 +11,9 @@
         "LacViet.AI",
         "LacViet.Gameplay",
         "UnityEngine.UI",
-        "LacViet.Art.Editor"
+        "LacViet.Art.Editor",
+        "LacViet.CameraSystem",
+        "LacViet.Presentation"
     ],
     "includePlatforms": [
         "Editor"

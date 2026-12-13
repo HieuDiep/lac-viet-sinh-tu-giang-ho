@@ -13,6 +13,9 @@ namespace LacViet.Input.Touch
         [SerializeField] private RectTransform knobRect;
         [Tooltip("Knob travel in canvas units.")]
         [SerializeField, Min(1f)] private float radius = 110f;
+        [Tooltip("Optional: fades the stick when it is not touched (T-091).")]
+        [SerializeField] private CanvasGroup fade;
+        [SerializeField, Range(0f, 1f)] private float idleAlpha = 0.55f;
 
         private RectTransform _area;
         private int _pointerId = int.MinValue;
@@ -29,10 +32,23 @@ namespace LacViet.Input.Touch
             if (baseRect != null) _restPosition = baseRect.anchoredPosition;
         }
 
+        public void SetFade(CanvasGroup group, float idle)
+        {
+            fade = group;
+            idleAlpha = idle;
+            ApplyFade();
+        }
+
+        private void ApplyFade()
+        {
+            if (fade != null) fade.alpha = IsActive ? 1f : idleAlpha;
+        }
+
         private void Awake()
         {
             _area = (RectTransform)transform;
             if (baseRect != null) _restPosition = baseRect.anchoredPosition;
+            ApplyFade();
         }
 
         private void OnDisable() => Release();
@@ -44,6 +60,7 @@ namespace LacViet.Input.Touch
             if (baseRect != null && TryLocal(eventData, out Vector2 local))
                 baseRect.anchoredPosition = local;
             UpdateKnob(eventData);
+            ApplyFade();
         }
 
         public void OnDrag(PointerEventData eventData)
@@ -72,6 +89,7 @@ namespace LacViet.Input.Touch
             Value = Vector2.zero;
             if (knobRect != null) knobRect.anchoredPosition = Vector2.zero;
             if (baseRect != null) baseRect.anchoredPosition = _restPosition;
+            ApplyFade();
         }
 
         private bool TryLocal(PointerEventData eventData, out Vector2 local)

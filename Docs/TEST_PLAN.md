@@ -161,5 +161,15 @@ Dựng scene: `& $UNITY -batchmode -quit -projectPath . -executeMethod LacViet.E
 
 Dựng scene: `& $UNITY -batchmode -quit -projectPath . -executeMethod LacViet.EditorTools.SurvivalSceneBuilder.BuildFromCommandLine -logFile Logs\scene_survival.log`
 
+### Giao diện và trình bày (T-090..T-094)
+| ID | Kiểm thử | Loại | Kỳ vọng |
+|---|---|---|---|
+| TC-UI-01 | Nút có hồi chiêu/làm mờ vẫn báo nhấn | PlayMode | `ConsumePress` đúng 1 lần, nút co + sáng khi giữ, vòng hồi chiêu = phần còn lại |
+| TC-UI-02 | Rung camera | PlayMode | Vị trí camera không đổi, góc lệch < 6.5°, tắt hẳn sau thời gian rung |
+| TC-UI-03 | Bố cục nút | EditMode | Nút Đánh lớn nhất, các nút cách nhau ≥ 8 px |
+| TC-UI-04 | Nút nằm trong màn hình, nửa phải, ≥ 88 px | EditMode | Đạt với canvas 1920×1080 |
+| TC-UI-05 | Mức đồ họa | EditMode | Thấp < Trung bình < Cao; render scale kẹp [0.4, 1] |
+| TC-UI-06 | Thủ công trên điện thoại | Thủ công | Bánh răng mở bảng Đồ họa; đổi mức thấy khác ngay; bật "Hiện FPS" đọc số đo thật |
+
 ## 5. Hiệu năng
 Chỉ báo FPS đo trên thiết bị thật: ghi máy, chip, OS, scene, thời lượng (≥ 5 phút), FPS trung bình và 1% low, cấu hình chất lượng. FPS trong Editor ghi rõ "không đại diện cho mobile".

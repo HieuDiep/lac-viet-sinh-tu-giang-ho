@@ -62,6 +62,11 @@ Thêm màu: thêm 1 ô vào `SWATCHES` (còn trống sau hàng 4), chạy lại 
 | `LacViet/StylizedWater` | Mặt nước vịnh, sông, giếng | Màu theo độ sâu, bọt bờ, sóng sin + gợn nhiễu, phản chiếu trời; cần Depth Texture |
 | `LacViet/GradientSky` | Skybox | 1 pass, không texture |
 
+## 6b. Giao diện và mặt đất (ADR-090)
+- UI: nền tối bán trong suốt (alpha ~0.6), viền đồng/vàng sáng ở góc trên-trái, icon trắng ngà có bóng đổ, chữ Inter có bóng. Nút Đánh viền đậm hơn, lòng đỏ sơn mài. Không dùng chữ trên nút điều khiển.
+- Mặt đất: cỏ xanh ô-liu trầm (không xanh lá tươi), đất nâu son, đường mòn vàng đất, đá vôi xám ánh xanh. Chỉnh trong `Tools/uigen/ground_textures.py`, chạy lại script.
+- Hậu kỳ: saturation +2 (trước +12), contrast +14, nhiệt độ màu +8.
+
 ## 7. Ngân sách kỹ thuật
 | Loại | Tam giác tối đa | Texture |
 |---|---|---|

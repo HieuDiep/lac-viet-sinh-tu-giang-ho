@@ -69,8 +69,7 @@ namespace LacViet.Art.EditorTools
             windLowMat.SetFloat("_WindHeight", 1f);
             windLowMat.SetFloat("_Cull", (float)CullMode.Off);
 
-            Material ground = GetOrCreateMaterial(ArtPaths.GroundMaterial, lit);
-            ground.SetColor("_BaseColor", new Color32(0x7a, 0xa6, 0x4a, 0xff));
+            GroundMaterials.Ensure(); // T-090: textured ground + terrain detail
             Material sand = GetOrCreateMaterial(ArtPaths.SandMaterial, lit);
             sand.SetColor("_BaseColor", new Color32(0xd9, 0xc9, 0x9e, 0xff));
 
@@ -180,11 +179,11 @@ namespace LacViet.Art.EditorTools
             var tone = p.Add<Tonemapping>();
             tone.mode.Override(TonemappingMode.Neutral);
             var grade = p.Add<ColorAdjustments>();
-            grade.postExposure.Override(0.15f);
-            grade.contrast.Override(10f);
-            grade.saturation.Override(12f);
+            grade.postExposure.Override(0.1f);
+            grade.contrast.Override(14f);
+            grade.saturation.Override(2f); // T-090: greens were too loud
             var wb = p.Add<WhiteBalance>();
-            wb.temperature.Override(6f);   // warm afternoon light over the bay
+            wb.temperature.Override(8f);   // warm afternoon light over the bay
         }
 
         private static VolumeProfile RecreateProfile(string path)

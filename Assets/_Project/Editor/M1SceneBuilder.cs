@@ -33,7 +33,6 @@ namespace LacViet.EditorTools
         private const float SwordLengthMeters = 0.95f; // visual only; weapon stats live in M2 combat configs
         // Stylized (LacViet/StylizedLit) materials for the test geometry; colours only, no textures.
         private const string MaterialDir = "Assets/_Project/Art/Materials/M1";
-        private const string UiFontPath = "Assets/_Project/Art/Fonts/Inter-Regular.ttf";
 
         [MenuItem("LacViet/Build M1 Movement Scene")]
         public static void BuildFromMenu()
@@ -67,6 +66,7 @@ namespace LacViet.EditorTools
             var cameraCfg = LoadOrCreate<CameraConfig>($"{ConfigDir}/PlayerCamera.asset");
             var inputCfg = LoadOrCreate<InputConfig>($"{ConfigDir}/PlayerInput.asset");
 
+            GroundMaterials.Ensure(); // T-090: textured grass / dirt / path / rock ground
             var matGround = AssetDatabase.LoadAssetAtPath<Material>(ArtPaths.GroundMaterial)
                             ?? LoadOrCreateMaterial("M1_Ground", new Color32(0x7a, 0xa6, 0x4a, 0xff));
             var matWall = LoadOrCreateMaterial("M1_RammedEarth", new Color32(0xb8, 0x9a, 0x74, 0xff));
@@ -98,26 +98,30 @@ namespace LacViet.EditorTools
 
         private static void BuildLighting()
         {
+            // T-090: lower, warmer afternoon sun for longer soft shadows; ambient and fog tuned to the sky so the
+            // distance melts into haze instead of ending at a hard colour.
             var sun = new GameObject("Sun");
             var light = sun.AddComponent<Light>();
             light.type = LightType.Directional;
-            light.intensity = 1.5f;
-            light.color = new Color32(0xff, 0xe7, 0xc2, 0xff);
+            light.intensity = 1.35f;
+            light.color = new Color32(0xff, 0xe2, 0xb8, 0xff);
             light.shadows = LightShadows.Soft;
-            light.shadowStrength = 0.8f;
-            sun.transform.rotation = Quaternion.Euler(42f, -35f, 0f);
+            light.shadowStrength = 0.72f;
+            light.shadowBias = 0.04f;
+            light.shadowNormalBias = 0.35f;
+            sun.transform.rotation = Quaternion.Euler(36f, -40f, 0f);
 
             var sky = AssetDatabase.LoadAssetAtPath<Material>(ArtPaths.SkyMaterial);
             if (sky != null) RenderSettings.skybox = sky;
             RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color32(0x9c, 0xc3, 0xe6, 0xff);
-            RenderSettings.ambientEquatorColor = new Color32(0xd8, 0xcd, 0xb0, 0xff);
-            RenderSettings.ambientGroundColor = new Color32(0x6b, 0x64, 0x50, 0xff);
+            RenderSettings.ambientSkyColor = new Color32(0xa4, 0xbf, 0xd8, 0xff);
+            RenderSettings.ambientEquatorColor = new Color32(0xd6, 0xc8, 0xaa, 0xff);
+            RenderSettings.ambientGroundColor = new Color32(0x5e, 0x55, 0x44, 0xff);
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.Linear;
-            RenderSettings.fogColor = new Color32(0xcf, 0xd9, 0xd2, 0xff);
-            RenderSettings.fogStartDistance = 70f;
-            RenderSettings.fogEndDistance = 380f;
+            RenderSettings.fogColor = new Color32(0xc9, 0xd3, 0xcf, 0xff);
+            RenderSettings.fogStartDistance = 45f;
+            RenderSettings.fogEndDistance = 320f;
             RenderSettings.sun = light;
         }
 
@@ -253,7 +257,7 @@ namespace LacViet.EditorTools
             camGo.AddComponent<AudioListener>();
             var camData = cam.GetUniversalAdditionalCameraData();
             camData.renderPostProcessing = true;
-            camData.antialiasing = AntialiasingMode.FastApproximateAntialiasing;
+            camData.antialiasing = AntialiasingMode.None; // T-090: MSAA (URP asset / GraphicsQuality) instead of blurry FXAA
 
             var post = AssetDatabase.LoadAssetAtPath<VolumeProfile>(ArtPaths.PostHigh);
             if (post != null)
@@ -390,30 +394,17 @@ namespace LacViet.EditorTools
             var safe = NewRect("SafeArea", canvasGo.transform, Vector2.zero, Vector2.one);
             safe.gameObject.AddComponent<SafeArea>();
 
-            Sprite circle = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
-            // Built-in LegacyRuntime.ttf lacks Vietnamese glyphs (ả, ạ...), and OS fonts are unavailable on WebGL,
-            // so ship Inter (SIL OFL 1.1, see Docs/ASSET_REGISTER.md).
-            Font font = AssetDatabase.LoadAssetAtPath<Font>(UiFontPath);
-            if (font == null)
-            {
-                Debug.LogWarning($"[M1SceneBuilder] {UiFontPath} missing; Vietnamese labels will lose diacritics.");
-                font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            }
-
             // Left: floating joystick area.
             var moveArea = NewRect("MoveArea", safe, new Vector2(0f, 0f), new Vector2(0.4f, 0.75f));
             AddInvisibleRaycastTarget(moveArea.gameObject);
             var joystick = moveArea.gameObject.AddComponent<VirtualJoystick>();
             var stickBase = NewRect("Base", moveArea, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f));
-            stickBase.sizeDelta = new Vector2(240f, 240f);
-            stickBase.anchoredPosition = new Vector2(-150f, -120f);
             var baseImg = stickBase.gameObject.AddComponent<Image>();
-            baseImg.sprite = circle; baseImg.color = new Color(1f, 1f, 1f, 0.25f); baseImg.raycastTarget = false;
+            baseImg.raycastTarget = false;
             var knob = NewRect("Knob", stickBase, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f));
-            knob.sizeDelta = new Vector2(110f, 110f);
             var knobImg = knob.gameObject.AddComponent<Image>();
-            knobImg.sprite = circle; knobImg.color = new Color(1f, 1f, 1f, 0.6f); knobImg.raycastTarget = false;
-            joystick.Setup(stickBase, knob, 110f);
+            knobImg.raycastTarget = false;
+            MobileControlsKit.StyleJoystick(joystick, stickBase, knob); // T-091 metal ring + domed knob
 
             // Right: drag to look.
             var lookArea = NewRect("LookArea", safe, new Vector2(0.4f, 0f), new Vector2(1f, 1f));
@@ -421,35 +412,14 @@ namespace LacViet.EditorTools
             var look = lookArea.gameObject.AddComponent<TouchLookArea>();
 
             // Buttons (later siblings draw and receive input on top of the look area).
-            var jump = MakeButton(safe, "JumpButton", "Nhảy", new Vector2(-170f, 170f), 170f, circle, font);
-            var dodge = MakeButton(safe, "DodgeButton", "Né", new Vector2(-370f, 120f), 140f, circle, font);
-            var sprint = MakeButton(safe, "SprintButton", "Chạy", new Vector2(-150f, 380f), 120f, circle, font);
+            // T-091: icon buttons clustered around the (M2) attack button, see TouchLayout.
+            var jump = MobileControlsKit.MakeButton(safe, TouchLayout.Jump);
+            var dodge = MobileControlsKit.MakeButton(safe, TouchLayout.Dodge);
+            var sprint = MobileControlsKit.MakeButton(safe, TouchLayout.Sprint);
 
             touchControls.Setup(inputCfg, safe.gameObject, joystick, look, jump, dodge, sprint);
             EditorUtility.SetDirty(touchControls);
             return canvasGo;
-        }
-
-        private static TouchButton MakeButton(RectTransform parent, string name, string label, Vector2 fromBottomRight,
-            float size, Sprite sprite, Font font)
-        {
-            var rt = NewRect(name, parent, new Vector2(1f, 0f), new Vector2(1f, 0f));
-            rt.sizeDelta = new Vector2(size, size);
-            rt.anchoredPosition = fromBottomRight;
-            var img = rt.gameObject.AddComponent<Image>();
-            img.sprite = sprite;
-            var button = rt.gameObject.AddComponent<TouchButton>();
-            button.Setup(img);
-
-            var textRt = NewRect("Label", rt, Vector2.zero, Vector2.one);
-            var text = textRt.gameObject.AddComponent<Text>();
-            text.text = label;
-            text.font = font;
-            text.fontSize = Mathf.RoundToInt(size * 0.22f);
-            text.alignment = TextAnchor.MiddleCenter;
-            text.color = Color.white;
-            text.raycastTarget = false;
-            return button;
         }
 
         private static RectTransform NewRect(string name, Transform parent, Vector2 anchorMin, Vector2 anchorMax)

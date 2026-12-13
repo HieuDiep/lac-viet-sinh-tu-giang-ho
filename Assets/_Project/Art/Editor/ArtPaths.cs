@@ -21,6 +21,9 @@ namespace LacViet.Art.EditorTools
         public const string PaletteWindLowMaterial = Materials + "LacViet_Palette_WindLow.mat";
         public const string GroundMaterial = Materials + "LacViet_Ground.mat";
         public const string SandMaterial = Materials + "LacViet_Sand.mat";
+        /// <summary>Hạ Long terrain mesh (palette UVs) with ground detail, LacViet/StylizedGround palette mode (T-090).</summary>
+        public const string TerrainMaterial = Materials + "LacViet_Terrain.mat";
+        public const string GroundTextures = "Assets/_Project/Art/Textures/Ground/";
         public const string WaterMaterial = Materials + "LacViet_Water.mat";
         public const string SkyMaterial = Materials + "LacViet_Sky.mat";
 
@@ -37,6 +40,7 @@ namespace LacViet.Art.EditorTools
         public const string WaterMeshLarge = "Assets/_Project/Art/Generated/WaterGrid_1600m.asset";
 
         public const string LitShader = "LacViet/StylizedLit";
+        public const string GroundShader = "LacViet/StylizedGround";
         public const string WaterShader = "LacViet/StylizedWater";
         public const string SkyShader = "LacViet/GradientSky";
 
