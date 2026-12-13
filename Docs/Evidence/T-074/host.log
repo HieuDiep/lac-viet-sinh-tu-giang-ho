@@ -1,0 +1,366 @@
+﻿[10:45:17.627Z t=0.0] AUTOMATED mode=RelayHost bot=True profile=h1
+[10:45:24.994Z t=7.4] APPROVE client=0 spawn=0
+[10:45:25.063Z t=7.4] CONNECTED client=0 local=0
+[10:45:25.559Z t=7.9] STATE role=host me=0 rtt=0 players=1 | P0 hp=100 alive=1 k=0 d=0 w=0 pos=-8.00,0.04,-4.00
+[10:45:25.646Z t=8.0] SESSION id=w2sUBeaT8KfXYkNm7oq9VR code=L7FQGQ host=True players=1/4
+[10:45:26.559Z t=8.9] STATE role=host me=0 rtt=0 players=1 | P0 hp=100 alive=1 k=0 d=0 w=0 pos=-8.00,0.04,-4.00
+[10:45:27.559Z t=9.9] STATE role=host me=0 rtt=0 players=1 | P0 hp=100 alive=1 k=0 d=0 w=0 pos=-8.00,0.04,-4.00
+[10:45:28.560Z t=10.9] STATE role=host me=0 rtt=0 players=1 | P0 hp=100 alive=1 k=0 d=0 w=0 pos=-8.00,0.04,-4.00
+[10:45:29.562Z t=11.9] STATE role=host me=0 rtt=0 players=1 | P0 hp=100 alive=1 k=0 d=0 w=0 pos=-8.00,0.04,-4.00
+[10:45:30.563Z t=12.9] STATE role=host me=0 rtt=0 players=1 | P0 hp=100 alive=1 k=0 d=0 w=0 pos=-8.00,0.04,-4.00
+[10:45:31.565Z t=13.9] STATE role=host me=0 rtt=0 players=1 | P0 hp=100 alive=1 k=0 d=0 w=0 pos=-8.00,0.04,-4.00
+[10:45:32.568Z t=14.9] STATE role=host me=0 rtt=0 players=1 | P0 hp=100 alive=1 k=0 d=0 w=0 pos=-8.00,0.04,-4.00
+[10:45:33.570Z t=15.9] STATE role=host me=0 rtt=0 players=1 | P0 hp=100 alive=1 k=0 d=0 w=0 pos=-8.00,0.04,-4.00
+[10:45:34.571Z t=17.0] STATE role=host me=0 rtt=0 players=1 | P0 hp=100 alive=1 k=0 d=0 w=0 pos=-8.00,0.04,-4.00
+[10:45:35.572Z t=18.0] STATE role=host me=0 rtt=0 players=1 | P0 hp=100 alive=1 k=0 d=0 w=0 pos=-8.00,0.04,-4.00
+[10:45:36.573Z t=19.0] STATE role=host me=0 rtt=0 players=1 | P0 hp=100 alive=1 k=0 d=0 w=0 pos=-8.00,0.04,-4.00
+[10:45:37.525Z t=19.9] APPROVE client=1 spawn=1
+[10:45:37.593Z t=20.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=0 d=0 w=0 pos=-8.00,0.04,-4.00 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=8.00,0.10,2.00
+[10:45:37.943Z t=20.3] CONNECTED client=1 local=0
+[10:45:38.604Z t=21.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=0 d=0 w=0 pos=-2.12,0.04,-1.78 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=4.54,0.04,0.71
+[10:45:39.140Z t=21.5] SWING P0 combo=0 heavy=False stamina=81
+[10:45:39.405Z t=21.8] SWING P1 combo=0 heavy=False stamina=82
+[10:45:39.443Z t=21.8] ACTIVE P0 origin=(0.24, 1.14, -0.89) fwd=(0.94, 0.00, 0.35) range=2,2 arc=100 fighters=2 | Player_1 center=(0.93, 0.94, -0.63) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:45:39.446Z t=21.8] HIT P0 -> P1 Hit
+[10:45:39.605Z t=22.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=0 d=0 w=0 pos=0.24,0.04,-0.89 | P1 hp=88 alive=1 k=0 d=0 w=0 pos=0.93,0.04,-0.63
+[10:45:40.039Z t=22.4] SWING P0 combo=1 heavy=False stamina=76
+[10:45:40.307Z t=22.7] ACTIVE P0 origin=(0.24, 1.14, -0.89) fwd=(0.93, 0.00, 0.36) range=2,2 arc=110 fighters=2 | Player_1 center=(0.93, 0.94, -0.62) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:45:40.307Z t=22.7] HIT P0 -> P1 Hit
+[10:45:40.608Z t=23.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=0 d=0 w=0 pos=0.23,0.04,-0.89 | P1 hp=74 alive=1 k=0 d=0 w=0 pos=0.93,0.04,-0.62
+[10:45:40.940Z t=23.3] SWING P0 combo=2 heavy=False stamina=66
+[10:45:41.208Z t=23.6] SWING P1 combo=0 heavy=False stamina=92
+[10:45:41.309Z t=23.7] ACTIVE P0 origin=(0.23, 1.14, -0.89) fwd=(0.93, 0.00, 0.36) range=2,6 arc=50 fighters=2 | Player_1 center=(0.93, 0.94, -0.62) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:45:41.309Z t=23.7] HIT P0 -> P1 Hit
+[10:45:41.609Z t=24.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=0 d=0 w=0 pos=0.23,0.04,-0.89 | P1 hp=54 alive=1 k=0 d=0 w=0 pos=0.93,0.04,-0.62
+[10:45:41.841Z t=24.2] SWING P0 combo=0 heavy=False stamina=61
+[10:45:42.110Z t=24.5] SWING P1 combo=0 heavy=False stamina=87
+[10:45:42.143Z t=24.5] ACTIVE P0 origin=(0.23, 1.14, -0.89) fwd=(0.93, 0.00, 0.36) range=2,2 arc=100 fighters=2 | Player_1 center=(0.93, 0.94, -0.62) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:45:42.143Z t=24.5] HIT P0 -> P1 Hit
+[10:45:42.610Z t=25.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=0 d=0 w=0 pos=0.23,0.04,-0.89 | P1 hp=42 alive=1 k=0 d=0 w=0 pos=0.93,0.04,-0.62
+[10:45:42.742Z t=25.1] SWING P0 combo=1 heavy=False stamina=55
+[10:45:43.010Z t=25.4] ACTIVE P0 origin=(0.23, 1.14, -0.89) fwd=(0.93, 0.00, 0.36) range=2,2 arc=110 fighters=2 | Player_1 center=(0.93, 0.94, -0.62) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:45:43.010Z t=25.4] HIT P0 -> P1 Hit
+[10:45:43.611Z t=26.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=0 d=0 w=0 pos=0.23,0.04,-0.89 | P1 hp=28 alive=1 k=0 d=0 w=0 pos=0.93,0.04,-0.62
+[10:45:43.645Z t=26.0] SWING P0 combo=2 heavy=False stamina=46
+[10:45:43.912Z t=26.3] SWING P1 combo=0 heavy=False stamina=92
+[10:45:44.011Z t=26.4] ACTIVE P0 origin=(0.23, 1.14, -0.89) fwd=(0.93, 0.00, 0.36) range=2,6 arc=50 fighters=2 | Player_1 center=(0.93, 0.94, -0.62) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:45:44.011Z t=26.4] HIT P0 -> P1 Hit
+[10:45:44.546Z t=26.9] SWING P0 combo=0 heavy=False stamina=40
+[10:45:44.613Z t=27.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=0 d=0 w=0 pos=0.23,0.04,-0.89 | P1 hp=8 alive=1 k=0 d=0 w=0 pos=0.93,0.04,-0.62
+[10:45:44.813Z t=27.2] SWING P1 combo=0 heavy=False stamina=87
+[10:45:44.847Z t=27.2] ACTIVE P0 origin=(0.23, 1.14, -0.89) fwd=(0.93, 0.00, 0.36) range=2,2 arc=100 fighters=2 | Player_1 center=(0.93, 0.94, -0.62) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:45:44.848Z t=27.2] HIT P0 -> P1 Killed
+[10:45:45.614Z t=28.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=1 d=0 w=0 pos=0.23,0.04,-0.89 | P1 hp=0 alive=0 k=0 d=1 w=0 pos=0.93,0.04,-0.62
+[10:45:46.613Z t=29.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=1 d=0 w=0 pos=0.23,0.04,-0.89 | P1 hp=0 alive=0 k=0 d=1 w=0 pos=0.93,0.04,-0.62
+[10:45:47.614Z t=30.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=1 d=0 w=0 pos=0.23,0.04,-0.89 | P1 hp=0 alive=0 k=0 d=1 w=0 pos=0.93,0.04,-0.62
+[10:45:48.616Z t=31.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=1 d=0 w=0 pos=0.23,0.04,-0.89 | P1 hp=0 alive=0 k=0 d=1 w=0 pos=0.93,0.04,-0.62
+[10:45:49.617Z t=32.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=1 d=0 w=0 pos=0.23,0.04,-0.89 | P1 hp=0 alive=0 k=0 d=1 w=0 pos=0.93,0.04,-0.62
+[10:45:50.617Z t=33.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=1 d=0 w=0 pos=-3.12,0.04,-2.15 | P1 hp=100 alive=1 k=0 d=1 w=0 pos=-5.61,0.04,-3.09
+[10:45:50.751Z t=33.1] SWING P0 combo=0 heavy=False stamina=88
+[10:45:51.018Z t=33.4] SWING P1 combo=0 heavy=False stamina=87
+[10:45:51.051Z t=33.4] ACTIVE P0 origin=(-3.64, 1.14, -2.35) fwd=(-0.94, 0.00, -0.35) range=2,2 arc=100 fighters=2 | Player_1 center=(-4.34, 0.94, -2.60) r=0,35 dist=0,74 angle=1 cone=True los=True
+[10:45:51.051Z t=33.4] HIT P0 -> P1 Hit
+[10:45:51.618Z t=34.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=1 d=0 w=0 pos=-3.64,0.04,-2.35 | P1 hp=88 alive=1 k=0 d=1 w=0 pos=-4.34,0.04,-2.60
+[10:45:51.652Z t=34.0] SWING P0 combo=1 heavy=False stamina=83
+[10:45:51.918Z t=34.3] ACTIVE P0 origin=(-3.64, 1.14, -2.35) fwd=(-0.94, 0.00, -0.34) range=2,2 arc=110 fighters=2 | Player_1 center=(-4.34, 0.94, -2.60) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:45:51.918Z t=34.3] HIT P0 -> P1 Hit
+[10:45:52.553Z t=34.9] SWING P0 combo=2 heavy=False stamina=73
+[10:45:52.620Z t=35.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=1 d=0 w=0 pos=-3.64,0.04,-2.35 | P1 hp=74 alive=1 k=0 d=1 w=0 pos=-4.34,0.04,-2.60
+[10:45:52.821Z t=35.2] SWING P1 combo=0 heavy=False stamina=92
+[10:45:52.921Z t=35.3] ACTIVE P0 origin=(-3.64, 1.14, -2.35) fwd=(-0.94, 0.00, -0.33) range=2,6 arc=50 fighters=2 | Player_1 center=(-4.34, 0.94, -2.59) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:45:52.921Z t=35.3] HIT P0 -> P1 Hit
+[10:45:53.454Z t=35.8] SWING P0 combo=0 heavy=False stamina=68
+[10:45:53.621Z t=36.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=1 d=0 w=0 pos=-3.64,0.04,-2.35 | P1 hp=54 alive=1 k=0 d=1 w=0 pos=-4.34,0.04,-2.59
+[10:45:53.721Z t=36.1] SWING P1 combo=0 heavy=False stamina=87
+[10:45:53.754Z t=36.1] ACTIVE P0 origin=(-3.64, 1.14, -2.35) fwd=(-0.95, 0.00, -0.32) range=2,2 arc=100 fighters=2 | Player_1 center=(-4.34, 0.94, -2.59) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:45:53.754Z t=36.1] HIT P0 -> P1 Hit
+[10:45:54.354Z t=36.7] SWING P0 combo=1 heavy=False stamina=62
+[10:45:54.621Z t=37.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=1 d=0 w=0 pos=-3.64,0.04,-2.36 | P1 hp=42 alive=1 k=0 d=1 w=0 pos=-4.34,0.04,-2.59
+[10:45:54.621Z t=37.0] ACTIVE P0 origin=(-3.64, 1.14, -2.36) fwd=(-0.95, 0.00, -0.32) range=2,2 arc=110 fighters=2 | Player_1 center=(-4.34, 0.94, -2.59) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:45:54.621Z t=37.0] HIT P0 -> P1 Hit
+[10:45:55.254Z t=37.6] SWING P0 combo=2 heavy=False stamina=53
+[10:45:55.555Z t=37.9] SWING P1 combo=0 heavy=False stamina=92
+[10:45:55.622Z t=38.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=1 d=0 w=0 pos=-3.64,0.04,-2.36 | P1 hp=28 alive=1 k=0 d=1 w=0 pos=-4.34,0.04,-2.60
+[10:45:55.622Z t=38.0] ACTIVE P0 origin=(-3.64, 1.14, -2.36) fwd=(-0.95, 0.00, -0.32) range=2,6 arc=50 fighters=2 | Player_1 center=(-4.34, 0.94, -2.60) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:45:55.622Z t=38.0] HIT P0 -> P1 Hit
+[10:45:56.157Z t=38.5] SWING P0 combo=0 heavy=False stamina=47
+[10:45:56.424Z t=38.8] SWING P1 combo=0 heavy=False stamina=86
+[10:45:56.457Z t=38.8] ACTIVE P0 origin=(-3.64, 1.14, -2.36) fwd=(-0.95, 0.00, -0.32) range=2,2 arc=100 fighters=2 | Player_1 center=(-4.34, 0.94, -2.60) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:45:56.457Z t=38.8] HIT P0 -> P1 Killed
+[10:45:56.624Z t=39.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=2 d=0 w=0 pos=-3.64,0.04,-2.36 | P1 hp=0 alive=0 k=0 d=2 w=0 pos=-4.34,0.04,-2.60
+[10:45:57.625Z t=40.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=2 d=0 w=0 pos=-3.64,0.04,-2.36 | P1 hp=0 alive=0 k=0 d=2 w=0 pos=-4.34,0.04,-2.60
+[10:45:58.628Z t=41.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=2 d=0 w=0 pos=-3.64,0.04,-2.36 | P1 hp=0 alive=0 k=0 d=2 w=0 pos=-4.34,0.04,-2.60
+[10:45:59.628Z t=42.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=2 d=0 w=0 pos=-3.64,0.04,-2.36 | P1 hp=0 alive=0 k=0 d=2 w=0 pos=-4.34,0.04,-2.60
+[10:46:00.629Z t=43.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=2 d=0 w=0 pos=-3.64,0.04,-2.36 | P1 hp=0 alive=0 k=0 d=2 w=0 pos=-4.34,0.04,-2.60
+[10:46:01.630Z t=44.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=2 d=0 w=0 pos=-3.39,0.04,-2.26 | P1 hp=100 alive=1 k=0 d=2 w=0 pos=8.06,0.04,2.02
+[10:46:02.634Z t=45.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=2 d=0 w=0 pos=1.78,0.04,-0.32 | P1 hp=100 alive=1 k=0 d=2 w=0 pos=3.03,0.04,0.15
+[10:46:02.634Z t=45.0] SWING P0 combo=0 heavy=False stamina=85
+[10:46:02.901Z t=45.3] SWING P1 combo=0 heavy=False stamina=85
+[10:46:02.934Z t=45.3] ACTIVE P0 origin=(1.86, 1.14, -0.29) fwd=(0.94, 0.00, 0.35) range=2,2 arc=100 fighters=2 | Player_1 center=(2.56, 0.94, -0.03) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:02.934Z t=45.3] HIT P0 -> P1 Hit
+[10:46:03.535Z t=45.9] SWING P0 combo=1 heavy=False stamina=80
+[10:46:03.635Z t=46.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=2 d=0 w=0 pos=1.87,0.04,-0.29 | P1 hp=88 alive=1 k=0 d=2 w=0 pos=2.56,0.04,-0.03
+[10:46:03.801Z t=46.2] ACTIVE P0 origin=(1.87, 1.14, -0.29) fwd=(0.93, 0.00, 0.36) range=2,2 arc=110 fighters=2 | Player_1 center=(2.56, 0.94, -0.03) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:03.802Z t=46.2] HIT P0 -> P1 Hit
+[10:46:04.435Z t=46.8] SWING P0 combo=2 heavy=False stamina=70
+[10:46:04.636Z t=47.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=2 d=0 w=0 pos=1.87,0.04,-0.29 | P1 hp=74 alive=1 k=0 d=2 w=0 pos=2.56,0.04,-0.02
+[10:46:04.702Z t=47.1] SWING P1 combo=0 heavy=False stamina=92
+[10:46:04.802Z t=47.2] ACTIVE P0 origin=(1.87, 1.14, -0.29) fwd=(0.93, 0.00, 0.36) range=2,6 arc=50 fighters=2 | Player_1 center=(2.56, 0.94, -0.02) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:04.802Z t=47.2] HIT P0 -> P1 Hit
+[10:46:05.336Z t=47.7] SWING P0 combo=0 heavy=False stamina=65
+[10:46:05.603Z t=48.0] SWING P1 combo=0 heavy=False stamina=87
+[10:46:05.637Z t=48.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=2 d=0 w=0 pos=1.87,0.04,-0.29 | P1 hp=54 alive=1 k=0 d=2 w=0 pos=2.56,0.04,-0.02
+[10:46:05.637Z t=48.0] ACTIVE P0 origin=(1.87, 1.14, -0.29) fwd=(0.93, 0.00, 0.36) range=2,2 arc=100 fighters=2 | Player_1 center=(2.56, 0.94, -0.02) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:05.637Z t=48.0] HIT P0 -> P1 Hit
+[10:46:06.238Z t=48.6] SWING P0 combo=1 heavy=False stamina=59
+[10:46:06.505Z t=48.9] ACTIVE P0 origin=(1.87, 1.14, -0.29) fwd=(0.93, 0.00, 0.36) range=2,2 arc=110 fighters=2 | Player_1 center=(2.56, 0.94, -0.02) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:06.505Z t=48.9] HIT P0 -> P1 Hit
+[10:46:06.638Z t=49.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=2 d=0 w=0 pos=1.87,0.04,-0.29 | P1 hp=28 alive=1 k=0 d=2 w=0 pos=2.56,0.04,-0.02
+[10:46:07.138Z t=49.5] SWING P0 combo=2 heavy=False stamina=50
+[10:46:07.504Z t=49.9] ACTIVE P0 origin=(1.87, 1.14, -0.29) fwd=(0.93, 0.00, 0.36) range=2,6 arc=50 fighters=2 | Player_1 center=(2.56, 0.94, -0.02) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:07.505Z t=49.9] HIT P0 -> P1 Hit
+[10:46:07.638Z t=50.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=2 d=0 w=0 pos=1.87,0.04,-0.29 | P1 hp=8 alive=1 k=0 d=2 w=0 pos=2.56,0.04,-0.02
+[10:46:08.039Z t=50.4] SWING P0 combo=0 heavy=False stamina=44
+[10:46:08.339Z t=50.7] ACTIVE P0 origin=(1.87, 1.14, -0.29) fwd=(0.93, 0.00, 0.36) range=2,2 arc=100 fighters=2 | Player_1 center=(2.56, 0.94, -0.02) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:08.339Z t=50.7] HIT P0 -> P1 Killed
+[10:46:08.640Z t=51.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=3 d=0 w=0 pos=1.87,0.04,-0.29 | P1 hp=0 alive=0 k=0 d=3 w=0 pos=2.56,0.04,-0.02
+[10:46:09.641Z t=52.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=3 d=0 w=0 pos=1.87,0.04,-0.29 | P1 hp=0 alive=0 k=0 d=3 w=0 pos=2.56,0.04,-0.02
+[10:46:10.641Z t=53.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=3 d=0 w=0 pos=1.87,0.04,-0.29 | P1 hp=0 alive=0 k=0 d=3 w=0 pos=2.56,0.04,-0.02
+[10:46:11.642Z t=54.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=3 d=0 w=0 pos=1.87,0.04,-0.29 | P1 hp=0 alive=0 k=0 d=3 w=0 pos=2.56,0.04,-0.02
+[10:46:12.644Z t=55.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=3 d=0 w=0 pos=1.87,0.04,-0.29 | P1 hp=0 alive=0 k=0 d=3 w=0 pos=2.56,0.04,-0.02
+[10:46:13.645Z t=56.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=3 d=0 w=0 pos=0.84,0.04,-0.67 | P1 hp=100 alive=1 k=0 d=3 w=0 pos=-8.17,0.04,-4.06
+[10:46:13.879Z t=56.3] SWING P1 combo=0 heavy=False stamina=92
+[10:46:14.179Z t=56.6] ACTIVE P1 origin=(-8.34, 1.14, -4.13) fwd=(-0.93, 0.00, -0.36) range=2,2 arc=100 fighters=2 | Player_0 center=(-2.59, 0.94, -1.97) r=0,35 dist=6,14 angle=180 cone=False los=True
+[10:46:14.646Z t=57.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=3 d=0 w=0 pos=-4.54,0.04,-2.70 | P1 hp=100 alive=1 k=0 d=3 w=0 pos=-7.45,0.04,-3.79
+[10:46:14.847Z t=57.2] SWING P0 combo=0 heavy=False stamina=83
+[10:46:15.147Z t=57.5] ACTIVE P0 origin=(-5.28, 1.14, -2.98) fwd=(-0.94, 0.00, -0.35) range=2,2 arc=100 fighters=2 | Player_1 center=(-5.97, 0.94, -3.24) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:15.148Z t=57.5] HIT P0 -> P1 Hit
+[10:46:15.647Z t=58.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=3 d=0 w=0 pos=-5.28,0.04,-2.98 | P1 hp=88 alive=1 k=0 d=3 w=0 pos=-5.97,0.04,-3.24
+[10:46:15.748Z t=58.1] SWING P0 combo=1 heavy=False stamina=78
+[10:46:16.015Z t=58.4] ACTIVE P0 origin=(-5.28, 1.14, -2.98) fwd=(-0.93, 0.00, -0.36) range=2,2 arc=110 fighters=2 | Player_1 center=(-5.97, 0.94, -3.24) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:16.015Z t=58.4] HIT P0 -> P1 Hit
+[10:46:16.647Z t=59.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=3 d=0 w=0 pos=-5.28,0.04,-2.98 | P1 hp=74 alive=1 k=0 d=3 w=0 pos=-5.97,0.04,-3.24
+[10:46:16.648Z t=59.0] SWING P0 combo=2 heavy=False stamina=68
+[10:46:16.947Z t=59.3] SWING P1 combo=0 heavy=False stamina=92
+[10:46:17.015Z t=59.4] ACTIVE P0 origin=(-5.28, 1.14, -2.98) fwd=(-0.93, 0.00, -0.36) range=2,6 arc=50 fighters=2 | Player_1 center=(-5.97, 0.94, -3.24) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:17.015Z t=59.4] HIT P0 -> P1 Hit
+[10:46:17.548Z t=59.9] SWING P0 combo=0 heavy=False stamina=63
+[10:46:17.648Z t=60.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=3 d=0 w=0 pos=-5.28,0.04,-2.98 | P1 hp=54 alive=1 k=0 d=3 w=0 pos=-5.97,0.04,-3.24
+[10:46:17.848Z t=60.2] ACTIVE P0 origin=(-5.28, 1.14, -2.98) fwd=(-0.93, 0.00, -0.36) range=2,2 arc=100 fighters=2 | Player_1 center=(-5.97, 0.94, -3.24) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:17.848Z t=60.2] HIT P0 -> P1 Hit
+[10:46:18.453Z t=60.8] SWING P0 combo=1 heavy=False stamina=57
+[10:46:18.652Z t=61.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=3 d=0 w=0 pos=-5.28,0.04,-2.98 | P1 hp=42 alive=1 k=0 d=3 w=0 pos=-5.97,0.04,-3.25
+[10:46:18.718Z t=61.1] ACTIVE P0 origin=(-5.28, 1.14, -2.98) fwd=(-0.93, 0.00, -0.36) range=2,2 arc=110 fighters=2 | Player_1 center=(-5.97, 0.94, -3.25) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:18.718Z t=61.1] HIT P0 -> P1 Hit
+[10:46:19.354Z t=61.7] SWING P0 combo=2 heavy=False stamina=48
+[10:46:19.653Z t=62.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=3 d=0 w=0 pos=-5.28,0.04,-2.98 | P1 hp=28 alive=1 k=0 d=3 w=0 pos=-5.97,0.04,-3.25
+[10:46:19.721Z t=62.1] ACTIVE P0 origin=(-5.28, 1.14, -2.98) fwd=(-0.93, 0.00, -0.36) range=2,6 arc=50 fighters=2 | Player_1 center=(-5.97, 0.94, -3.25) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:19.721Z t=62.1] HIT P0 -> P1 Hit
+[10:46:20.255Z t=62.6] SWING P0 combo=0 heavy=False stamina=43
+[10:46:20.554Z t=62.9] ACTIVE P0 origin=(-5.28, 1.14, -2.98) fwd=(-0.93, 0.00, -0.36) range=2,2 arc=100 fighters=2 | Player_1 center=(-5.97, 0.94, -3.25) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:20.555Z t=62.9] HIT P0 -> P1 Killed
+[10:46:20.654Z t=63.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=4 d=0 w=0 pos=-5.28,0.04,-2.98 | P1 hp=0 alive=0 k=0 d=4 w=0 pos=-5.97,0.04,-3.25
+[10:46:21.658Z t=64.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=4 d=0 w=0 pos=-5.28,0.04,-2.98 | P1 hp=0 alive=0 k=0 d=4 w=0 pos=-5.97,0.04,-3.25
+[10:46:22.659Z t=65.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=4 d=0 w=0 pos=-5.28,0.04,-2.98 | P1 hp=0 alive=0 k=0 d=4 w=0 pos=-5.97,0.04,-3.25
+[10:46:23.658Z t=66.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=4 d=0 w=0 pos=-5.28,0.04,-2.98 | P1 hp=0 alive=0 k=0 d=4 w=0 pos=-5.97,0.04,-3.25
+[10:46:24.660Z t=67.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=4 d=0 w=0 pos=-5.28,0.04,-2.98 | P1 hp=0 alive=0 k=0 d=4 w=0 pos=-5.97,0.04,-3.25
+[10:46:25.660Z t=68.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=4 d=0 w=0 pos=-5.24,0.04,-2.97 | P1 hp=100 alive=1 k=0 d=4 w=0 pos=8.04,0.04,2.01
+[10:46:26.662Z t=69.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=4 d=0 w=0 pos=0.30,0.04,-0.88 | P1 hp=100 alive=1 k=0 d=4 w=0 pos=3.56,0.04,0.35
+[10:46:26.896Z t=69.3] SWING P0 combo=0 heavy=False stamina=84
+[10:46:27.163Z t=69.5] SWING P1 combo=0 heavy=False stamina=83
+[10:46:27.196Z t=69.6] ACTIVE P0 origin=(1.14, 1.14, -0.56) fwd=(0.94, 0.00, 0.35) range=2,2 arc=100 fighters=2 | Player_1 center=(1.84, 0.94, -0.30) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:27.196Z t=69.6] HIT P0 -> P1 Hit
+[10:46:27.662Z t=70.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=4 d=0 w=0 pos=1.14,0.04,-0.56 | P1 hp=88 alive=1 k=0 d=4 w=0 pos=1.84,0.04,-0.30
+[10:46:27.795Z t=70.2] SWING P0 combo=1 heavy=False stamina=78
+[10:46:28.062Z t=70.4] ACTIVE P0 origin=(1.14, 1.14, -0.56) fwd=(0.94, 0.00, 0.35) range=2,2 arc=110 fighters=2 | Player_1 center=(1.84, 0.94, -0.31) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:28.063Z t=70.4] HIT P0 -> P1 Hit
+[10:46:28.663Z t=71.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=4 d=0 w=0 pos=1.15,0.04,-0.57 | P1 hp=74 alive=1 k=0 d=4 w=0 pos=1.84,0.04,-0.31
+[10:46:28.697Z t=71.1] SWING P0 combo=2 heavy=False stamina=69
+[10:46:28.963Z t=71.3] SWING P1 combo=0 heavy=False stamina=92
+[10:46:29.062Z t=71.4] ACTIVE P0 origin=(1.15, 1.14, -0.57) fwd=(0.94, 0.00, 0.35) range=2,6 arc=50 fighters=2 | Player_1 center=(1.84, 0.94, -0.31) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:29.063Z t=71.4] HIT P0 -> P1 Hit
+[10:46:29.598Z t=72.0] SWING P0 combo=0 heavy=False stamina=64
+[10:46:29.664Z t=72.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=4 d=0 w=0 pos=1.15,0.04,-0.57 | P1 hp=54 alive=1 k=0 d=4 w=0 pos=1.84,0.04,-0.31
+[10:46:29.897Z t=72.3] ACTIVE P0 origin=(1.15, 1.14, -0.57) fwd=(0.94, 0.00, 0.35) range=2,2 arc=100 fighters=2 | Player_1 center=(1.84, 0.94, -0.31) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:29.899Z t=72.3] HIT P0 -> P1 Hit
+[10:46:30.502Z t=72.9] SWING P0 combo=1 heavy=False stamina=58
+[10:46:30.737Z t=73.1] STATE role=host me=0 rtt=0 players=2 | P0 hp=100 alive=1 k=4 d=0 w=0 pos=1.15,0.04,-0.57 | P1 hp=42 alive=1 k=0 d=4 w=0 pos=1.84,0.04,-0.32
+[10:46:30.818Z t=73.2] ACTIVE P0 origin=(1.15, 1.14, -0.57) fwd=(0.94, 0.00, 0.35) range=2,2 arc=110 fighters=2 | Player_1 center=(1.84, 0.94, -0.32) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:30.818Z t=73.2] HIT P0 -> P1 Hit
+[10:46:31.238Z t=73.6] SWING P1 combo=0 heavy=False stamina=92
+[10:46:31.632Z t=74.0] SWING P0 combo=0 heavy=False stamina=57
+[10:46:31.633Z t=74.0] HIT P1 -> P0 Hit
+[10:46:31.633Z t=74.0] ACTIVE P1 origin=(1.84, 1.14, -0.32) fwd=(-0.94, 0.00, -0.34) range=2,2 arc=100 fighters=2 | Player_0 center=(1.15, 0.94, -0.57) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:31.777Z t=74.2] STATE role=host me=0 rtt=0 players=2 | P0 hp=88 alive=1 k=4 d=0 w=0 pos=1.15,0.04,-0.57 | P1 hp=28 alive=1 k=0 d=4 w=0 pos=1.84,0.04,-0.32
+[10:46:31.909Z t=74.3] SWING P1 combo=1 heavy=False stamina=84
+[10:46:32.188Z t=74.6] ACTIVE P1 origin=(1.84, 1.14, -0.32) fwd=(-0.94, 0.00, -0.35) range=2,2 arc=110 fighters=2 | Player_0 center=(1.15, 0.94, -0.58) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:32.188Z t=74.6] HIT P1 -> P0 Hit
+[10:46:32.490Z t=74.9] SWING P0 combo=0 heavy=False stamina=51
+[10:46:32.768Z t=75.1] SWING P1 combo=2 heavy=False stamina=73
+[10:46:32.802Z t=75.2] STATE role=host me=0 rtt=0 players=2 | P0 hp=74 alive=1 k=4 d=0 w=0 pos=1.15,0.04,-0.58 | P1 hp=28 alive=1 k=0 d=4 w=0 pos=1.84,0.04,-0.32
+[10:46:32.802Z t=75.2] ACTIVE P0 origin=(1.15, 1.14, -0.58) fwd=(0.94, 0.00, 0.35) range=2,2 arc=100 fighters=2 | Player_1 center=(1.84, 0.94, -0.32) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:32.802Z t=75.2] HIT P0 -> P1 Hit
+[10:46:33.293Z t=75.7] SWING P0 combo=1 heavy=False stamina=43
+[10:46:33.571Z t=75.9] ACTIVE P0 origin=(1.15, 1.14, -0.58) fwd=(0.94, 0.00, 0.34) range=2,2 arc=110 fighters=2 | Player_1 center=(1.85, 0.94, -0.33) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:33.571Z t=75.9] HIT P0 -> P1 Hit
+[10:46:33.809Z t=76.2] STATE role=host me=0 rtt=0 players=2 | P0 hp=74 alive=1 k=4 d=0 w=0 pos=1.15,0.04,-0.58 | P1 hp=2 alive=1 k=0 d=4 w=0 pos=1.85,0.04,-0.33
+[10:46:33.874Z t=76.3] SWING P1 combo=0 heavy=False stamina=73
+[10:46:34.205Z t=76.6] ACTIVE P1 origin=(1.85, 1.14, -0.33) fwd=(-0.94, 0.00, -0.34) range=2,2 arc=100 fighters=2 | Player_0 center=(1.15, 0.94, -0.58) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:34.205Z t=76.6] HIT P1 -> P0 Hit
+[10:46:34.655Z t=77.0] SWING P1 combo=1 heavy=False stamina=65
+[10:46:34.821Z t=77.2] STATE role=host me=0 rtt=0 players=2 | P0 hp=62 alive=1 k=4 d=0 w=0 pos=1.15,0.04,-0.57 | P1 hp=2 alive=1 k=0 d=4 w=0 pos=1.85,0.04,-0.33
+[10:46:34.922Z t=77.3] ACTIVE P1 origin=(1.85, 1.14, -0.33) fwd=(-0.95, 0.00, -0.33) range=2,2 arc=110 fighters=2 | Player_0 center=(1.15, 0.94, -0.57) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:34.922Z t=77.3] HIT P1 -> P0 Hit
+[10:46:35.229Z t=77.6] SWING P0 combo=0 heavy=False stamina=63
+[10:46:35.517Z t=77.9] SWING P1 combo=2 heavy=False stamina=54
+[10:46:35.550Z t=77.9] ACTIVE P0 origin=(1.15, 1.14, -0.57) fwd=(0.95, 0.00, 0.32) range=2,2 arc=100 fighters=2 | Player_1 center=(1.85, 0.94, -0.33) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:35.550Z t=77.9] HIT P0 -> P1 Killed
+[10:46:35.823Z t=78.2] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=5 d=0 w=0 pos=1.15,0.04,-0.57 | P1 hp=0 alive=0 k=0 d=5 w=0 pos=1.85,0.04,-0.33
+[10:46:36.848Z t=79.2] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=5 d=0 w=0 pos=1.15,0.04,-0.57 | P1 hp=0 alive=0 k=0 d=5 w=0 pos=1.85,0.04,-0.33
+[10:46:37.850Z t=80.2] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=5 d=0 w=0 pos=1.15,0.04,-0.57 | P1 hp=0 alive=0 k=0 d=5 w=0 pos=1.85,0.04,-0.33
+[10:46:38.853Z t=81.2] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=5 d=0 w=0 pos=1.15,0.04,-0.57 | P1 hp=0 alive=0 k=0 d=5 w=0 pos=1.85,0.04,-0.33
+[10:46:39.880Z t=82.3] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=5 d=0 w=0 pos=1.15,0.04,-0.57 | P1 hp=0 alive=0 k=0 d=5 w=0 pos=1.85,0.04,-0.33
+[10:46:40.910Z t=83.3] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=5 d=0 w=0 pos=-0.14,0.04,-1.06 | P1 hp=100 alive=1 k=0 d=5 w=0 pos=-7.76,0.04,-3.90
+[10:46:41.512Z t=83.9] SWING P0 combo=0 heavy=False stamina=88
+[10:46:41.814Z t=84.2] ACTIVE P0 origin=(-3.00, 1.14, -2.14) fwd=(-0.94, 0.00, -0.35) range=2,2 arc=100 fighters=2 | Player_1 center=(-3.70, 0.94, -2.40) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:41.814Z t=84.2] HIT P0 -> P1 Hit
+[10:46:41.913Z t=84.3] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=5 d=0 w=0 pos=-3.00,0.04,-2.14 | P1 hp=88 alive=1 k=0 d=5 w=0 pos=-3.70,0.04,-2.40
+[10:46:42.414Z t=84.8] SWING P0 combo=1 heavy=False stamina=82
+[10:46:42.683Z t=85.1] ACTIVE P0 origin=(-3.00, 1.14, -2.13) fwd=(-0.93, 0.00, -0.36) range=2,2 arc=110 fighters=2 | Player_1 center=(-3.70, 0.94, -2.40) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:42.683Z t=85.1] HIT P0 -> P1 Hit
+[10:46:42.917Z t=85.3] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=5 d=0 w=0 pos=-3.00,0.04,-2.13 | P1 hp=74 alive=1 k=0 d=5 w=0 pos=-3.70,0.04,-2.40
+[10:46:43.344Z t=85.7] SWING P0 combo=2 heavy=False stamina=73
+[10:46:43.644Z t=86.0] SWING P1 combo=0 heavy=False stamina=92
+[10:46:43.712Z t=86.1] ACTIVE P0 origin=(-3.00, 1.14, -2.14) fwd=(-0.93, 0.00, -0.36) range=2,6 arc=50 fighters=2 | Player_1 center=(-3.70, 0.94, -2.40) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:43.712Z t=86.1] HIT P0 -> P1 Hit
+[10:46:43.945Z t=86.3] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=5 d=0 w=0 pos=-3.00,0.04,-2.13 | P1 hp=54 alive=1 k=0 d=5 w=0 pos=-3.70,0.04,-2.40
+[10:46:44.249Z t=86.6] SWING P0 combo=0 heavy=False stamina=68
+[10:46:44.552Z t=86.9] ACTIVE P0 origin=(-3.00, 1.14, -2.14) fwd=(-0.93, 0.00, -0.36) range=2,2 arc=100 fighters=2 | Player_1 center=(-3.70, 0.94, -2.40) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:44.552Z t=86.9] HIT P0 -> P1 Hit
+[10:46:44.965Z t=87.3] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=5 d=0 w=0 pos=-3.00,0.04,-2.13 | P1 hp=42 alive=1 k=0 d=5 w=0 pos=-3.70,0.04,-2.40
+[10:46:45.166Z t=87.5] SWING P0 combo=1 heavy=False stamina=63
+[10:46:45.433Z t=87.8] ACTIVE P0 origin=(-3.00, 1.14, -2.13) fwd=(-0.93, 0.00, -0.36) range=2,2 arc=110 fighters=2 | Player_1 center=(-3.70, 0.94, -2.40) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:45.434Z t=87.8] HIT P0 -> P1 Hit
+[10:46:45.972Z t=88.3] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=5 d=0 w=0 pos=-3.00,0.04,-2.13 | P1 hp=28 alive=1 k=0 d=5 w=0 pos=-3.70,0.04,-2.40
+[10:46:46.079Z t=88.5] SWING P0 combo=2 heavy=False stamina=54
+[10:46:46.378Z t=88.8] SWING P1 combo=0 heavy=False stamina=92
+[10:46:46.479Z t=88.9] ACTIVE P0 origin=(-3.00, 1.14, -2.14) fwd=(-0.93, 0.00, -0.36) range=2,6 arc=50 fighters=2 | Player_1 center=(-3.70, 0.94, -2.40) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:46.479Z t=88.9] HIT P0 -> P1 Hit
+[10:46:47.004Z t=89.4] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=5 d=0 w=0 pos=-3.00,0.04,-2.14 | P1 hp=8 alive=1 k=0 d=5 w=0 pos=-3.70,0.04,-2.40
+[10:46:47.005Z t=89.4] SWING P0 combo=0 heavy=False stamina=49
+[10:46:47.271Z t=89.6] SWING P1 combo=0 heavy=False stamina=86
+[10:46:47.305Z t=89.7] ACTIVE P0 origin=(-3.00, 1.14, -2.14) fwd=(-0.93, 0.00, -0.36) range=2,2 arc=100 fighters=2 | Player_1 center=(-3.70, 0.94, -2.40) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:47.305Z t=89.7] HIT P0 -> P1 Killed
+[10:46:48.034Z t=90.4] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=6 d=0 w=0 pos=-3.00,0.04,-2.14 | P1 hp=0 alive=0 k=0 d=6 w=0 pos=-3.70,0.04,-2.40
+[10:46:49.053Z t=91.4] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=6 d=0 w=0 pos=-3.00,0.04,-2.14 | P1 hp=0 alive=0 k=0 d=6 w=0 pos=-3.70,0.04,-2.40
+[10:46:50.060Z t=92.4] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=6 d=0 w=0 pos=-3.00,0.04,-2.14 | P1 hp=0 alive=0 k=0 d=6 w=0 pos=-3.70,0.04,-2.40
+[10:46:51.072Z t=93.4] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=6 d=0 w=0 pos=-3.00,0.04,-2.14 | P1 hp=0 alive=0 k=0 d=6 w=0 pos=-3.70,0.04,-2.40
+[10:46:52.094Z t=94.5] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=6 d=0 w=0 pos=-3.00,0.04,-2.14 | P1 hp=0 alive=0 k=0 d=6 w=0 pos=-3.70,0.04,-2.40
+[10:46:53.130Z t=95.5] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=6 d=0 w=0 pos=1.01,0.04,-0.62 | P1 hp=100 alive=1 k=0 d=6 w=0 pos=5.42,0.04,1.03
+[10:46:53.466Z t=95.8] SWING P0 combo=0 heavy=False stamina=86
+[10:46:53.732Z t=96.1] SWING P1 combo=0 heavy=False stamina=85
+[10:46:53.770Z t=96.1] ACTIVE P0 origin=(2.25, 1.14, -0.15) fwd=(0.94, 0.00, 0.35) range=2,2 arc=100 fighters=2 | Player_1 center=(2.95, 0.94, 0.11) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:53.770Z t=96.1] HIT P0 -> P1 Hit
+[10:46:54.134Z t=96.5] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=6 d=0 w=0 pos=2.25,0.04,-0.16 | P1 hp=88 alive=1 k=0 d=6 w=0 pos=2.95,0.04,0.11
+[10:46:54.371Z t=96.7] SWING P0 combo=1 heavy=False stamina=80
+[10:46:54.644Z t=97.0] ACTIVE P0 origin=(2.25, 1.14, -0.16) fwd=(0.93, 0.00, 0.36) range=2,2 arc=110 fighters=2 | Player_1 center=(2.95, 0.94, 0.11) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:54.646Z t=97.0] HIT P0 -> P1 Hit
+[10:46:55.150Z t=97.5] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=6 d=0 w=0 pos=2.25,0.04,-0.15 | P1 hp=74 alive=1 k=0 d=6 w=0 pos=2.95,0.04,0.11
+[10:46:55.289Z t=97.7] SWING P0 combo=2 heavy=False stamina=71
+[10:46:55.563Z t=97.9] SWING P1 combo=0 heavy=False stamina=92
+[10:46:55.665Z t=98.0] ACTIVE P0 origin=(2.25, 1.14, -0.15) fwd=(0.93, 0.00, 0.36) range=2,6 arc=50 fighters=2 | Player_1 center=(2.95, 0.94, 0.11) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:55.669Z t=98.0] HIT P0 -> P1 Hit
+[10:46:56.163Z t=98.5] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=6 d=0 w=0 pos=2.25,0.04,-0.15 | P1 hp=54 alive=1 k=0 d=6 w=0 pos=2.95,0.04,0.11
+[10:46:56.196Z t=98.6] SWING P0 combo=0 heavy=False stamina=66
+[10:46:56.467Z t=98.8] SWING P1 combo=0 heavy=False stamina=87
+[10:46:56.537Z t=98.9] ACTIVE P0 origin=(2.25, 1.14, -0.15) fwd=(0.93, 0.00, 0.36) range=2,2 arc=100 fighters=2 | Player_1 center=(2.95, 0.94, 0.11) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:56.537Z t=98.9] HIT P0 -> P1 Hit
+[10:46:57.118Z t=99.5] SWING P0 combo=1 heavy=False stamina=61
+[10:46:57.181Z t=99.6] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=6 d=0 w=0 pos=2.25,0.04,-0.15 | P1 hp=42 alive=1 k=0 d=6 w=0 pos=2.95,0.04,0.11
+[10:46:57.389Z t=99.8] ACTIVE P0 origin=(2.25, 1.14, -0.15) fwd=(0.93, 0.00, 0.36) range=2,2 arc=110 fighters=2 | Player_1 center=(2.94, 0.94, 0.11) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:57.390Z t=99.8] HIT P0 -> P1 Hit
+[10:46:58.025Z t=100.4] SWING P0 combo=2 heavy=False stamina=52
+[10:46:58.196Z t=100.6] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=6 d=0 w=0 pos=2.25,0.04,-0.15 | P1 hp=28 alive=1 k=0 d=6 w=0 pos=2.94,0.04,0.11
+[10:46:58.297Z t=100.7] SWING P1 combo=0 heavy=False stamina=92
+[10:46:58.397Z t=100.8] ACTIVE P0 origin=(2.25, 1.14, -0.15) fwd=(0.93, 0.00, 0.36) range=2,6 arc=50 fighters=2 | Player_1 center=(2.94, 0.94, 0.11) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:58.401Z t=100.8] HIT P0 -> P1 Hit
+[10:46:58.940Z t=101.3] SWING P0 combo=0 heavy=False stamina=47
+[10:46:59.203Z t=101.6] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=6 d=0 w=0 pos=2.25,0.04,-0.15 | P1 hp=8 alive=1 k=0 d=6 w=0 pos=2.94,0.04,0.11
+[10:46:59.237Z t=101.6] ACTIVE P0 origin=(2.25, 1.14, -0.15) fwd=(0.93, 0.00, 0.36) range=2,2 arc=100 fighters=2 | Player_1 center=(2.94, 0.94, 0.11) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:46:59.238Z t=101.6] HIT P0 -> P1 Killed
+[10:47:00.204Z t=102.6] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=7 d=0 w=0 pos=2.25,0.04,-0.15 | P1 hp=0 alive=0 k=0 d=7 w=0 pos=2.94,0.04,0.11
+[10:47:01.238Z t=103.6] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=7 d=0 w=0 pos=2.25,0.04,-0.15 | P1 hp=0 alive=0 k=0 d=7 w=0 pos=2.94,0.04,0.11
+[10:47:02.254Z t=104.6] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=7 d=0 w=0 pos=2.25,0.04,-0.15 | P1 hp=0 alive=0 k=0 d=7 w=0 pos=2.94,0.04,0.11
+[10:47:03.276Z t=105.7] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=7 d=0 w=0 pos=2.25,0.04,-0.15 | P1 hp=0 alive=0 k=0 d=7 w=0 pos=2.94,0.04,0.11
+[10:47:04.291Z t=106.7] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=7 d=0 w=0 pos=2.25,0.04,-0.15 | P1 hp=100 alive=1 k=0 d=7 w=0 pos=-8.00,0.10,-4.00
+[10:47:05.309Z t=107.7] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=7 d=0 w=0 pos=-2.40,0.04,-1.91 | P1 hp=100 alive=1 k=0 d=7 w=0 pos=-3.75,0.04,-2.42
+[10:47:05.310Z t=107.7] SWING P0 combo=0 heavy=False stamina=87
+[10:47:05.610Z t=108.0] ACTIVE P0 origin=(-2.49, 1.14, -1.94) fwd=(-0.93, 0.00, -0.36) range=2,2 arc=100 fighters=2 | Player_1 center=(-3.18, 0.94, -2.21) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:47:05.611Z t=108.0] HIT P0 -> P1 Hit
+[10:47:06.215Z t=108.6] SWING P0 combo=1 heavy=False stamina=82
+[10:47:06.513Z t=108.9] STATE role=host me=0 rtt=0 players=2 | P0 hp=48 alive=1 k=7 d=0 w=0 pos=-2.49,0.04,-1.94 | P1 hp=88 alive=1 k=0 d=7 w=0 pos=-3.18,0.04,-2.21
+[10:47:06.514Z t=108.9] ACTIVE P0 origin=(-2.49, 1.14, -1.94) fwd=(-0.93, 0.00, -0.36) range=2,2 arc=110 fighters=2 | Player_1 center=(-3.18, 0.94, -2.21) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:47:06.516Z t=108.9] HIT P0 -> P1 Hit
+[10:47:06.547Z t=108.9] SWING P1 combo=0 heavy=False stamina=92
+[10:47:06.848Z t=109.2] ACTIVE P1 origin=(-3.18, 1.14, -2.21) fwd=(0.93, 0.00, 0.36) range=2,2 arc=100 fighters=2 | Player_0 center=(-2.49, 0.94, -1.94) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:47:06.849Z t=109.2] HIT P1 -> P0 Hit
+[10:47:07.158Z t=109.5] SWING P0 combo=0 heavy=False stamina=77
+[10:47:07.465Z t=109.8] ACTIVE P0 origin=(-2.49, 1.14, -1.94) fwd=(-0.93, 0.00, -0.36) range=2,2 arc=100 fighters=2 | Player_1 center=(-3.18, 0.94, -2.21) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:47:07.466Z t=109.8] HIT P0 -> P1 Hit
+[10:47:07.530Z t=109.9] STATE role=host me=0 rtt=0 players=2 | P0 hp=36 alive=1 k=7 d=0 w=0 pos=-2.49,0.04,-1.94 | P1 hp=62 alive=1 k=0 d=7 w=0 pos=-3.18,0.04,-2.21
+[10:47:08.037Z t=110.4] SWING P0 combo=1 heavy=False stamina=71
+[10:47:08.307Z t=110.7] ACTIVE P0 origin=(-2.49, 1.14, -1.94) fwd=(-0.93, 0.00, -0.36) range=2,2 arc=110 fighters=2 | Player_1 center=(-3.18, 0.94, -2.21) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:47:08.308Z t=110.7] HIT P0 -> P1 Hit
+[10:47:08.546Z t=110.9] STATE role=host me=0 rtt=0 players=2 | P0 hp=36 alive=1 k=7 d=0 w=0 pos=-2.48,0.04,-1.94 | P1 hp=48 alive=1 k=0 d=7 w=0 pos=-3.18,0.04,-2.21
+[10:47:08.946Z t=111.3] SWING P0 combo=2 heavy=False stamina=62
+[10:47:09.281Z t=111.7] SWING P1 combo=0 heavy=False stamina=92
+[10:47:09.321Z t=111.7] ACTIVE P0 origin=(-2.48, 1.14, -1.94) fwd=(-0.93, 0.00, -0.36) range=2,6 arc=50 fighters=2 | Player_1 center=(-3.18, 0.94, -2.21) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:47:09.323Z t=111.7] HIT P0 -> P1 Hit
+[10:47:09.559Z t=111.9] STATE role=host me=0 rtt=0 players=2 | P0 hp=36 alive=1 k=7 d=0 w=0 pos=-2.48,0.04,-1.94 | P1 hp=28 alive=1 k=0 d=7 w=0 pos=-3.18,0.04,-2.21
+[10:47:09.868Z t=112.2] SWING P0 combo=0 heavy=False stamina=57
+[10:47:10.169Z t=112.5] ACTIVE P0 origin=(-2.48, 1.14, -1.94) fwd=(-0.93, 0.00, -0.36) range=2,2 arc=100 fighters=2 | Player_1 center=(-3.18, 0.94, -2.21) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:47:10.170Z t=112.5] HIT P0 -> P1 Hit
+[10:47:10.572Z t=112.9] STATE role=host me=0 rtt=0 players=2 | P0 hp=36 alive=1 k=7 d=0 w=0 pos=-2.48,0.04,-1.95 | P1 hp=16 alive=1 k=0 d=7 w=0 pos=-3.18,0.04,-2.21
+[10:47:10.765Z t=113.1] SWING P0 combo=1 heavy=False stamina=51
+[10:47:11.029Z t=113.4] ACTIVE P0 origin=(-2.48, 1.14, -1.95) fwd=(-0.93, 0.00, -0.36) range=2,2 arc=110 fighters=2 | Player_1 center=(-3.18, 0.94, -2.21) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:47:11.029Z t=113.4] HIT P0 -> P1 Hit
+[10:47:11.298Z t=113.7] SWING P1 combo=0 heavy=False stamina=92
+[10:47:11.603Z t=114.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=36 alive=1 k=7 d=0 w=0 pos=-2.48,0.04,-1.95 | P1 hp=2 alive=1 k=0 d=7 w=0 pos=-3.18,0.04,-2.21
+[10:47:11.603Z t=114.0] ACTIVE P1 origin=(-3.18, 1.14, -2.21) fwd=(0.93, 0.00, 0.36) range=2,2 arc=100 fighters=2 | Player_0 center=(-2.48, 0.94, -1.95) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:47:11.603Z t=114.0] HIT P1 -> P0 Hit
+[10:47:12.069Z t=114.4] SWING P1 combo=1 heavy=False stamina=84
+[10:47:12.344Z t=114.7] ACTIVE P1 origin=(-3.18, 1.14, -2.21) fwd=(0.93, 0.00, 0.36) range=2,2 arc=110 fighters=2 | Player_0 center=(-2.48, 0.94, -1.95) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:47:12.345Z t=114.7] HIT P1 -> P0 Hit
+[10:47:12.617Z t=115.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=10 alive=1 k=7 d=0 w=0 pos=-2.48,0.04,-1.95 | P1 hp=2 alive=1 k=0 d=7 w=0 pos=-3.18,0.04,-2.21
+[10:47:12.647Z t=115.0] SWING P0 combo=0 heavy=False stamina=70
+[10:47:12.953Z t=115.3] ACTIVE P0 origin=(-2.48, 1.14, -1.95) fwd=(-0.93, 0.00, -0.36) range=2,2 arc=100 fighters=2 | Player_1 center=(-3.18, 0.94, -2.21) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:47:12.955Z t=115.3] HIT P0 -> P1 Killed
+[10:47:13.618Z t=116.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=10 alive=1 k=8 d=0 w=0 pos=-2.48,0.04,-1.95 | P1 hp=0 alive=0 k=0 d=8 w=0 pos=-3.18,0.04,-2.21
+[10:47:14.621Z t=117.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=10 alive=1 k=8 d=0 w=0 pos=-2.48,0.04,-1.95 | P1 hp=0 alive=0 k=0 d=8 w=0 pos=-3.18,0.04,-2.21
+[10:47:15.633Z t=118.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=10 alive=1 k=8 d=0 w=0 pos=-2.48,0.04,-1.95 | P1 hp=0 alive=0 k=0 d=8 w=0 pos=-3.18,0.04,-2.21
+[10:47:16.654Z t=119.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=10 alive=1 k=8 d=0 w=0 pos=-2.48,0.04,-1.95 | P1 hp=0 alive=0 k=0 d=8 w=0 pos=-3.18,0.04,-2.21
+[10:47:17.658Z t=120.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=10 alive=1 k=8 d=0 w=0 pos=-2.48,0.04,-1.95 | P1 hp=0 alive=0 k=0 d=8 w=0 pos=-3.18,0.04,-2.21
+[10:47:18.292Z t=120.7] SWING P1 combo=0 heavy=False stamina=92
+[10:47:18.593Z t=121.0] ACTIVE P1 origin=(8.21, 1.14, 2.08) fwd=(0.93, 0.00, 0.36) range=2,2 arc=100 fighters=2 | Player_0 center=(0.77, 0.94, -0.72) r=0,35 dist=7,95 angle=180 cone=False los=True
+[10:47:18.659Z t=121.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=10 alive=1 k=8 d=0 w=0 pos=0.97,0.04,-0.64 | P1 hp=100 alive=1 k=0 d=8 w=0 pos=8.21,0.04,2.08
+[10:47:19.294Z t=121.7] SWING P1 combo=1 heavy=False stamina=89
+[10:47:19.561Z t=121.9] ACTIVE P1 origin=(8.58, 1.14, 2.22) fwd=(0.93, 0.00, 0.36) range=2,2 arc=110 fighters=2 | Player_0 center=(5.30, 0.94, 0.99) r=0,35 dist=3,50 angle=180 cone=False los=True
+[10:47:19.661Z t=122.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=10 alive=1 k=8 d=0 w=0 pos=5.52,0.04,1.07 | P1 hp=100 alive=1 k=0 d=8 w=0 pos=8.58,0.04,2.22
+[10:47:19.961Z t=122.3] SWING P0 combo=0 heavy=False stamina=86
+[10:47:20.261Z t=122.6] ACTIVE P0 origin=(6.58, 1.14, 1.47) fwd=(0.94, 0.00, 0.35) range=2,2 arc=100 fighters=2 | Player_1 center=(7.27, 0.94, 1.74) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:47:20.261Z t=122.6] HIT P0 -> P1 Hit
+[10:47:20.663Z t=123.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=10 alive=1 k=8 d=0 w=0 pos=6.58,0.04,1.47 | P1 hp=88 alive=1 k=0 d=8 w=0 pos=7.27,0.04,1.74
+[10:47:20.730Z t=123.1] SWING P1 combo=0 heavy=False stamina=81
+[10:47:20.863Z t=123.2] SWING P0 combo=1 heavy=False stamina=80
+[10:47:21.030Z t=123.4] ACTIVE P1 origin=(7.27, 1.14, 1.74) fwd=(-0.93, 0.00, -0.36) range=2,2 arc=100 fighters=2 | Player_0 center=(6.58, 0.94, 1.48) r=0,35 dist=0,74 angle=0 cone=True los=True
+[10:47:21.031Z t=123.4] HIT P1 -> P0 Killed
+[10:47:21.665Z t=124.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=0 alive=0 k=8 d=1 w=0 pos=6.58,0.04,1.48 | P1 hp=88 alive=1 k=1 d=8 w=0 pos=7.27,0.04,1.74
+[10:47:22.502Z t=124.9] SWING P1 combo=0 heavy=False stamina=92
+[10:47:22.668Z t=125.0] STATE role=host me=0 rtt=0 players=2 | P0 hp=0 alive=0 k=8 d=1 w=0 pos=6.58,0.04,1.48 | P1 hp=88 alive=1 k=1 d=8 w=0 pos=7.27,0.04,1.75
+[10:47:22.801Z t=125.2] ACTIVE P1 origin=(7.27, 1.14, 1.75) fwd=(-0.93, 0.00, -0.36) range=2,2 arc=100 fighters=2 | Player_0 dead
+[10:47:23.237Z t=125.6] DISCONNECTED client=1 reason=[Disconnect Event][Client-1][TransportClientId-4294967296][ClosedByRemote] Connection was closed by remote endpoint.
+[10:47:23.680Z t=126.1] STATE role=host me=0 rtt=0 players=1 | P0 hp=0 alive=0 k=8 d=1 w=0 pos=6.58,0.04,1.48
+[10:47:24.685Z t=127.1] STATE role=host me=0 rtt=0 players=1 | P0 hp=0 alive=0 k=8 d=1 w=0 pos=6.58,0.04,1.48
+[10:47:25.698Z t=128.1] STATE role=host me=0 rtt=0 players=1 | P0 hp=0 alive=0 k=8 d=1 w=0 pos=6.58,0.04,1.48
+[10:47:26.699Z t=129.1] STATE role=host me=0 rtt=0 players=1 | P0 hp=100 alive=1 k=8 d=1 w=0 pos=-8.00,0.04,-4.00
+[10:47:27.635Z t=130.0] QUIT after 130s

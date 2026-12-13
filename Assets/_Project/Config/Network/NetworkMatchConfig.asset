@@ -23,9 +23,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 00facaaa6d23d9b4099efb7210f3d7b4, type: 2}
   - {fileID: 11400000, guid: 2fe5dbaa35db7e64ea665ceff7bd020a, type: 2}
   spawnPoints:
-  - {x: 0, y: 0.1, z: -6}
-  - {x: 0, y: 0.1, z: 10}
-  - {x: -12, y: 0.1, z: 2}
-  - {x: 12, y: 0.1, z: 2}
+  - {x: -8, y: 0.1, z: -4}
+  - {x: 8, y: 0.1, z: 2}
+  - {x: 8, y: 0.1, z: -4}
+  - {x: -8, y: 0.1, z: 2}
   botAttackRange: 1.8
   botAttackInterval: 0.9
