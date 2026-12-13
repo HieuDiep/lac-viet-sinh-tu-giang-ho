@@ -43,13 +43,26 @@ Cột Vòng sửa: số vòng FIX đã dùng / tối đa 5.
 
 > Ghi chú 2026-12-10: toàn bộ code M2 **chưa được Unity biên dịch**. Đã kiểm tra kiểu bằng mono (C# 7.2) với thư viện tham chiếu Unity 2021.3 + stub Input System/UI/Editor: 0 lỗi. Logic thuần đã chạy 55 test ngoài Unity (xem PROGRESS). Không task nào DONE cho tới khi có kết quả Unity Test Runner.
 
+## Milestone 3 — Bản đồ Hạ Long (nhánh `claude/project-thread-q83xgm`)
+| ID | Nhiệm vụ | Owner | Trạng thái | Vòng sửa | Tiêu chí chấp nhận / Ghi chú |
+|---|---|---|---|---|---|
+| T-060 | Module `LacViet.World`: hàm độ cao đảo ~1 km (bờ biển, bãi cát, đồi, ruộng bậc thang, nền phẳng, hồ, suối), terrain low-poly chia 100 chunk sinh lúc load, `HaLongMapConfig` | world | DONE | 1/5 | EditMode TC-M3-01→16 (75/75 logic test qua trên mono); ảnh `Docs/Evidence/T-060/map_overview_logic.png`; Unity 6000.3.30f1: EditMode 155/155, PlayMode 61/61 (`Docs/Evidence/T-065/`) |
+| T-061 | Mô hình mới (artgen): nhà bè Cửa Vạn, chùa một cột + cầu dẫn, cầu tàu, cầu gỗ, vòm đá Hang Xuyên Thủy, thuyền thúng, thuyền nan, ruộng lúa, nhà ba gian biến thể B (nội thất khác) | world | DONE | 1/5 | `python Tools/artgen/test_artgen.py` ALL PASS (27 props); Unity 6000.3.30f1: EditMode 155/155, PlayMode 61/61 (`Docs/Evidence/T-065/`) |
+| T-062 | Bố trí 12 địa danh, nội thất, cầu qua suối, tre, thông, lúa, cỏ, đá; 16 điểm hồi sinh (dùng cho M4) | world | DONE | 1/5 | TC-M3-07→15; Unity 6000.3.30f1: EditMode 155/155, PlayMode 61/61 (`Docs/Evidence/T-065/`) |
+| T-063 | Tên địa danh hiện khi đi tới (`LandmarkToast`), tường biên vô hình, `OutOfBoundsGuard` | world + gameplay | DONE | 1/5 | TC-M3-24, 25; Unity 6000.3.30f1: EditMode 155/155, PlayMode 61/61 (`Docs/Evidence/T-065/`) |
+| T-064 | `M3SceneBuilder` → `Scenes/Maps/M3_HaLong.unity` (lấy người chơi, bot, vũ khí từ M2), ánh sáng nắng chiều, sương 90→520 m, LODGroup | world | DONE | 1/5 | Dựng scene exit 0; PlayMode TC-M3-20→27; Unity 6000.3.30f1: EditMode 155/155, PlayMode 61/61 (`Docs/Evidence/T-065/`) |
+| T-043 | LOD1 cho tre (1.0k–2.5k tam giác) | world | IN_TEST | 0/5 | Dùng trong LODGroup của M3 |
+| T-065 | QA M3 trong Unity + chụp ảnh + build Web | qa | DONE (Web build chưa chạy) | 1/5 | EditMode 155/155, PlayMode 61/61 `Docs/Evidence/T-065/`; 6 ảnh `Docs/Evidence/T-060/m3_*.png` |
+| T-066 | Đo FPS bản đồ M3 trên Android tầm trung | optimization | TODO | 0/5 | Chỉ ghi số đo thật |
+| T-028 | Bot dùng NavMesh trên bản đồ M3 | bot | TODO | 0/5 | Bot đi từ làng ra bến không kẹt |
+
 ## Mỹ thuật (song song M1–M3)
 | ID | Nhiệm vụ | Owner | Trạng thái | Vòng sửa | Tiêu chí chấp nhận / Bằng chứng |
 |---|---|---|---|---|---|
 | T-040 | Chốt hướng mỹ thuật, tìm và tải asset CC0, tự dựng asset Việt, shader toon/nước/trời, hậu kỳ mobile, scene trưng bày | world + character | IN_REVIEW | 0/5 | `python Tools/artgen/test_artgen.py` ALL PASS (15 props); ảnh `Docs/Evidence/T-040/`. Chưa biên dịch Unity → T-041 |
 | T-041 | Mở dự án trên máy có Unity: chạy `LacViet/Art/1→4`, biên dịch 3 shader, chạy EditMode `LacViet.Art.Tests.Editor`, chụp ArtShowcase trong Game view | qa | IN_PROGRESS | 1/5 | Đã chạy `ArtSetup.RunAllFromCommandLine`, 3 shader biên dịch, 13 test art EditMode PASS (sau khi bỏ `enableGPUInstancing`, BUG-004). Còn thiếu ảnh ArtShowcase |
 | T-042 | Trang phục Việt cho thân Quaternius: võ sĩ áo giao lĩnh + khăn đóng, nữ hiệp áo tứ thân + yếm + khăn mỏ quạ, búi tóc (nhánh `feature/T-042-vietnamese-costumes`) | character | IN_REVIEW | 2/5 | Prefab `Assets/_Project/Prefabs/Characters/VN_Male_VoSi.prefab`, `VN_Female_NuHiep.prefab`; trang phục ≤ 15k tam giác, 1 material palette; EditMode `CostumeTests` PASS; ảnh `Docs/Evidence/T-042/`. Còn sau: nón lá đội đầu, giáp vảy |
-| T-043 | LOD cho tre (LOD1 ~3k tam giác, billboard xa) và núi đá vôi (LOD1) | world | TODO | 0/5 | Draw call/tam giác ArtShowcase giảm, đo bằng Frame Debugger |
+| T-043 | LOD cho tre (LOD1 ~3k tam giác, billboard xa) và núi đá vôi (LOD1) | world | IN_TEST | 0/5 | Tre LOD1 xong (xem Milestone 3); núi đá vôi chưa |
 | T-044 | Animator nhân vật dùng clip UAL (Idle/Walk/Jog/Sprint/Jump/Roll) nối với CharacterMotor M1 | character | IN_REVIEW | 1/5 | Làm chung với T-009: `PlayerAnimatorBridge`, `Animations/Player.controller`, test TC-M1-ANIM-01..03 PASS |
 
 ## Sinh Tử: một mạng, lò rèn, mãnh thú (nhánh `claude/project-thread-crv9je`, ADR-013)

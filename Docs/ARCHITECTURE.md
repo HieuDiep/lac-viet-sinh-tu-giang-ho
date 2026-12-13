@@ -91,6 +91,16 @@ Gameplay  CombatCharacter, CombatInputGate, PlayerActionInput, adapter   -> tấ
 Thứ tự chạy mỗi frame (`DefaultExecutionOrder`): PlayerInputSource/PlayerActionInput -100 → BotController -90 → CombatCharacter -80 → QingGongController -50 → CharacterMotor 0 → WeaponHolder 5 → Fighter 10.
 Mọi component có `AutoTick` + `Tick(dt)` để test (và server sau này) tự bước mô phỏng.
 
+## 6c. M3: module bản đồ `LacViet.World` (ADR-012)
+```
+World/Logic   (C# thuần) MapPoint, ValueNoise, HaLongMapSettings, HaLongHeightField, TerrainChunkBuilder,
+              PaletteSwatch, HaLongLayout (địa danh, vật thể, spawn), LandmarkTracker
+World         HaLongMapConfig (SO), HaLongTerrain (sinh chunk + MeshCollider lúc load), LandmarkToast (UI tên địa danh)
+Gameplay      OutOfBoundsGuard (đưa nhân vật rơi/ra ngoài biên về spawn gần nhất)
+Editor/World  M3SceneBuilder → Scenes/Maps/M3_HaLong.unity (mở M2_Combat, thay sân M1 bằng đảo)
+```
+World không phụ thuộc module gameplay nào. Xem trước bản đồ không cần Unity: `Tools/MapPreview/run_map_preview.sh`.
+
 ## 7. Ngân sách hiệu năng ban đầu (giả thuyết, sẽ hiệu chỉnh sau khi đo thiết bị thật)
 | Hạng mục | Mục tiêu mobile tầm trung |
 |---|---|
