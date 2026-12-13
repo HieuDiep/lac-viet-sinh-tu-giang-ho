@@ -85,6 +85,18 @@ Quyết định:
 Lựa chọn khác: Unity Terrain + splat map; mesh terrain lưu thành asset (tăng dung lượng repo/Web vài MB).
 Hệ quả: tải scene tốn thêm thời gian sinh terrain + cook collider (đo trên máy thật ở T-066); bơi chưa có (lội nước nông). Người quyết: Claude theo ủy quyền của chủ dự án.
 
+### ADR-013: Chế độ "Sinh Tử" một mạng + lò rèn + mãnh thú làm vòng chơi chính bản offline — ACCEPTED (2026-12-11)
+Bối cảnh: chủ dự án yêu cầu rèn vũ khí, nâng cấp, chơi một mạng "chết là về mo", thêm quái thú farm kinh nghiệm và hỏi cách giữ chân người chơi.
+Quyết định:
+- Vòng chơi sinh tồn + thoát hiểm (GAME_DESIGN §11): lò rèn giữa các trận, trận một mạng có thuyền thoát hiểm, chết là xóa cả đời; chỉ bí kíp rèn và kỷ lục còn lại (truyền thừa).
+- Module mới, không sửa code M1/M2: `LacViet.Progression` (logic thuần + config: `ProgressionService`, `ProgressionConfig`, lưu `PlayerPrefs` JSON), `LacViet.Beasts` (`BeastBrain` thuần, `BeastController` cài `IInputSource`/`IActionInputSource` như bot, `BeastConfig`), `LacViet.Survival` (glue trận, UI dựng bằng code). Scene `SinhTu_Arena` là bản sao M2 arena (bỏ `ArenaRespawner`), `M2_Combat.unity` giữ nguyên.
+- Tài năng và binh khí rèn áp vào người chơi bằng bản sao runtime của `CombatConfig`/`WeaponConfig`; combat không biết gì về lò rèn.
+- Trạng thái "đang trong trận" được lưu trước khi vào trận: thoát app giữa trận = tử trận (`abandonCountsAsDeath`).
+- Không pay-to-win, không bán mạng/hồi đồ (GAME_DESIGN §9, §11).
+Lựa chọn khác: giữ đồ trong kho khi chết (chỉ mất đồ mang theo) — nhẹ tay hơn nhưng trái yêu cầu "về mo"; có thể bật lại sau bằng số liệu giữ chân người chơi. Lưu bằng file JSON trong `persistentDataPath` — bỏ vì Web cần đồng bộ IndexedDB thủ công.
+Hệ quả: Build Settings mở đầu bằng `LoRen_Hub`. Lưu trên máy (offline); khi có server (M5) phải chuyển save lên server để chống sửa save. Hình mãnh thú tạm là placeholder.
+Người quyết: Claude theo ủy quyền toàn bộ của chủ dự án.
+
 ## Mẫu ADR
 ```
 ### ADR-xxx: <tiêu đề> — <trạng thái> (<ngày>)

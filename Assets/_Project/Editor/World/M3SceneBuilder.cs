@@ -79,7 +79,7 @@ namespace LacViet.EditorTools
 
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);
-            AddSceneToBuildSettingsFirst(ScenePath);
+            AddSceneToBuildSettings(ScenePath);
             AssetDatabase.SaveAssets();
             Debug.Log($"[M3SceneBuilder] Built {ScenePath}: {placed} objects, {layout.Landmarks.Count} landmarks, " +
                       $"{layout.Spawns.Count} spawn points, boundary {config.settings.BoundaryRadius} m");
@@ -445,10 +445,13 @@ namespace LacViet.EditorTools
             col.center = go.transform.InverseTransformPoint(centerWorld);
         }
 
-        private static void AddSceneToBuildSettingsFirst(string path)
+        /// <summary>Adds the map to the build without reordering: the first scene stays the game's entry
+        /// (Lò Rèn hub of the Sinh Tử mode), which loads scenes by name.</summary>
+        private static void AddSceneToBuildSettings(string path)
         {
-            var scenes = EditorBuildSettings.scenes.Where(s => s.path != path).ToList();
-            scenes.Insert(0, new EditorBuildSettingsScene(path, true));
+            if (EditorBuildSettings.scenes.Any(s => s.path == path)) return;
+            var scenes = EditorBuildSettings.scenes.ToList();
+            scenes.Add(new EditorBuildSettingsScene(path, true));
             EditorBuildSettings.scenes = scenes.ToArray();
         }
     }

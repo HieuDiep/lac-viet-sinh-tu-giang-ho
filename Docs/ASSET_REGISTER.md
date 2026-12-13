@@ -53,6 +53,9 @@ Quy tắc:
 | S-008 | Bản đồ M3: nhà bè Cửa Vạn, chùa một cột, cầu tàu, cầu gỗ, nhà ba gian B, vòm đá Karst_Arch, ruộng lúa Rice_Patch, thuyền thúng, thuyền nan, tre LOD1 | Mô hình | `Tools/artgen/props.py` | LẠC VIỆT studio | Độc quyền dự án | 0 đ | `Assets/_Project/Art/Generated/` | IN_USE | 180–2.5k tam giác; T-061 |
 | S-009 | Terrain đảo Hạ Long | Mesh sinh lúc chạy | `Assets/_Project/Scripts/World/` | LẠC VIỆT studio | Độc quyền dự án | 0 đ | `Config/World/HaLongMap.asset` | IN_USE | Không có file mesh; ADR-012 |
 | S-007 | Khối nền cỏ/cát trong ArtShowcase | Khối hộp | Unity primitive | — | — | 0 đ | `Assets/_Project/Scenes/Art/ArtShowcase.unity` (tạo bằng builder) | PLACEHOLDER | Thay bằng Terrain Hạ Long (M3) |
+| U-020 | Thân mãnh thú ghép khối (`PH_BeastBody`, `BeastVisual`) | Khối primitive + chuyển động thủ tục | Unity primitive | — | — | 0 đ | `Scenes/Survival/SinhTu_Arena.unity` (builder) | PLACEHOLDER | Thay bằng mô hình T-046 (T-085) |
+| U-021 | Túi đồ rơi (`PH_LootPouch`) | Khối hộp | Unity primitive | — | — | 0 đ | Sinh lúc chạy (`LootPickup.Spawn`) | PLACEHOLDER | Thay bằng túi vải/tay nải |
+| U-022 | Cột sáng bến thoát hiểm (`PH_EscapeBeacon`) | Trụ trong suốt | Unity primitive | — | — | 0 đ | `SinhTu_Arena.unity` | PLACEHOLDER | Thay bằng thuyền + cột khói/đèn lồng |
 
 ## Đã xem xét, chưa đưa vào repo
 | ID | Tên | Nguồn | Giấy phép | Chi phí | Trạng thái | Lý do |

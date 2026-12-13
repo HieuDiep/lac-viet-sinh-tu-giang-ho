@@ -1,0 +1,30 @@
+{
+    "name": "LacViet.Editor.Survival",
+    "rootNamespace": "LacViet.EditorTools",
+    "references": [
+        "LacViet.Editor",
+        "LacViet.Editor.M2",
+        "LacViet.Core",
+        "LacViet.Input",
+        "LacViet.Player",
+        "LacViet.Combat",
+        "LacViet.Weapons",
+        "LacViet.AI",
+        "LacViet.Gameplay",
+        "LacViet.Progression",
+        "LacViet.Beasts",
+        "LacViet.Survival",
+        "LacViet.Art.Editor",
+        "UnityEngine.UI",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

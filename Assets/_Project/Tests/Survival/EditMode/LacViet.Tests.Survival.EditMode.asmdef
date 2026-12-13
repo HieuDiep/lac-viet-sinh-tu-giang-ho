@@ -1,0 +1,22 @@
+{
+    "name": "LacViet.Tests.Survival.EditMode",
+    "rootNamespace": "LacViet.Tests",
+    "references": [
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "LacViet.Core",
+        "LacViet.Player",
+        "LacViet.Combat",
+        "LacViet.Progression",
+        "LacViet.Beasts"
+    ],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": ["nunit.framework.dll"],
+    "autoReferenced": false,
+    "defineConstraints": ["UNITY_INCLUDE_TESTS"],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
