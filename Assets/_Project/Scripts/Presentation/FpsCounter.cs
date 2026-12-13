@@ -18,10 +18,21 @@ namespace LacViet.Presentation
         private float _worst;
 
         public float LastFps { get; private set; }
+        private static int s_enabled = -1; // -1 = not read from PlayerPrefs yet
+
         public static bool Enabled
         {
-            get => PlayerPrefs.GetInt(PrefKey, 0) == 1;
-            set { PlayerPrefs.SetInt(PrefKey, value ? 1 : 0); PlayerPrefs.Save(); }
+            get
+            {
+                if (s_enabled < 0) s_enabled = PlayerPrefs.GetInt(PrefKey, 0);
+                return s_enabled == 1;
+            }
+            set
+            {
+                s_enabled = value ? 1 : 0;
+                PlayerPrefs.SetInt(PrefKey, s_enabled);
+                PlayerPrefs.Save();
+            }
         }
 
         public void Setup(Text text) => label = text;
