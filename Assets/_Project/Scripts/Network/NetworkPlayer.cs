@@ -174,6 +174,34 @@ namespace LacViet.Network
             LocalInputRig rig = LocalInputRig.Instance;
             if (rig == null) return;
             SubmitInputRpc(rig.Collector.NextFrame());
+
+            // Round-trip probe once a second: the transport's own RTT only refreshes on
+            // reliable acks, which this unreliable input stream rarely produces.
+            if (!IsServer && Time.realtimeSinceStartupAsDouble >= _nextPingAt)
+            {
+                _nextPingAt = Time.realtimeSinceStartupAsDouble + 1.0;
+                PingRpc(Time.realtimeSinceStartupAsDouble);
+            }
+        }
+
+        private double _nextPingAt;
+
+        /// <summary>Latest measured round trip to the server in ms (owner client only; -1 = not yet measured).</summary>
+        public float MeasuredRttMs { get; private set; } = -1f;
+
+        [Rpc(SendTo.Server, Delivery = RpcDelivery.Unreliable)]
+        private void PingRpc(double sentAt, RpcParams rpcParams = default)
+        {
+            if (rpcParams.Receive.SenderClientId != OwnerClientId) return;
+            PongRpc(sentAt);
+        }
+
+        [Rpc(SendTo.Owner, Delivery = RpcDelivery.Unreliable)]
+        private void PongRpc(double sentAt)
+        {
+            float sample = (float)((Time.realtimeSinceStartupAsDouble - sentAt) * 1000.0);
+            if (sample < 0f) return;
+            MeasuredRttMs = MeasuredRttMs < 0f ? sample : Mathf.Lerp(MeasuredRttMs, sample, 0.5f);
         }
 
         [Rpc(SendTo.Server, Delivery = RpcDelivery.Unreliable)]

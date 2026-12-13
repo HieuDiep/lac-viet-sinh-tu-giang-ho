@@ -337,6 +337,8 @@ namespace LacViet.Network
             get
             {
                 if (!InGame || networkManager.IsServer) return 0;
+                NetworkPlayer local = NetworkPlayer.Local;
+                if (local != null && local.MeasuredRttMs >= 0f) return (ulong)Mathf.RoundToInt(local.MeasuredRttMs);
                 var t = networkManager.NetworkConfig.NetworkTransport as UnityTransport;
                 return t != null ? t.GetCurrentRtt(NetworkManager.ServerClientId) : 0;
             }
