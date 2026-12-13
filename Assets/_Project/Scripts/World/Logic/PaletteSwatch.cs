@@ -18,6 +18,7 @@ namespace LacViet.World
             "plaster", "plaster_shadow", "brick", "stone_base", "thatch", "straw_dark", "indigo", "cloth_brown",
             "water_deep", "water_shallow", "foam", "bronze", "bronze_dark", "ceramic_blue", "ceramic_white", "charcoal",
             "cloth_indigo_light", "cloth_red", "cloth_ochre", "cloth_black", "cloth_cream", "sash_green", "sash_pink", "cloth_umber",
+            "fur_orange", "fur_white", "hide_grey", "fur_brown", "scale_green", "scale_jade", "horn_ivory", "eye_yellow",
         };
 
         public static int IndexOf(string name)

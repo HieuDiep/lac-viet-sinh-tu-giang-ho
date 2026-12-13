@@ -29,6 +29,9 @@ SWATCHES = [
     # row 5 - costume cloth (T-042)
     ("cloth_indigo_light", "#4a5f9a"), ("cloth_red", "#b23a2e"), ("cloth_ochre", "#b07a3a"), ("cloth_black", "#26221f"),
     ("cloth_cream", "#efe4c8"), ("sash_green", "#3f8a5a"), ("sash_pink", "#d77a8a"), ("cloth_umber", "#7a4b2a"),
+    # row 6 - beasts (T-046)
+    ("fur_orange", "#d27a2c"), ("fur_white", "#f0e6d2"), ("hide_grey", "#55524d"), ("fur_brown", "#7c5636"),
+    ("scale_green", "#557f3b"), ("scale_jade", "#2c8c80"), ("horn_ivory", "#d8cdaa"), ("eye_yellow", "#efc63e"),
 ]
 
 _NAME_TO_INDEX = {n: i for i, (n, _) in enumerate(SWATCHES)}

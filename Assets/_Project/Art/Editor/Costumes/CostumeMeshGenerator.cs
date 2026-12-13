@@ -103,6 +103,8 @@ namespace LacViet.Art.EditorTools
             Cuffs();
             Skirt();
             HeadWrap();
+            if (spec.armor) Armor();
+            if (spec.hat) Hat();
 
             var mesh = new Mesh { name = spec.name + "_Costume" };
             if (pos.Count > 65535) mesh.indexFormat = IndexFormat.UInt32;
@@ -204,8 +206,11 @@ namespace LacViet.Art.EditorTools
 
         private List<int> tunicVerts;
 
-        /// <summary>Body vertex on the front surface nearest to (x, h), or -1.</summary>
-        private int Surface(float x, float h)
+        /// <summary>
+        /// Front (or back) body surface near (x, h): returns the nearest front-most vertex (for its bone weights)
+        /// and a smoothed depth (mean of the outer layer within the search radius), or -1 if no body there.
+        /// </summary>
+        private int Surface(float x, float h, bool back, out float depth)
         {
             if (tunicVerts == null)
             {
@@ -214,24 +219,39 @@ namespace LacViet.Art.EditorTools
                     if (TunicBones.Contains(dom[i]) || dom[i] == "neck_01") tunicVerts.Add(i);
             }
             float r2 = 0.03f * k * (0.03f * k), best = float.MinValue; int bi = -1;
+            float sgn = back ? -1f : 1f;
             foreach (int i in tunicVerts)
             {
                 Vector3 p = bodyV[i];
                 float dx = X(p) - x, dh = H(p) - h;
                 if (dx * dx + dh * dh >= r2) continue;
-                float f = F(p);
+                float f = sgn * F(p);
                 if (f > best) { best = f; bi = i; }
             }
+            depth = 0f;
+            if (bi < 0) return -1;
+            // average the outer layer (within 1.5 cm of the front-most) so overlays do not follow single spikes
+            float sum = 0f; int n = 0;
+            foreach (int i in tunicVerts)
+            {
+                Vector3 p = bodyV[i];
+                float dx = X(p) - x, dh = H(p) - h;
+                if (dx * dx + dh * dh >= r2) continue;
+                float f = sgn * F(p);
+                if (f > best - 0.015f * k) { sum += f; n++; }
+            }
+            depth = sgn * Mathf.Max(sum / n, best - 0.004f * k);
             return bi;
         }
 
         private struct SurfacePoint { public Vector3 P; public BoneWeight W; public bool Ok; }
 
-        private SurfacePoint OnSurface(Vector2 xh, float offset)
+        private SurfacePoint OnSurface(Vector2 xh, float offset, bool back = false)
         {
-            int i = Surface(xh.x, xh.y);
+            int i = Surface(xh.x, xh.y, back, out float depth);
             if (i < 0) return default;
-            return new SurfacePoint { P = Frame(xh.x, xh.y, F(bodyV[i]) + offset * k), W = bodyW[i], Ok = true };
+            float f = depth + (back ? -offset : offset) * k;
+            return new SurfacePoint { P = Frame(xh.x, xh.y, f), W = bodyW[i], Ok = true };
         }
 
         /// <summary>Lays a grid between two rows of (x, h) points onto the chest surface.</summary>
@@ -274,7 +294,7 @@ namespace LacViet.Art.EditorTools
                 // áo tứ thân: two front panels meet at the waist; the yếm shows between them.
                 var top = new Vector2(0.075f * k, neckH - 0.015f * k);
                 var bottom = new Vector2(0.045f * k, waistH + 0.02f * k);
-                const int rows = 14, cols = 10;
+                const int rows = 20, cols = 14;
                 List<Vector2> prev = null;
                 for (int s = 0; s <= rows; s++)
                 {
@@ -404,6 +424,162 @@ namespace LacViet.Art.EditorTools
             Count("Skirt", n);
         }
 
+        /// <summary>Giáp vảy: a leather cuirass shell, overlapping lamellar plates front and back, shoulder guards.</summary>
+        private void Armor()
+        {
+            // Lamellar cuirass built like the skirt: a stack of closed rows fitted to the torso cross-section.
+            // Every row is a band of small plates (alternating tones) whose lower edge flares out a little, so
+            // rows overlap like real lamellar armour and every edge is straight. Rows are rigid to the spine
+            // bone at their height.
+            int n = 0;
+            const int sides = 24;
+            float top = neckH - 0.085f * k, bottom = waistH - 0.005f * k;
+            int rows = Mathf.Max(3, Mathf.RoundToInt((top - bottom) / (0.042f * k)));
+            float rowH = (top - bottom) / rows;
+            for (int row = 0; row < rows; row++)
+            {
+                float h0 = top - row * rowH, h1 = h0 - rowH * 1.18f; // 18 % overlap with the next row
+                if (!TorsoSection((h0 + h1) * 0.5f, out float cx, out float cf, out float rx, out float rFront, out float rBack)) continue;
+                string bone = (h0 + h1) * 0.5f > H(BonePos("spine_03")) ? "spine_03"
+                            : (h0 + h1) * 0.5f > H(BonePos("spine_02")) ? "spine_02" : "spine_01";
+                BoneWeight w = Rigid(bone);
+                float inT = (0.03f + row * 0.0015f) * k, outB = (0.045f + row * 0.0015f) * k;
+                Vector3 P(float h, float ang, float extra)
+                {
+                    float c = Mathf.Cos(ang), sn = Mathf.Sin(ang);
+                    float rf = sn >= 0f ? rFront : rBack;
+                    return Frame(cx + c * (rx + extra), h, cf + sn * (rf + extra));
+                }
+                for (int sIdx = 0; sIdx < sides; sIdx++)
+                {
+                    float a0 = 2f * Mathf.PI * sIdx / sides, a1 = 2f * Mathf.PI * (sIdx + 1) / sides, am = (a0 + a1) * 0.5f;
+                    Vector3 o = right * Mathf.Cos(am) + fwd * Mathf.Sin(am);
+                    string col = row == 0 ? spec.armorTrim : ((sIdx + row) % 2 == 0 ? spec.armorColor : spec.armorShade);
+                    Vector3 A = P(h0, a0, inT), B = P(h0, a1, inT), C = P(h1, a1, outB), D = P(h1, a0, outB);
+                    Tri(A, D, C, o, col, w, w, w);
+                    Tri(A, C, B, o, col, w, w, w);
+                    // underside lip so the flared edge does not look paper-thin from below
+                    Vector3 Ci = P(h1, a1, inT), Di = P(h1, a0, inT);
+                    Tri(D, Di, Ci, -up, spec.armorShade, w, w, w);
+                    Tri(D, Ci, C, -up, spec.armorShade, w, w, w);
+                    n += 4;
+                }
+            }
+            // shoulder guards: three bands down each upper arm, rigid to the upper arm. They cover only the
+            // top of the arm (about ±100° from the top) and sit close to it, so they read as pauldrons, not wings.
+            const float guardArc = 100f * Mathf.Deg2Rad;
+            foreach (string side in new[] { "l", "r" })
+            {
+                string bone = "upperarm_" + side;
+                float sgn = side == "l" ? 1f : -1f;
+                float x0 = Mathf.Abs(X(BonePos(bone)));
+                for (int band = 0; band < 3; band++)
+                {
+                    float xa = sgn * (x0 + (0.01f + band * 0.045f) * k), xb = sgn * (x0 + (0.065f + band * 0.045f) * k);
+                    if (!ArmSection(bone, xa, out float cy, out float cf, out float rad)) continue;
+                    float ra = rad + (0.018f + band * 0.003f) * k, rb = rad + (0.026f + band * 0.003f) * k;
+                    n += Ring(bone, xa, xb, cy, cf, ra, rb, band == 2 ? spec.armorTrim : spec.armorColor, 8, 0f, guardArc);
+                }
+            }
+            Count("Armor", n);
+        }
+
+        /// <summary>Torso cross-section at height h: centre (x, forward) and half-extents sideways, front and back.</summary>
+        private bool TorsoSection(float h, out float cx, out float cf, out float rx, out float rFront, out float rBack)
+        {
+            cx = cf = rx = rFront = rBack = 0f;
+            float minX = float.MaxValue, maxX = float.MinValue, minF = float.MaxValue, maxF = float.MinValue;
+            int cnt = 0;
+            for (int i = 0; i < bodyV.Length; i++)
+            {
+                string d = dom[i];
+                if (d != "spine_01" && d != "spine_02" && d != "spine_03" && d != "pelvis") continue;
+                if (Mathf.Abs(H(bodyV[i]) - h) > 0.02f * k) continue;
+                float x = X(bodyV[i]), f = F(bodyV[i]);
+                minX = Mathf.Min(minX, x); maxX = Mathf.Max(maxX, x); minF = Mathf.Min(minF, f); maxF = Mathf.Max(maxF, f);
+                cnt++;
+            }
+            if (cnt < 6) return false;
+            cx = (minX + maxX) * 0.5f; rx = (maxX - minX) * 0.5f;
+            cf = (minF + maxF) * 0.5f; rFront = maxF - cf; rBack = cf - minF;
+            return true;
+        }
+
+        private bool ArmSection(string bone, float x, out float cy, out float cf, out float rad)
+        {
+            cy = cf = rad = 0f; int cnt = 0;
+            for (int i = 0; i < bodyV.Length; i++)
+            {
+                if (dom[i] != bone || Mathf.Abs(X(bodyV[i]) - x) > 0.012f * k) continue;
+                cy += H(bodyV[i]); cf += F(bodyV[i]); cnt++;
+            }
+            if (cnt == 0) return false;
+            cy /= cnt; cf /= cnt;
+            for (int i = 0; i < bodyV.Length; i++)
+            {
+                if (dom[i] != bone || Mathf.Abs(X(bodyV[i]) - x) > 0.012f * k) continue;
+                rad = Mathf.Max(rad, new Vector2(H(bodyV[i]) - cy, F(bodyV[i]) - cf).magnitude);
+            }
+            return true;
+        }
+
+        /// <summary>Partial ring around the arm axis (angles from the top, round the front and back).</summary>
+        private int Ring(string bone, float xa, float xb, float cy, float cf, float ra, float rb, string color, int sides, float a0, float a1)
+        {
+            BoneWeight w = Rigid(bone);
+            Vector3 P(float x, float ang, float r) => origin + right * x + up * (cy + Mathf.Cos(ang) * r) + fwd * (cf + Mathf.Sin(ang) * r);
+            int n = 0;
+            foreach (float s0 in new[] { 1f, -1f }) // front half and back half, both starting at the top
+                for (int s = 0; s < sides; s++)
+                {
+                    float t0 = s0 * Mathf.Lerp(0f, a1, (float)s / sides), t1 = s0 * Mathf.Lerp(0f, a1, (float)(s + 1) / sides);
+                    float am = (t0 + t1) * 0.5f;
+                    Vector3 o = up * Mathf.Cos(am) + fwd * Mathf.Sin(am);
+                    Vector3 q0 = P(xa, t0, ra), q1 = P(xa, t1, ra), q2 = P(xb, t1, rb), q3 = P(xb, t0, rb);
+                    Tri(q0, q1, q2, o, color, w, w, w);
+                    Tri(q0, q2, q3, o, color, w, w, w);
+                    n += 2;
+                }
+            return n;
+        }
+
+        /// <summary>Nón lá: conical leaf hat resting on the head wrap, rigid to the Head bone.</summary>
+        private void Hat()
+        {
+            float wrapTop = spec.wrapBands.Length > 0 ? spec.wrapBands[spec.wrapBands.Length - 1].top : 0.08f;
+            float baseH = H(BonePos("Head")) + (spec.wrapHeight + wrapTop * 0.55f) * k;
+            Vector3 c = BonePos("Head");
+            float cx = X(c), cf = F(c) - 0.01f * k;
+            BoneWeight w = Rigid("Head");
+            // outer and inner lathe profiles (radius, height) of a 50 cm hat, ribs alternate straw tones
+            var outer = new[] { new Vector2(0.25f, 0f), new Vector2(0.19f, 0.05f), new Vector2(0.125f, 0.105f), new Vector2(0.055f, 0.16f), new Vector2(0f, 0.2f) };
+            var inner = new[] { new Vector2(0.25f, -0.006f), new Vector2(0.19f, 0.042f), new Vector2(0.125f, 0.095f), new Vector2(0.055f, 0.148f), new Vector2(0f, 0.188f) };
+            const int sides = 16;
+            Vector3 P(Vector2 rh, float ang) => Frame(cx + Mathf.Cos(ang) * rh.x * k, baseH + rh.y * k, cf + Mathf.Sin(ang) * rh.x * k);
+            Vector3 apex = Frame(cx, baseH + 0.2f * k, cf);
+            int n = 0;
+            for (int s = 0; s < sides; s++)
+            {
+                float a0 = 2f * Mathf.PI * s / sides, a1 = 2f * Mathf.PI * (s + 1) / sides, am = (a0 + a1) * 0.5f;
+                Vector3 radial = right * Mathf.Cos(am) + fwd * Mathf.Sin(am);
+                for (int r = 0; r + 1 < outer.Length; r++)
+                {
+                    string col = (s + r) % 2 == 0 ? "thatch" : "straw_dark";
+                    Vector3 o = (radial * 0.8f + up).normalized;
+                    Vector3 A = P(outer[r], a0), B = P(outer[r], a1), C = P(outer[r + 1], a1), D = P(outer[r + 1], a0);
+                    Tri(A, B, C, o, col, w, w, w); Tri(A, C, D, o, col, w, w, w);
+                    Vector3 Ai = P(inner[r], a0), Bi = P(inner[r], a1), Ci = P(inner[r + 1], a1), Di = P(inner[r + 1], a0);
+                    Tri(Ai, Bi, Ci, -o, "straw_dark", w, w, w); Tri(Ai, Ci, Di, -o, "straw_dark", w, w, w);
+                    n += 4;
+                }
+                // brim rim between outer and inner edge
+                Vector3 E0 = P(outer[0], a0), E1 = P(outer[0], a1), I0 = P(inner[0], a0), I1 = P(inner[0], a1);
+                Tri(E0, I0, I1, radial, "straw_dark", w, w, w); Tri(E0, I1, E1, radial, "straw_dark", w, w, w);
+                n += 2;
+            }
+            Count("Hat", n);
+        }
+
         private void HeadWrap()
         {
             float foreH = H(BonePos("Head")) + spec.wrapHeight * k;
@@ -443,7 +619,7 @@ namespace LacViet.Art.EditorTools
                     n += 2;
                 }
             }
-            if (spec.beak && spec.wrapBands.Length > 0)
+            if (spec.beak && !spec.hat && spec.wrapBands.Length > 0)
             {
                 // khăn mỏ quạ: pointed fold at the front, double-sided
                 float top = foreH + spec.wrapBands[spec.wrapBands.Length - 1].top * k;

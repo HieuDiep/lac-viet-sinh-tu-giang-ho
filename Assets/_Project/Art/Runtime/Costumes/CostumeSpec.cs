@@ -53,13 +53,20 @@ namespace LacViet.Art
         [Tooltip("Khăn mỏ quạ: pointed fold at the front")] public bool beak;
         public string wrapColor = "charcoal";
 
+        [Header("Nón lá & giáp vảy (T-045)")]
+        [Tooltip("Conical leaf hat (nón lá) over the head wrap; hides the khăn mỏ quạ fold")] public bool hat;
+        [Tooltip("Scale armour (giáp vảy): lamellar plates on chest and back, shoulder guards")] public bool armor;
+        public string armorColor = "bronze";
+        public string armorShade = "bronze_dark";
+        public string armorTrim = "gold";
+
         /// <summary>Võ sĩ: áo giao lĩnh chàm, thắt lưng đỏ, khăn đóng.</summary>
         public void ApplyMaleDefaults()
         {
             bodyModel = "Superhero_Male_FullBody.fbx"; hairModel = "Hair_Buns.fbx";
             cloth = "indigo"; trim = "cloth_cream"; openFront = false; inner = "cloth_cream";
             pants = "cloth_black"; skirt = "indigo"; belt = "cloth_red"; shoes = "charcoal";
-            ankleHem = false; flare = 1.25f;
+            ankleHem = false; flare = 1.25f; hat = false; armor = false;
             wrapHeight = 0.16f; beak = false; wrapColor = "charcoal";
             wrapBands = new[]
             {
@@ -76,14 +83,42 @@ namespace LacViet.Art
             bodyModel = "Superhero_Female_FullBody.fbx"; hairModel = "Hair_Buns.fbx";
             cloth = "cloth_ochre"; trim = "cloth_umber"; openFront = true; inner = "cloth_red";
             pants = "cloth_black"; skirt = "cloth_black"; belt = "sash_green"; shoes = "charcoal";
-            ankleHem = true; flare = 1.3f;
-            wrapHeight = 0.15f; beak = true; wrapColor = "cloth_black";
+            ankleHem = true; flare = 1.3f; hat = false; armor = false;
+            wrapHeight = 0.17f; beak = true; wrapColor = "cloth_black";
             wrapBands = new[]
             {
                 new WrapBand(-0.025f, 0.02f, 1f, 1.04f, "cloth_black"),
                 new WrapBand(0.02f, 0.05f, 1.04f, 0.95f, "cloth_black"),
                 new WrapBand(0.05f, 0.08f, 0.95f, 0.05f, "cloth_black"),
             };
+        }
+
+        /// <summary>Tướng quân: võ sĩ khoác giáp vảy đồng, vạt giáp nâu sẫm.</summary>
+        public void ApplyGeneralDefaults()
+        {
+            ApplyMaleDefaults();
+            armor = true; skirt = "bronze_dark"; trim = "gold"; belt = "lacquer_red";
+        }
+
+        /// <summary>Thôn nữ: nữ hiệp đội nón lá (không có mỏ quạ để nón úp vừa).</summary>
+        public void ApplyFemaleHatDefaults()
+        {
+            ApplyFemaleDefaults();
+            hat = true; beak = false;
+        }
+
+        public const string PresetMale = "male", PresetFemale = "female", PresetGeneral = "general", PresetFemaleHat = "female_hat";
+
+        public void ApplyPreset(string preset)
+        {
+            switch (preset)
+            {
+                case PresetFemale: ApplyFemaleDefaults(); break;
+                case PresetGeneral: ApplyGeneralDefaults(); break;
+                case PresetFemaleHat: ApplyFemaleHatDefaults(); break;
+                case PresetMale: ApplyMaleDefaults(); break;
+                default: throw new ArgumentException("Unknown costume preset " + preset);
+            }
         }
     }
 }
