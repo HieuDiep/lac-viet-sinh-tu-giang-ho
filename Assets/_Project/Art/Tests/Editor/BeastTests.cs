@@ -27,8 +27,11 @@ namespace LacViet.Art.Tests
                 Assert.AreEqual(smrs[0].bones.Length, mesh.bindposes.Length);
                 foreach (BoneWeight w in mesh.boneWeights)
                 {
+                    // rigid parts weigh 1 on one bone; trunks and serpent skin blend two bones across a joint
                     Assert.That(w.boneIndex0, Is.InRange(0, mesh.bindposes.Length - 1));
-                    Assert.AreEqual(1f, w.weight0, 1e-5f);
+                    Assert.That(w.boneIndex1, Is.InRange(0, mesh.bindposes.Length - 1));
+                    Assert.AreEqual(1f, w.weight0 + w.weight1 + w.weight2 + w.weight3, 1e-4f);
+                    Assert.GreaterOrEqual(w.weight0, w.weight1, "weights must be sorted");
                 }
                 foreach (Vector2 t in mesh.uv)
                 {

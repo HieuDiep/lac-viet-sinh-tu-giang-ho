@@ -427,53 +427,43 @@ namespace LacViet.Art.EditorTools
         /// <summary>Giáp vảy: a leather cuirass shell, overlapping lamellar plates front and back, shoulder guards.</summary>
         private void Armor()
         {
-            // cuirass under the plates (fills the sides where plates are not laid)
-            Shell("Armor", i => (dom[i] == "spine_01" || dom[i] == "spine_02" || dom[i] == "spine_03")
-                                && H(bodyV[i]) > waistH && H(bodyV[i]) < neckH - 0.07f * k, 0.026f, spec.armorShade);
+            // Lamellar cuirass built like the skirt: a stack of closed rows fitted to the torso cross-section.
+            // Every row is a band of small plates (alternating tones) whose lower edge flares out a little, so
+            // rows overlap like real lamellar armour and every edge is straight. Rows are rigid to the spine
+            // bone at their height.
             int n = 0;
-            float plateW = 0.052f * k, plateH = 0.05f * k, step = 0.036f * k;
-            float top = neckH - 0.08f * k, bottom = waistH + 0.01f * k;
-            int row = 0;
-            for (float h = top; h - plateH > bottom - 0.02f * k; h -= step, row++)
+            const int sides = 24;
+            float top = neckH - 0.085f * k, bottom = waistH - 0.005f * k;
+            int rows = Mathf.Max(3, Mathf.RoundToInt((top - bottom) / (0.042f * k)));
+            float rowH = (top - bottom) / rows;
+            for (int row = 0; row < rows; row++)
             {
-                float half = TorsoHalfWidth(h) - 0.015f * k;
-                if (half <= plateW * 0.5f) continue;
-                float shift = (row % 2) * plateW * 0.5f;
-                string col = row == 0 ? spec.armorTrim : spec.armorColor;
-                foreach (bool back in new[] { false, true })
-                    for (float x = -half + shift; x + plateW <= half + 1e-4f; x += plateW)
-                    {
-                        // top edge lies on the body, bottom edge lifts out so each row overlaps the next.
-                        // Each plate is a small grid sampled on the body so it follows the chest curve
-                        // instead of a flat quad whose middle sinks under the cuirass.
-                        const int G = 2;
-                        var grid = new SurfacePoint[G + 1, G + 1];
-                        bool ok = true;
-                        for (int gy = 0; gy <= G && ok; gy++)
-                            for (int gx = 0; gx <= G && ok; gx++)
-                            {
-                                float u = (float)gx / G, v = (float)gy / G;
-                                float off = Mathf.Lerp(0.038f, 0.05f, v) + row * 0.0006f;
-                                grid[gy, gx] = OnSurface(new Vector2(x + plateW * u, h - plateH * v), off, back);
-                                ok = grid[gy, gx].Ok;
-                            }
-                        if (!ok) continue;
-                        // A plate is rigid: weight it all to the spine bone under its centre. Taking each corner's
-                        // weights from the nearest body vertex put shoulder-side corners on the clavicle/upper arm,
-                        // which tore the plates apart once the arms left the bind pose.
-                        int ci = Surface(x + plateW * 0.5f, h - plateH * 0.5f, back, out _);
-                        string plateBone = ci >= 0 && dom[ci].StartsWith("spine_") ? dom[ci] : "spine_03";
-                        BoneWeight pw = Rigid(plateBone);
-                        Vector3 o = back ? -fwd : fwd;
-                        for (int gy = 0; gy < G; gy++)
-                            for (int gx = 0; gx < G; gx++)
-                            {
-                                SurfacePoint a = grid[gy, gx], b = grid[gy, gx + 1], c = grid[gy + 1, gx + 1], d = grid[gy + 1, gx];
-                                Tri(a.P, d.P, c.P, o, col, pw, pw, pw);
-                                Tri(a.P, c.P, b.P, o, col, pw, pw, pw);
-                                n += 2;
-                            }
-                    }
+                float h0 = top - row * rowH, h1 = h0 - rowH * 1.18f; // 18 % overlap with the next row
+                if (!TorsoSection((h0 + h1) * 0.5f, out float cx, out float cf, out float rx, out float rFront, out float rBack)) continue;
+                string bone = (h0 + h1) * 0.5f > H(BonePos("spine_03")) ? "spine_03"
+                            : (h0 + h1) * 0.5f > H(BonePos("spine_02")) ? "spine_02" : "spine_01";
+                BoneWeight w = Rigid(bone);
+                float inT = (0.03f + row * 0.0015f) * k, outB = (0.045f + row * 0.0015f) * k;
+                Vector3 P(float h, float ang, float extra)
+                {
+                    float c = Mathf.Cos(ang), sn = Mathf.Sin(ang);
+                    float rf = sn >= 0f ? rFront : rBack;
+                    return Frame(cx + c * (rx + extra), h, cf + sn * (rf + extra));
+                }
+                for (int sIdx = 0; sIdx < sides; sIdx++)
+                {
+                    float a0 = 2f * Mathf.PI * sIdx / sides, a1 = 2f * Mathf.PI * (sIdx + 1) / sides, am = (a0 + a1) * 0.5f;
+                    Vector3 o = right * Mathf.Cos(am) + fwd * Mathf.Sin(am);
+                    string col = row == 0 ? spec.armorTrim : ((sIdx + row) % 2 == 0 ? spec.armorColor : spec.armorShade);
+                    Vector3 A = P(h0, a0, inT), B = P(h0, a1, inT), C = P(h1, a1, outB), D = P(h1, a0, outB);
+                    Tri(A, D, C, o, col, w, w, w);
+                    Tri(A, C, B, o, col, w, w, w);
+                    // underside lip so the flared edge does not look paper-thin from below
+                    Vector3 Ci = P(h1, a1, inT), Di = P(h1, a0, inT);
+                    Tri(D, Di, Ci, -up, spec.armorShade, w, w, w);
+                    Tri(D, Ci, C, -up, spec.armorShade, w, w, w);
+                    n += 4;
+                }
             }
             // shoulder guards: three bands down each upper arm, rigid to the upper arm. They cover only the
             // top of the arm (about ±100° from the top) and sit close to it, so they read as pauldrons, not wings.
@@ -494,17 +484,25 @@ namespace LacViet.Art.EditorTools
             Count("Armor", n);
         }
 
-        private float TorsoHalfWidth(float h)
+        /// <summary>Torso cross-section at height h: centre (x, forward) and half-extents sideways, front and back.</summary>
+        private bool TorsoSection(float h, out float cx, out float cf, out float rx, out float rFront, out float rBack)
         {
-            float w = 0f;
+            cx = cf = rx = rFront = rBack = 0f;
+            float minX = float.MaxValue, maxX = float.MinValue, minF = float.MaxValue, maxF = float.MinValue;
+            int cnt = 0;
             for (int i = 0; i < bodyV.Length; i++)
             {
                 string d = dom[i];
-                if (d != "spine_01" && d != "spine_02" && d != "spine_03") continue;
+                if (d != "spine_01" && d != "spine_02" && d != "spine_03" && d != "pelvis") continue;
                 if (Mathf.Abs(H(bodyV[i]) - h) > 0.02f * k) continue;
-                w = Mathf.Max(w, Mathf.Abs(X(bodyV[i])));
+                float x = X(bodyV[i]), f = F(bodyV[i]);
+                minX = Mathf.Min(minX, x); maxX = Mathf.Max(maxX, x); minF = Mathf.Min(minF, f); maxF = Mathf.Max(maxF, f);
+                cnt++;
             }
-            return w;
+            if (cnt < 6) return false;
+            cx = (minX + maxX) * 0.5f; rx = (maxX - minX) * 0.5f;
+            cf = (minF + maxF) * 0.5f; rFront = maxF - cf; rBack = cf - minF;
+            return true;
         }
 
         private bool ArmSection(string bone, float x, out float cy, out float cf, out float rad)

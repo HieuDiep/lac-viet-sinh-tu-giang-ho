@@ -163,6 +163,15 @@ namespace LacViet.Art.EditorTools
             public void Fin(Transform bone, Vector3 a, Vector3 b, Vector3 c, string color) =>
                 Builder.Fin(At(bone, Vector3.zero), a, b, c, color, Index(bone));
 
+            /// <summary>One body from rump to chest, skinned to both bones so it bends without a waist.</summary>
+            public void Trunk(Transform hips, Transform chest, Vector3 centre, Vector3 radii, Func<Vector3, string> color, int lat = 14, int lon = 14)
+            {
+                int a = Index(hips), b = Index(chest);
+                float zc = chest.localPosition.z;
+                Builder.BlendedEllipsoid(At(hips, centre), radii, lat, lon, color,
+                    p => LowPolyMeshBuilder.Blend(a, b, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(zc * 0.25f, zc * 0.75f, centre.z + p.z))));
+            }
+
             public Mesh Finish()
             {
                 var bind = new Matrix4x4[bones.Count];
@@ -185,7 +194,7 @@ namespace LacViet.Art.EditorTools
             return p =>
             {
                 if (p.y < -0.5f * radii.y) return belly;
-                float band = Mathf.Repeat(p.z * freq + Mathf.Abs(p.x) * 2.5f, 1f);
+                float band = Mathf.Repeat(p.z * freq + Mathf.Abs(p.x) * 1.2f, 1f);
                 return band < width && p.y > -0.35f * radii.y ? stripe : fur;
             };
         }
@@ -251,10 +260,8 @@ namespace LacViet.Art.EditorTools
             Transform head = r.Bone("Head", chest, new Vector3(0f, 0.2f, 0.45f));
             Transform jaw = r.Bone("Jaw", head, new Vector3(0f, -0.07f, 0.06f));
 
-            var hipR = new Vector3(0.24f, 0.26f, 0.44f);
-            r.Ellipsoid(hips, new Vector3(0f, 0f, -0.04f), hipR, Striped(hipR, "fur_orange", "charcoal", "fur_white", 6.5f, 0.24f), 7, 12);
-            var chR = new Vector3(0.28f, 0.31f, 0.42f);
-            r.Ellipsoid(chest, Vector3.zero, chR, Striped(chR, "fur_orange", "charcoal", "fur_white", 6.5f, 0.24f), 7, 12);
+            var trunkR = new Vector3(0.27f, 0.3f, 0.86f);
+            r.Trunk(hips, chest, new Vector3(0f, 0.015f, 0.36f), trunkR, Striped(trunkR, "fur_orange", "charcoal", "fur_white", 3.2f, 0.3f), 16, 14);
             r.Ellipsoid(chest, new Vector3(0f, 0.11f, 0.3f), new Vector3(0.17f, 0.18f, 0.22f), p => p.y < -0.05f ? "fur_white" : "fur_orange", 5, 10, new Vector3(-25f, 0f, 0f));
 
             r.Ellipsoid(head, new Vector3(0f, 0.02f, 0.04f), new Vector3(0.19f, 0.17f, 0.18f),
@@ -285,10 +292,8 @@ namespace LacViet.Art.EditorTools
             Transform head = r.Bone("Head", chest, new Vector3(0f, -0.02f, 0.62f));
             Transform jaw = r.Bone("Jaw", head, new Vector3(0f, -0.12f, 0.1f));
 
-            r.Ellipsoid(hips, new Vector3(0f, 0f, -0.05f), new Vector3(0.42f, 0.44f, 0.62f), p => p.y > 0.25f ? "charcoal" : "hide_grey", 7, 12);
-            r.Ellipsoid(chest, Vector3.zero, new Vector3(0.48f, 0.52f, 0.62f), p => p.y > 0.3f ? "charcoal" : "hide_grey", 7, 12);
+            r.Trunk(hips, chest, new Vector3(0f, 0.04f, 0.48f), new Vector3(0.47f, 0.5f, 1.12f), p => p.y > 0.28f ? "charcoal" : "hide_grey", 14, 14);
             // barrel between rump and chest so the body reads as one trunk, not two balls with a waist
-            r.Ellipsoid(hips, new Vector3(0f, 0.02f, 0.5f), new Vector3(0.45f, 0.47f, 0.48f), p => p.y > 0.28f ? "charcoal" : "hide_grey", 6, 10);
             r.Ellipsoid(chest, new Vector3(0f, 0.32f, -0.05f), new Vector3(0.3f, 0.2f, 0.4f), "charcoal", 4, 8); // shoulder hump
             r.Ellipsoid(chest, new Vector3(0f, 0f, 0.42f), new Vector3(0.28f, 0.32f, 0.3f), "hide_grey", 5, 10);
 
@@ -299,9 +304,9 @@ namespace LacViet.Art.EditorTools
             {
                 r.Chain(head, new[]
                 {
-                    new Vector3(s * 0.12f, 0.16f, 0.02f), new Vector3(s * 0.34f, 0.2f, -0.04f), new Vector3(s * 0.52f, 0.3f, -0.14f),
-                    new Vector3(s * 0.6f, 0.46f, -0.28f), new Vector3(s * 0.55f, 0.56f, -0.4f),
-                }, new[] { 0.075f, 0.065f, 0.05f, 0.03f, 0.006f }, "horn_ivory", 6);
+                    new Vector3(s * 0.12f, 0.16f, 0.02f), new Vector3(s * 0.42f, 0.22f, -0.05f), new Vector3(s * 0.7f, 0.36f, -0.18f),
+                    new Vector3(s * 0.8f, 0.58f, -0.36f), new Vector3(s * 0.72f, 0.74f, -0.52f),
+                }, new[] { 0.09f, 0.08f, 0.06f, 0.035f, 0.006f }, "horn_ivory", 7);
                 r.Fin(head, new Vector3(s * 0.17f, 0.08f, -0.02f), new Vector3(s * 0.32f, 0.02f, -0.05f), new Vector3(s * 0.2f, -0.02f, 0f), "hide_grey");
             }
             r.Ellipsoid(jaw, new Vector3(0f, -0.04f, 0.2f), new Vector3(0.12f, 0.05f, 0.12f), "charcoal", 4, 8);
@@ -320,8 +325,7 @@ namespace LacViet.Art.EditorTools
             Transform head = r.Bone("Head", chest, new Vector3(0f, 0.16f, 0.17f));
             Transform jaw = r.Bone("Jaw", head, new Vector3(0f, -0.04f, 0.06f));
 
-            r.Ellipsoid(hips, Vector3.zero, new Vector3(0.12f, 0.12f, 0.17f), p => p.y < -0.06f ? "fur_white" : "fur_brown", 5, 10);
-            r.Ellipsoid(chest, Vector3.zero, new Vector3(0.13f, 0.14f, 0.17f), p => p.y < -0.07f ? "fur_white" : "fur_brown", 5, 10, new Vector3(-20f, 0f, 0f));
+            r.Trunk(hips, chest, new Vector3(0f, 0.05f, 0.15f), new Vector3(0.125f, 0.13f, 0.32f), p => p.y < -0.07f ? "fur_white" : "fur_brown", 10, 12);
             r.Ellipsoid(head, Vector3.zero, new Vector3(0.1f, 0.1f, 0.1f), "fur_brown", 5, 10);
             r.Ellipsoid(head, new Vector3(0f, -0.01f, 0.07f), new Vector3(0.075f, 0.07f, 0.045f), "fur_white", 4, 8);
             r.Ellipsoid(head, new Vector3(0f, -0.035f, 0.11f), new Vector3(0.04f, 0.03f, 0.03f), "wood_light", 3, 6);
@@ -383,18 +387,44 @@ namespace LacViet.Art.EditorTools
             for (int i = 1; i <= segments; i++)
             {
                 Transform seg = r.Bone("Spine" + i, prev, at);
-                float t0 = (float)(i - 1) / segments, t1 = (float)i / segments;
-                float ra = Mathf.Lerp(radius, tipRadius, t0 * t0), rb = Mathf.Lerp(radius, tipRadius, t1 * t1);
-                var rad = new Vector3(ra, ra * 0.85f, segLen * 0.62f);
-                int index = i;
-                r.Ellipsoid(seg, new Vector3(0f, 0f, -segLen * 0.5f), rad,
-                            p => p.y < -0.45f * rad.y ? belly : (index % 2 == 0 && p.y > 0.35f * rad.y ? mark : top), 4, 8);
+                float ra = Mathf.Lerp(radius, tipRadius, Mathf.Pow((float)(i - 1) / segments, 2f));
                 if (height > 0.3f && i % 2 == 1 && i < segments - 2) // dorsal fins on the sea serpent
                     r.Fin(seg, new Vector3(0f, ra * 0.8f, -segLen * 0.1f), new Vector3(0f, ra * 0.8f, -segLen * 0.9f), new Vector3(0f, ra * 1.7f, -segLen * 0.75f), mark);
                 spine[i] = seg;
                 prev = seg;
                 at = new Vector3(0f, 0f, -segLen);
             }
+
+            // One continuous skin from the neck to the tail tip: 3 rings per segment, blended across each joint.
+            const int perSeg = 3;
+            float zNeck = spine[1].position.z + headRadii.z * 0.15f;
+            var centres = new List<Vector3>();
+            var radii = new List<Vector2>();
+            var weights = new List<BoneWeight>();
+            var segOf = new List<int>();
+            int total = segments * perSeg;
+            for (int k = 0; k <= total; k++)
+            {
+                float u = (float)k / total;                                  // 0 neck → 1 tip
+                float z = Mathf.Lerp(zNeck, spine[1].position.z - segments * segLen, u);
+                int sIdx = Mathf.Clamp(1 + Mathf.FloorToInt((spine[1].position.z - z) / segLen), 1, segments);
+                float t = (spine[sIdx].position.z - z) / segLen;              // 0 at the joint, 1 at the next joint
+                int cur = r.Index(spine[sIdx]), prv = r.Index(spine[sIdx - 1]);
+                BoneWeight w = t < 0.35f ? LowPolyMeshBuilder.Blend(cur, prv, 0.5f * (1f - t / 0.35f)) : LowPolyMeshBuilder.Blend(cur, cur, 0f);
+                float rad = Mathf.Lerp(radius, tipRadius, u * u);
+                if (k == total) rad = Mathf.Max(0.002f, tipRadius * 0.3f);
+                centres.Add(new Vector3(0f, height, z));
+                radii.Add(new Vector2(rad, rad * 0.85f));
+                weights.Add(w);
+                segOf.Add(sIdx);
+            }
+            r.Builder.RingTube(centres, radii, weights, height > 0.3f ? 12 : 10,
+                (ringIdx, angle) =>
+                {
+                    float c = Mathf.Cos(angle);
+                    if (c < -0.45f) return belly;
+                    return segOf[ringIdx] % 2 == 0 && c > 0.4f ? mark : top;
+                }, false, true);
             r.Beast.spine = spine;
             r.Beast.head = head;
             r.Beast.jaw = jaw;

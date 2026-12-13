@@ -2,6 +2,20 @@
 
 Chủ sở hữu: director. Ghi theo phiên, mới nhất ở trên. Chỉ ghi điều đã kiểm chứng; điều chưa kiểm chứng ghi rõ "chưa kiểm tra".
 
+## Phiên 2026-12-13 — T-045 nón lá/giáp vảy, T-046 thú hoang, nhánh `feature/T-045-armor-hats-beasts` (PR #10)
+
+### Đã làm
+- `CostumeSpec.hat` (nón lá), `CostumeSpec.armor` (giáp vảy + giáp vai); prefab mới `VN_Male_TuongQuan`, `VN_Female_NonLa`.
+- Thú tự dựng: `Beast_Ho`, `Beast_TrauRung`, `Beast_Khi`, `Beast_Ran`, `Boss_ThuongLuong` + `BeastRig` (đi theo tốc độ, `Attack()`, `Die()`, `Revive()`).
+- Lần 2 (sau ảnh Unity đầu tiên): giáp làm lại thành các hàng lá giáp vòng quanh thân (mép thẳng, chồng lớp); thân hổ/trâu/khỉ là một khối liền skinned theo 2 xương; rắn và boss có da liền một ống; sừng trâu to hơn; vằn hổ to, rõ hơn.
+
+### Kết quả kiểm thử (đo thật trên máy dev, lần 1)
+- `CostumeBuilder`, `BeastBuilder` exit 0. EditMode `LacViet.Art.Tests` 33/33 PASS (`Docs/Evidence/T-046/editmode_art.xml`). Ảnh `Docs/Evidence/T-045/`, `Docs/Evidence/T-046/`.
+- Lần 2: chưa chạy Unity (chờ máy).
+
+### Chưa làm / hạn chế
+- Thú chưa gắn vào chế độ Sinh Tử (T-085). Chưa đo FPS.
+
 ## Phiên 2026-12-11 (đêm) — Nhân vật người chơi M1 mặc trang phục Việt, nhánh `feature/T-009-costume-player`
 
 ### Đã làm
