@@ -23,6 +23,10 @@ namespace LacViet.Network
         private readonly NetInputCollector _collector = new NetInputCollector();
         private Transform _target;
         private float _botNextSwing;
+        private Vector3 _botProgressPos;
+        private float _botProgressCheckAt;
+        private float _botDetourUntil;
+        private float _botDetourSide = 1f;
 
         public NetInputCollector Collector => _collector;
         public ThirdPersonCamera Camera => orbitCamera;
@@ -114,7 +118,26 @@ namespace LacViet.Network
 
             if (dist > range)
             {
-                _collector.Move = new Vector2(local.x, local.z);
+                // Unstick: when walking at the enemy makes no progress (wall, pillar), side-step for a moment, alternating sides.
+                if (Time.time >= _botProgressCheckAt)
+                {
+                    Vector3 moved = _target.position - _botProgressPos;
+                    moved.y = 0f;
+                    if (moved.magnitude < 0.3f && Time.time >= _botDetourUntil)
+                    {
+                        _botDetourUntil = Time.time + 1.5f;
+                        _botDetourSide = -_botDetourSide;
+                    }
+                    _botProgressPos = _target.position;
+                    _botProgressCheckAt = Time.time + 1.2f;
+                }
+                Vector2 toward = new Vector2(local.x, local.z);
+                if (Time.time < _botDetourUntil)
+                {
+                    Vector2 side = new Vector2(toward.y, -toward.x) * _botDetourSide;
+                    toward = (side * 0.9f + toward * 0.3f).normalized;
+                }
+                _collector.Move = toward;
                 _collector.Sprint = dist > range * 3f;
             }
             else

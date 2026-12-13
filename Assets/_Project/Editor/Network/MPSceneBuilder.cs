@@ -77,6 +77,14 @@ namespace LacViet.EditorTools
                 AssetDatabase.CreateAsset(config, ConfigPath);
             }
 
+            // Spawn points for the M1/M2 arena: open ground south of the thin test wall (z = 8, |x| < 4), clear lines between
+            // every pair. The first LAN test spawned a player at (0, 10), behind that wall, so the two could never reach each other.
+            config.spawnPoints = new[]
+            {
+                new Vector3(-8f, 0.1f, -4f), new Vector3(8f, 0.1f, 2f), new Vector3(8f, 0.1f, -4f), new Vector3(-8f, 0.1f, 2f),
+            };
+            EditorUtility.SetDirty(config);
+
             // 3. Local input devices + camera stay in the scene, separate from any character.
             var localGo = new GameObject("LocalInput");
             var moveInput = localGo.AddComponent<PlayerInputSource>();

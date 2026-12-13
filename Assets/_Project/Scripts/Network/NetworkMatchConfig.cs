@@ -21,10 +21,11 @@ namespace LacViet.Network
         [Min(0f)] public float respawnSeconds = 5f;
         [Tooltip("Weapons every player carries; the Switch button (Tab / Đổi) cycles them. Pickups/loot come with M4.")]
         public WeaponConfig[] loadout = new WeaponConfig[0];
-        [Tooltip("World-space spawn points. Respawns use the point farthest from living players.")]
+        [Tooltip("World-space spawn points on open ground with clear paths between them (MPSceneBuilder writes the arena's set). " +
+                 "Respawns use the point farthest from living players.")]
         public Vector3[] spawnPoints =
         {
-            new Vector3(0f, 0.1f, -6f), new Vector3(0f, 0.1f, 10f), new Vector3(-12f, 0.1f, 2f), new Vector3(12f, 0.1f, 2f),
+            new Vector3(-8f, 0.1f, -4f), new Vector3(8f, 0.1f, 2f), new Vector3(8f, 0.1f, -4f), new Vector3(-8f, 0.1f, 2f),
         };
 
         [Header("Test autopilot (-mpBot)")]
