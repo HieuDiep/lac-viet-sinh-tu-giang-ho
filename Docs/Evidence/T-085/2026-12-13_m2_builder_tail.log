@@ -1,0 +1,40 @@
+Refreshing native plugins compatible for Editor in 1.54 ms, found 4 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=59217f15c6de8874cb497e35bcf0ebb7): Total: 0.057 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[M2SceneBuilder] Built Assets/_Project/Scenes/Test/M2_Combat.unity
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+LacViet.EditorTools.M2SceneBuilder:Build () (at Assets/_Project/Editor/M2/M2SceneBuilder.cs:147)
+LacViet.EditorTools.M2SceneBuilder:BuildFromCommandLine () (at Assets/_Project/Editor/M2/M2SceneBuilder.cs:48)
+
+(Filename: Assets/_Project/Editor/M2/M2SceneBuilder.cs Line: 147)
+
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-VMZ3-W9XE-H7KY-M9NW-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: 2027-01-19T08:12:25Z
+[Licensing::Module] License group:
+  Id: 18966809474681-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+Batchmode quit successfully invoked - shutting down!
+Curl error 35: Cert verify failed. Certificate could not be verified (either omitted or unsupported). UnityTls error code: 7
+Killing ADB server in 3,0008081 seconds.
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-diepv-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-diepv channel disconnected successfully.
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+Exiting batchmode successfully now!
+Exiting without the bug reporter. Application will terminate with return code 0

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5700a29b302bc349a2daf0db7a8ffbe, type: 3}
+  m_Name: Beast_ran_Attack
+  m_EditorClassIdentifier: LacViet.Combat::LacViet.Combat.WeaponConfig
+  weaponId: beast_ran
+  displayName: "Nanh r\u1EAFn"
+  type: 0
+  combo:
+  - name: "M\u1ED5"
+    damage: 8
+    windup: 0.3
+    active: 0.1
+    recovery: 0.45
+    range: 1.5
+    arcDegrees: 60
+    staminaCost: 0
+    hitStun: 0.25
+  heavy:
+    name: "Phun n\u1ECDc"
+    damage: 14
+    windup: 0.55
+    active: 0.12
+    recovery: 0.6
+    range: 2.2
+    arcDegrees: 40
+    staminaCost: 0
+    hitStun: 0.5
+  pickupPrefab: {fileID: 0}

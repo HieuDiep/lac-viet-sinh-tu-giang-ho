@@ -1,0 +1,40 @@
+	Integration of assets:  19.132 ms
+	Thread Wait Time:       -17.393 ms
+	Total Operation Time:   816.572 ms
+Unloading 177 unused Assets / (69.5 KB). Loaded Objects now: 12892.
+Memory consumption went from 221.0 MB to 221.0 MB.
+Total: 49.237600 ms (FindLiveObjects: 1.257900 ms CreateObjectMapping: 0.809900 ms MarkObjects: 46.598300 ms  DeleteObjects: 0.569100 ms)
+
+Start importing Assets/_Project/Scenes/Survival/SinhTu_Arena.unity using Guid(17c7c854aad686540a1f38a39bf950f5) (DefaultImporter) -> (artifact id: 'e7fcd3f89f0a3d444280f592e5bef468') in 0.0132352 seconds
+Refreshing native plugins compatible for Editor in 2.26 ms, found 4 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=2229efb6b42315841b240a55604e8b2d): Total: 0.111 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing ProjectSettings/EditorBuildSettings.asset using Guid(0000000000000000b000000000000000) (LibraryAssetImporter) -> (artifact id: 'e35f49d09197b118ee56562926bbd103') in 0.0035859 seconds
+Refreshing native plugins compatible for Editor in 1.48 ms, found 4 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=395945873a2869d40aeb71c93ac45cff): Total: 0.050 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[SurvivalSceneBuilder] Built Assets/_Project/Scenes/Survival/LoRen_Hub.unity and Assets/_Project/Scenes/Survival/SinhTu_Arena.unity
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+LacViet.EditorTools.SurvivalSceneBuilder:Build () (at Assets/_Project/Editor/Survival/SurvivalSceneBuilder.cs:65)
+LacViet.EditorTools.SurvivalSceneBuilder:BuildFromCommandLine () (at Assets/_Project/Editor/Survival/SurvivalSceneBuilder.cs:48)
+
+(Filename: Assets/_Project/Editor/Survival/SurvivalSceneBuilder.cs Line: 65)
+
+Batchmode quit successfully invoked - shutting down!
+Killing ADB server in 2,0909762 seconds.
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-diepv-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-diepv channel disconnected successfully.
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+Exiting batchmode successfully now!
+Exiting without the bug reporter. Application will terminate with return code 0

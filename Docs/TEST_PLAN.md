@@ -155,7 +155,9 @@ Dựng scene: `& $UNITY -batchmode -quit -projectPath . -executeMethod LacViet.E
 | TC-SURV-20..21 | Màn Lò rèn: nút thật rèn/nâng lò/tinh luyện/mang/công phu/Vào trận; nút ≥ 88 px; thông báo đời trước tử trận | PlayMode | `SurvivalPlayModeTests.Hub_*` |
 | TC-SURV-22..24 | Trận: chết xóa đời + màn TỬ TRẬN; công phu và binh khí rèn áp vào nhân vật (asset gốc không đổi); nhặt đồ; thoát hiểm cất đồ; hạ hết đối thủ mở thuyền ngay | PlayMode | `SurvivalPlayModeTests.Match_*` |
 | TC-SURV-25..27 | Hổ đuổi và gây sát thương; mãnh thú rơi đồ khi chết và hồi sinh tại hang; mãnh thú không đánh nhau | PlayMode | `SurvivalPlayModeTests.Tiger_*`, `Beast_*`, `Beasts_*` |
-| TC-SURV-30 | Chơi thử: rèn Kiếm Đồng → vào trận → săn hươu/khỉ → lên thuyền → lò rèn có đồ mới; lần sau chết → về đời mới | Thủ công PC + Android | 0 lỗi Console |
+| TC-SURV-28 | Mô hình T-046 theo trận: vồ/mổ khi thú tấn công, ngã khi chết, về tư thế nghỉ khi hồi sinh tại hang | PlayMode | `SurvivalPlayModeTests.BeastModel_*` |
+| TC-SURV-29 | Đấu trường dựng ra có mô hình thật cho hổ, trâu rừng, khỉ, rắn, thuồng luồng (không còn `PH_BeastBody`); bot mặc trang phục Việt | Thủ công (ảnh) | `Scenes/Survival/SinhTu_Arena.unity` |
+| TC-SURV-30 | Chơi thử: rèn Kiếm Đồng → vào trận → săn rắn/khỉ → lên thuyền → lò rèn có đồ mới; lần sau chết → về đời mới | Thủ công PC + Android | 0 lỗi Console |
 
 Dựng scene: `& $UNITY -batchmode -quit -projectPath . -executeMethod LacViet.EditorTools.SurvivalSceneBuilder.BuildFromCommandLine -logFile Logs\scene_survival.log`
 

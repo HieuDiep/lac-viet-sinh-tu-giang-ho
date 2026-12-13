@@ -149,8 +149,22 @@ namespace LacViet.EditorTools
 
         // ---------- Bots & pickups ----------
 
-        /// <summary>Bots use the female Quaternius body (player is male) so they read apart at a glance.</summary>
+        /// <summary>Fallback bot body when the Vietnamese costume prefabs are missing.</summary>
         public const string BotModelPath = ArtPaths.CharacterModels + "Superhero_Female_FullBody.fbx";
+
+        /// <summary>T-085: bots wear the T-042/T-045 Vietnamese costumes (the player is the võ sĩ), cycled by bot index.</summary>
+        public static readonly string[] BotCostumePaths =
+        {
+            "Assets/_Project/Prefabs/Characters/VN_Female_NuHiep.prefab",
+            "Assets/_Project/Prefabs/Characters/VN_Male_TuongQuan.prefab",
+            "Assets/_Project/Prefabs/Characters/VN_Female_NonLa.prefab",
+        };
+
+        public static string BotModelFor(int index)
+        {
+            string path = BotCostumePaths[((index % BotCostumePaths.Length) + BotCostumePaths.Length) % BotCostumePaths.Length];
+            return AssetDatabase.LoadAssetAtPath<GameObject>(path) != null ? path : BotModelPath;
+        }
 
         /// <summary>Hand-held model per WeaponType (index) and its visual length in metres. PLACEHOLDER: European
         /// Quaternius weapons (ASSET_REGISTER A-005) until Vietnamese weapon models exist.</summary>
@@ -184,7 +198,7 @@ namespace LacViet.EditorTools
             link.SetReferences(bot, null);
 
             // Same rig, clips and controller as the player (T-009), no sheathed sword.
-            Animator animator = M1SceneBuilder.BuildCharacterVisual(go.transform, movement, controller, BotModelPath, false);
+            Animator animator = M1SceneBuilder.BuildCharacterVisual(go.transform, movement, controller, BotModelFor(index), false);
             var locomotion = go.AddComponent<PlayerAnimatorBridge>();
             locomotion.Setup(motor, animator, animCfg);
             AddCombatVisuals(go, fighter, animator);

@@ -97,11 +97,12 @@ Chủ dự án muốn: rèn vũ khí, nâng cấp, chơi một mạng, "chết c
 | Mãnh thú | Tính khí | Máu | XP | Rơi |
 |---|---|---|---|---|
 | Khỉ | Hung dữ, nhanh, yếu | 40 | 15 | Tre, Đồng |
-| Hươu sao | Nhút nhát: bỏ chạy, phải dồn góc | 50 | 20 | Tre, Gỗ lim |
+| Hươu sao | Nhút nhát: bỏ chạy, phải dồn góc (chưa có mô hình, tạm không thả vào đấu trường) | 50 | 20 | Tre, Gỗ lim |
+| Rắn hổ mang | Hung dữ, mổ nhanh, ít máu; nấp gần hang hươu cũ | 35 | 20 | Đồng, Tre, Sắt |
 | Trâu rừng | Giữ lãnh thổ: chỉ húc khi bị đánh hoặc đến gần hang | 180 | 35 | Gỗ lim, Tre, Sắt |
 | Hổ | Hung dữ, thấy là vồ | 120 | 45 | Sắt, Thép, Đồng, ít Huyền thiết, 6% bí kíp |
 | **Thuồng luồng** (trùm) | Giữ hang, không bao giờ chạy, có giáp | 500 | 200 | Huyền thiết, Thép, 60% bí kíp |
-Thông số ở `Config/Beasts/Beast_*.asset`; hình hiện là PLACEHOLDER (U-020), thay bằng mô hình mãnh thú tự dựng của T-046 (`BeastRig`).
+Thông số ở `Config/Beasts/Beast_*.asset`; hình là mô hình low-poly tự dựng của T-046 (`Prefabs/Beasts/*.prefab`, `BeastRig`), được `BeastRigDriver` cho vồ/mổ khi tấn công, ngã khi chết, đứng dậy khi hồi sinh (T-085). Thú không có mô hình mới dùng thân ghép khối PLACEHOLDER (U-020).
 
 **Vì sao người chơi quay lại (trả lời câu hỏi "làm sao để nghiện")** — dùng động lực lành mạnh, không dùng thủ thuật trả tiền:
 1. *Được ăn cả, ngã về không*: mỗi trận có cái để mất, nên mỗi lần thoát hiểm là một chiến thắng thật.

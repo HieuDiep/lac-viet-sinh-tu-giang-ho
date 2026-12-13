@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9df2c15cdc9764646a7afd61a920af68, type: 3}
+  m_Name: Beast_ran
+  m_EditorClassIdentifier: LacViet.Beasts::LacViet.Beasts.BeastConfig
+  beastId: ran
+  displayName: "R\u1EAFn h\u1ED5 mang"
+  temperament: 0
+  isBoss: 0
+  combat: {fileID: 11400000, guid: 27eb11b9a7ca29a4fb3b8415284837b8, type: 2}
+  attack: {fileID: 11400000, guid: 35fc464c62ca56647b98b4e576f98c90, type: 2}
+  movement: {fileID: 11400000, guid: 1cab578aad71ed74d8256ad8a5fc87d1, type: 2}
+  aggroRange: 7
+  loseRange: 13
+  territoryRadius: 6
+  leashRange: 15
+  perceptionInterval: 0.25
+  provokedMemory: 8
+  roamMoveScale: 0.5
+  roamPauseMax: 1.5
+  maxIdleSeconds: 3
+  roamTimeout: 8
+  stuckTime: 1
+  attackRangeFactor: 0.9
+  attackIntervalMin: 0.8
+  attackIntervalMax: 1.6
+  heavyChance: 0.2
+  fleeHealthFraction: 0.25
+  fleeDuration: 4
+  xpReward: 20
+  loot:
+    rolls: 1
+    silverMin: 4
+    silverMax: 12
+    entries:
+    - materialId: dong
+      min: 1
+      max: 2
+      weight: 50
+    - materialId: tre
+      min: 1
+      max: 2
+      weight: 30
+    - materialId: sat
+      min: 1
+      max: 1
+      weight: 20
+    scrollChance: 0.02
+  respawnSeconds: 35
+  shape: 1
+  bodyColor: {r: 0.2, g: 0.22, b: 0.12, a: 1}
+  accentColor: {r: 0.15, g: 0.12, b: 0.1, a: 1}
+  bodySize: {x: 2.4, y: 0.3, z: 0.2}

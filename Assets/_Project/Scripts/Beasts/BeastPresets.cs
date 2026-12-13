@@ -4,10 +4,10 @@ using UnityEngine;
 
 namespace LacViet.Beasts
 {
-    /// <summary>Starting numbers for the five beasts. Applied once when the builder creates the assets; tuned in the assets after.</summary>
+    /// <summary>Starting numbers for the six beasts (hươu sao has no model yet, so the arena uses rắn instead; T-085). Applied once when the builder creates the assets; tuned in the assets after.</summary>
     public static class BeastPresets
     {
-        public static readonly string[] Ids = { "ho", "trau_rung", "khi", "huou_sao", "thuong_luong" };
+        public static readonly string[] Ids = { "ho", "trau_rung", "khi", "huou_sao", "ran", "thuong_luong" };
 
         private static AttackData A(string n, float dmg, float windup, float active, float recovery, float range, float arc, float stun)
             => new AttackData { name = n, damage = dmg, windup = windup, active = active, recovery = recovery, range = range, arcDegrees = arc, staminaCost = 0f, hitStun = stun };
@@ -79,6 +79,21 @@ namespace LacViet.Beasts
                     attack.combo = new[] { A("Đá", 8f, 0.35f, 0.12f, 0.5f, 1.6f, 90f, 0.3f) };
                     attack.heavy = A("Đá hậu", 12f, 0.5f, 0.12f, 0.6f, 1.6f, 90f, 0.5f);
                     move.walkSpeed = 3.0f; move.sprintSpeed = 7.0f; move.height = 1.2f; move.radius = 0.4f;
+                    break;
+                case "ran": // Rắn hổ mang: small, quick strikes, low health; easy XP if you see it first
+                    b.displayName = "Rắn hổ mang"; b.temperament = BeastTemperament.Aggressive;
+                    b.aggroRange = 7f; b.loseRange = 13f; b.territoryRadius = 6f; b.leashRange = 15f;
+                    b.attackIntervalMin = 0.8f; b.attackIntervalMax = 1.6f; b.heavyChance = 0.2f; b.fleeHealthFraction = 0.25f;
+                    b.xpReward = 20; b.respawnSeconds = 35f; b.roamMoveScale = 0.5f;
+                    b.loot = new LootTable { rolls = 1, silverMin = 4, silverMax = 12, scrollChance = 0.02f,
+                        entries = new[] { E(ProgressionPresets.Dong, 1, 2, 50f), E(ProgressionPresets.Tre, 1, 2, 30f), E(ProgressionPresets.Sat, 1, 1, 20f) } };
+                    b.shape = BeastShape.Serpent;
+                    b.bodyColor = new Color(0.2f, 0.22f, 0.12f); b.bodySize = new Vector3(2.4f, 0.3f, 0.2f);
+                    combat.maxHealth = 35f;
+                    attack.displayName = "Nanh rắn";
+                    attack.combo = new[] { A("Mổ", 8f, 0.3f, 0.1f, 0.45f, 1.5f, 60f, 0.25f) };
+                    attack.heavy = A("Phun nọc", 14f, 0.55f, 0.12f, 0.6f, 2.2f, 40f, 0.5f);
+                    move.walkSpeed = 2.0f; move.sprintSpeed = 4.5f; move.height = 0.5f; move.radius = 0.22f; move.stepOffset = 0.2f;
                     break;
                 case "thuong_luong": // Thuồng luồng: legendary river serpent boss guarding its den; drops Huyền thiết and scrolls
                     b.displayName = "Thuồng luồng"; b.temperament = BeastTemperament.Territorial; b.isBoss = true;
