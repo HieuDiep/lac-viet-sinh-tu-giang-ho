@@ -2,6 +2,62 @@
 
 Chủ sở hữu: director. Ghi theo phiên, mới nhất ở trên. Chỉ ghi điều đã kiểm chứng; điều chưa kiểm chứng ghi rõ "chưa kiểm tra".
 
+## Phiên 2026-12-13 — T-045 nón lá/giáp vảy, T-046 thú hoang, nhánh `feature/T-045-armor-hats-beasts` (PR #10)
+
+### Đã làm
+- `CostumeSpec.hat` (nón lá), `CostumeSpec.armor` (giáp vảy + giáp vai); prefab mới `VN_Male_TuongQuan`, `VN_Female_NonLa`.
+- Thú tự dựng: `Beast_Ho`, `Beast_TrauRung`, `Beast_Khi`, `Beast_Ran`, `Boss_ThuongLuong` + `BeastRig` (đi theo tốc độ, `Attack()`, `Die()`, `Revive()`).
+- Lần 2 (sau ảnh Unity đầu tiên): giáp làm lại thành các hàng lá giáp vòng quanh thân (mép thẳng, chồng lớp); thân hổ/trâu/khỉ là một khối liền skinned theo 2 xương; rắn và boss có da liền một ống; sừng trâu to hơn; vằn hổ to, rõ hơn.
+
+### Kết quả kiểm thử (đo thật trên máy dev, lần 1)
+- `CostumeBuilder`, `BeastBuilder` exit 0. EditMode `LacViet.Art.Tests` 33/33 PASS (`Docs/Evidence/T-046/editmode_art.xml`). Ảnh `Docs/Evidence/T-045/`, `Docs/Evidence/T-046/`.
+- Lần 2: chưa chạy Unity (chờ máy).
+
+### Chưa làm / hạn chế
+- Thú chưa gắn vào chế độ Sinh Tử (T-085). Chưa đo FPS.
+
+## Phiên 2026-12-11 (3) — Sinh Tử: lò rèn, một mạng, mãnh thú (T-080..T-084)
+
+- Thiết kế GAME_DESIGN §11, ADR-013. Code mới trong 3 module (`Progression`, `Beasts`, `Survival`) + builder; không sửa file M1/M2.
+- Kiểm tra ngoài Unity (mono 6.8, `Tools/LogicTests/run_logic_tests.sh`): **95/95 test logic qua** (55 cũ + 40 mới: tiến trình, bảng rơi, config, AI mãnh thú). Bằng chứng: `Docs/Evidence/T-081/logic-tests.xml`.
+- Kiểm tra kiểu: toàn bộ code runtime mới + test EditMode/PlayMode mới biên dịch 0 lỗi với mcs và thư viện tham chiếu UnityEngine 2021.3 (NuGet `unityengine.modules`) + stub uGUI/Input System. Builder editor chỉ báo lỗi do thư viện UnityEditor 2018 cũ thiếu overload `PrefabUtility.InstantiatePrefab(Object, Transform)` (M2 builder đang dùng overload này trên Unity 6).
+- **Chưa biên dịch bằng Unity**, PlayMode chưa chạy, scene chưa dựng: chờ chạy trên máy dev (T-084). Không task nào DONE trừ T-080 (tài liệu).
+
+## Phiên 2026-12-11 (đêm) — Nhân vật người chơi M1 mặc trang phục Việt, nhánh `feature/T-009-costume-player`
+
+### Đã làm
+- Nhánh tách từ `origin/feature/T-042-vietnamese-costumes` (đã chứa T-009).
+- `M1SceneBuilder.CharacterModelPath` đổi sang `Prefabs/Characters/VN_Male_VoSi.prefab`. Cùng bộ xương nên Animator, `PlayerAnimatorBridge` và kiếm đeo lưng (`spine_03`) giữ nguyên. Nhân vật đo 1,94 m, scale 0,930 về chiều cao 1,8 m của controller.
+- Code art/shader của T-042 biên dịch sạch, không cần sửa.
+- Máy chủ Web phục vụ bản sao `Builds/Web_live` (không bị build mới ghi đè), chạy tách khỏi phiên làm việc nên không tắt khi phiên kết thúc.
+
+### Kết quả kiểm thử (đo thật)
+| Bộ test | Kết quả | Bằng chứng |
+|---|---|---|
+| EditMode | 41/41 qua (35 cũ + 6 test trang phục T-042) | `Docs/Evidence/T-009/2026-12-11_costume_editmode.xml` |
+| PlayMode | 19/19 qua (gồm TC-M1-ANIM-01..03 với nhân vật mới) | `Docs/Evidence/T-009/2026-12-11_costume_playmode.xml` |
+| Build Web | Thành công, 20,5 MB, 1053 s | `Logs/build_web.log` (không commit) |
+| Chơi bản Web trên Chrome | Chạy, nhảy, quay mặt; áo giao lĩnh xanh, thắt lưng đỏ, khăn/búi tóc hiển thị đúng; Console không lỗi | `Docs/Evidence/T-009/30_web_costume_running.jpg`, `31_web_costume_jump_village.jpg`, `32_web_costume_closeup.png` |
+
+### Chưa làm
+- Nhân vật nữ `VN_Female_NuHiep` chưa dùng trong scene (dành cho bot/skin).
+- FPS chưa đo trên thiết bị thật; chưa build lại APK.
+
+## Phiên 2026-12-11 (tối) — T-042 trang phục Việt, nhánh `feature/T-042-vietnamese-costumes`
+
+### Đã làm
+- Công cụ `LacViet/Characters/Build Vietnamese Costumes` (`Assets/_Project/Art/Editor/Costumes/`): sinh trang phục skinned trên thân Quaternius từ `CostumeSpec`, gắn tóc búi `Hair_Buns`, lưu prefab `Assets/_Project/Prefabs/Characters/VN_Male_VoSi.prefab` (áo giao lĩnh chàm, khăn đóng) và `VN_Female_NuHiep.prefab` (áo tứ thân, yếm đỏ, khăn mỏ quạ). Một mesh + một material palette cho cả bộ trang phục.
+- Thêm 8 màu vải vào palette (hàng 5). Xóa `__pycache__` lỡ commit ở T-040.
+
+### Kết quả kiểm thử (đo thật trên máy dev, Unity 6000.3.30f1)
+- `CostumeBuilder.BuildFromCommandLine` exit 0, không lỗi biên dịch.
+- EditMode `LacViet.Art.Tests`: 19/19 PASS (`Docs/Evidence/T-042/editmode_art.xml`).
+- Ảnh Unity: `Docs/Evidence/T-042/unity_costumes_front.png`, `_back.png`, `_close.png`. 2 vòng sửa (lấy mẫu animation idle khi chụp ảnh).
+
+### Chưa làm / hạn chế
+- Prefab chưa thay nhân vật trong scene M1/M2 (việc của nhánh T-009/M2). Chưa build Android/Web với trang phục, chưa đo FPS.
+- Lỗi thẩm mỹ nhỏ: mép yếm hơi răng cưa, khăn nữ hơi thấp, vài tam giác lẻ ở cổ tay. Chưa có nón lá đội đầu và giáp vảy.
+
 ## Phiên 2026-12-11 (2) — M2 trên nhân vật có hoạt ảnh T-009 (T-027)
 
 - Gộp `feature/T-009-character-visuals` vào nhánh M2 (chỉ xung đột tài liệu). Người chơi và 3 bot dùng nhân vật Quaternius + `Fighter.controller` (combo kiếm A/B/C, đấm, đòn nặng, đỡ, phản đòn, trúng đòn, choáng, chết); vũ khí cầm tay phải; bỏ capsule và màu debug.
@@ -170,3 +226,17 @@ Lý do: chủ dự án xem ảnh bản M1 (capsule xanh, khối trơn) và nhậ
 - Viết 3 shader URP (`StylizedLit`, `StylizedWater`, `GradientSky`), công cụ Editor (import tự động, material, hậu kỳ High/Low, URP mobile, builder scene `ArtShowcase`), 12 EditMode test.
 - Bằng chứng: `Docs/Evidence/T-040/artgen_test.log` (ALL PASS 15/15, 0 tam giác suy biến; lần chạy đầu phát hiện tam giác suy biến ở đỉnh nón/mái và đã sửa), ảnh render thử WebGL `Docs/Evidence/T-040/*.png`.
 - **Chưa kiểm chứng**: biên dịch shader/C# trong Unity, EditMode test Unity, FPS. Lý do: máy dev chưa cài Unity, môi trường đám mây không có Unity. Việc này là T-041.
+
+## 2026-12-12 — T-084 Kiểm chứng Sinh Tử trong Unity (nhánh `claude/project-thread-crv9je`)
+- Unity 6000.3.30f1 trên máy dev: biên dịch không lỗi, `SurvivalSceneBuilder` tạo `LoRen_Hub` + `SinhTu_Arena`, 5 mãnh thú, `ProgressionConfig`, Build Settings.
+- EditMode lần 1: 135/136 (BUG-T082-01 collider thuồng luồng) → sửa → EditMode 136/136, PlayMode 53/53.
+- Bằng chứng: `Docs/Evidence/T-081/2026-12-12_sinhtu_editmode.xml`, `..._playmode.xml`, `..._scene_builder_tail.log`.
+- Chưa làm: chơi thử bằng tay (T-086), thay placeholder mãnh thú (T-085), đo FPS trên thiết bị.
+
+## 2026-12-13 — M3 Bản đồ Hạ Long kiểm chứng trong Unity (nhánh `claude/project-thread-q83xgm`, PR #8)
+- Unity 6000.3.30f1 trên PC: `M3SceneBuilder` dựng `Scenes/Maps/M3_HaLong.unity`, 0 lỗi biên dịch: 3160 object, 12 địa danh, 16 điểm xuất phát, biên 560 m.
+- EditMode 155/155, PlayMode 61/61 (`Docs/Evidence/T-065/editmode.xml`, `playmode.xml`).
+- [M3] terrain 100 chunk, 204 800 tam giác, dựng 847 ms trong Editor; 20 081 tia xuống trong biên, 0 lọt; bot di chuyển 5,4 / 4,1 / 3,9 m trong 8 s.
+- Vòng sửa 1: test ngân sách tam giác thiếu mục cho prop mới (Bridge_CauGo) → thêm ngân sách khớp `Tools/artgen/test_artgen.py` (fe60d79).
+- Ảnh: `Docs/Evidence/T-060/m3_*.png` (ảnh tổng quan 450 m bị sương phủ).
+- Chưa làm: build Web/Android với M3, đo FPS thiết bị thật (T-066), NavMesh bot (T-028).

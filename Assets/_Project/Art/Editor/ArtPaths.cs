@@ -17,6 +17,8 @@ namespace LacViet.Art.EditorTools
         public const string NatureMaterials = Materials + "Nature/";
         public const string PaletteMaterial = Materials + "LacViet_Palette.mat";
         public const string PaletteWindMaterial = Materials + "LacViet_Palette_Wind.mat";
+        /// <summary>Palette + wind tuned for knee-high plants (rice): reference height 1 m.</summary>
+        public const string PaletteWindLowMaterial = Materials + "LacViet_Palette_WindLow.mat";
         public const string GroundMaterial = Materials + "LacViet_Ground.mat";
         public const string SandMaterial = Materials + "LacViet_Sand.mat";
         public const string WaterMaterial = Materials + "LacViet_Water.mat";
@@ -31,6 +33,8 @@ namespace LacViet.Art.EditorTools
         public const string ShowcaseScene = "Assets/_Project/Scenes/Art/ArtShowcase.unity";
         public const string ShowcaseAnimator = "Assets/_Project/Art/Animation/Showcase_Idle.controller";
         public const string WaterMesh = "Assets/_Project/Art/Generated/WaterGrid_400m.asset";
+        /// <summary>Coarse 1.6 km water plane for the Hạ Long map (one draw call, 20 m cells).</summary>
+        public const string WaterMeshLarge = "Assets/_Project/Art/Generated/WaterGrid_1600m.asset";
 
         public const string LitShader = "LacViet/StylizedLit";
         public const string WaterShader = "LacViet/StylizedWater";

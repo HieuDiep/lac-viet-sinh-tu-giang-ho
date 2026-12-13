@@ -91,6 +91,16 @@ Gameplay  CombatCharacter, CombatInputGate, PlayerActionInput, adapter   -> tấ
 Thứ tự chạy mỗi frame (`DefaultExecutionOrder`): PlayerInputSource/PlayerActionInput -100 → BotController -90 → CombatCharacter -80 → QingGongController -50 → CharacterMotor 0 → WeaponHolder 5 → Fighter 10.
 Mọi component có `AutoTick` + `Tick(dt)` để test (và server sau này) tự bước mô phỏng.
 
+## 6c. M3: module bản đồ `LacViet.World` (ADR-012)
+```
+World/Logic   (C# thuần) MapPoint, ValueNoise, HaLongMapSettings, HaLongHeightField, TerrainChunkBuilder,
+              PaletteSwatch, HaLongLayout (địa danh, vật thể, spawn), LandmarkTracker
+World         HaLongMapConfig (SO), HaLongTerrain (sinh chunk + MeshCollider lúc load), LandmarkToast (UI tên địa danh)
+Gameplay      OutOfBoundsGuard (đưa nhân vật rơi/ra ngoài biên về spawn gần nhất)
+Editor/World  M3SceneBuilder → Scenes/Maps/M3_HaLong.unity (mở M2_Combat, thay sân M1 bằng đảo)
+```
+World không phụ thuộc module gameplay nào. Xem trước bản đồ không cần Unity: `Tools/MapPreview/run_map_preview.sh`.
+
 ## 7. Ngân sách hiệu năng ban đầu (giả thuyết, sẽ hiệu chỉnh sau khi đo thiết bị thật)
 | Hạng mục | Mục tiêu mobile tầm trung |
 |---|---|
@@ -128,3 +138,19 @@ Mọi component có `AutoTick` + `Tick(dt)` để test (và server sau này) t�
 - `CharacterMotor.Tick(dt)` và `ThirdPersonCamera.Tick(look, dt)` gọi được thủ công: test và (sau này) server chạy mô phỏng với bước cố định.
 - Widget cảm ứng nằm trong `LacViet.Input` (không phải `Scripts/UI`) để tránh phụ thuộc vòng Input ↔ UI; HUD ở M4 vẫn thuộc `LacViet.UI`.
 - Chưa có `LacViet.Core`: M1 chưa cần kiểu dùng chung; tạo khi M2 cần `IDamageable`/event bus.
+
+## 10. Sinh Tử: tiến trình một mạng và mãnh thú (ADR-013)
+```
+Progression  Config/ (ProgressionConfig, ProgressionPresets, dữ liệu Cost/Tier/Blueprint/Talent/LootTable)   -> Core, Combat
+             Logic/  (ProgressionService, SaveData, MatchLoot, LootRoller, IProfileStore, ILootSource) — C# thuần
+             Unity/  (PlayerPrefsProfileStore, ForgedWeaponFactory)
+Beasts       BeastBrain (thuần), BeastConfig, BeastPresets, BeastController, BeastVisual (placeholder)  -> Core, Input, Player, Combat, Progression
+Survival     SurvivalGame, MatchSession, LootPickup, LootDropper, ExtractionPoint, UI/ (UiKit, ForgeHubScreen, SurvivalHud)
+             -> Core, Input, Player, Combat, Weapons, AI, Progression, Beasts, UI, InputSystem
+Editor.Survival  SurvivalSceneBuilder (configs + LoRen_Hub + SinhTu_Arena)
+```
+- Mãnh thú đi qua đúng đường của người chơi/bot: `BeastController` cài `IInputSource` + `IActionInputSource`, `CombatCharacter` khóa di chuyển khi đánh, `Fighter` xử lý sát thương. Đội `BeastController.BeastTeam = 100` nên mãnh thú không đánh nhau.
+- `MatchSession` chạy sớm (-300) để áp công phu/binh khí trước `Start` của các component khác.
+- UI Sinh Tử dựng bằng code lúc chạy (không prefab), uGUI + Input System UI module, canvas tham chiếu 1920×1080, nằm trong `SafeArea`.
+- Lưu: `PlayerPrefs` khóa `lacviet.survival.save` (JSON `SaveData`). Mỗi thay đổi lưu ngay.
+

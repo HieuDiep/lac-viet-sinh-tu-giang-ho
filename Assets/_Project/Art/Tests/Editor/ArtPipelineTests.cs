@@ -27,11 +27,15 @@ namespace LacViet.Art.Tests
             Assert.IsFalse(ShaderUtil.ShaderHasError(s), $"{shaderName} has compile errors");
         }
 
-        // Budgets per Docs/ART_STYLE.md (in-house low-poly set).
-        private static readonly Dictionary<string, int> Budgets = new()
+        // Budgets per Docs/ART_STYLE.md (in-house low-poly set), mirrored from Tools/artgen/test_artgen.py.
+        // Ordered list: the first matching prefix wins, so specific names come before generic prefixes.
+        private static readonly List<KeyValuePair<string, int>> Budgets = new()
         {
-            { "Bamboo_", 12000 }, { "Karst_", 2000 }, { "House_", 3000 }, { "Pavilion_", 3000 },
-            { "Gate_", 3000 }, { "Prop_", 600 },
+            new("Bamboo_Clump_A_LOD1", 2500), new("Bamboo_Clump_B_LOD1", 2500), new("Bamboo_Clump_C_LOD1", 2500),
+            new("Karst_Arch", 4000), new("Pagoda_", 4000), new("Pier_", 1500), new("Bridge_", 1500),
+            new("Rice_", 600), new("Boat_", 1500),
+            new("Bamboo_", 12000), new("Karst_", 2000), new("House_", 3000), new("Pavilion_", 3000),
+            new("Gate_", 3000), new("Prop_", 600),
         };
 
         [Test]

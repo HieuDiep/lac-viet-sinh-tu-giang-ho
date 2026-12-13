@@ -1,0 +1,14 @@
+{
+    "name": "LacViet.Beasts",
+    "rootNamespace": "LacViet.Beasts",
+    "references": ["LacViet.Core", "LacViet.Input", "LacViet.Player", "LacViet.Combat", "LacViet.Progression"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

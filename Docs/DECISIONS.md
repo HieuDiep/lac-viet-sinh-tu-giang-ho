@@ -86,6 +86,29 @@ Lựa chọn khác: thêm trường vào `IInputSource` (đụng file M1 và m�
 Hệ quả: thêm 1 lớp nối nhỏ; logic chiến đấu và bot test được ngoài Unity.
 Người quyết: Claude theo ủy quyền toàn bộ của chủ dự án.
 
+### ADR-012: Bản đồ Hạ Long sinh bằng code, terrain low-poly tự dựng — ACCEPTED (2026-12-11)
+Bối cảnh: chủ dự án muốn "bản đồ rộng để đi khám phá" và "nhiều địa danh"; game chạy Android tầm trung và Web; phong cách flat-shaded (ADR-011).
+Quyết định:
+- Đảo ~1 km (vùng địa hình 1.28 km × 1.28 km, ô 4 m, 100 chunk × 2048 tam giác = 205k tam giác, chỉ chunk trong tầm nhìn được vẽ). Không dùng Unity Terrain (shading mượt, texture splat, nặng hơn cho Web; khó đạt flat-shaded).
+- Hàm độ cao C# thuần (`HaLongHeightField`) + bố trí xác định theo seed (`HaLongLayout`): test được ngoài Unity, dùng lại cho server/mini-map.
+- Terrain **sinh lúc load** (`HaLongTerrain`), không lưu mesh vào scene/asset: scene và bản Web nhỏ; đổi bản đồ chỉ cần sửa `Config/World/HaLongMap.asset`.
+- Nước là một mặt phẳng ở cao độ 0; suối và hồ là chỗ đất khoét dưới 0. Quanh đảo là vùng nước nông lội được (sâu 1.1 m) tới tường biên vô hình (bán kính 560 m); ngoài đó là vịnh sâu và núi đá vôi trang trí.
+- 12 địa danh (làng cổ, rừng tre, ruộng bậc thang, Đỉnh Bài Thơ, Hang Xuyên Thủy, chùa Liên Trì, làng chài Cửa Vạn, Bãi Ti Tốp, Hòn Gà Chọi, Hòn Trống Mái, Đồi Thông Gò Nam, Miếu Sơn Thần); tên hiện khi người chơi tới.
+Lựa chọn khác: Unity Terrain + splat map; mesh terrain lưu thành asset (tăng dung lượng repo/Web vài MB).
+Hệ quả: tải scene tốn thêm thời gian sinh terrain + cook collider (đo trên máy thật ở T-066); bơi chưa có (lội nước nông). Người quyết: Claude theo ủy quyền của chủ dự án.
+
+### ADR-013: Chế độ "Sinh Tử" một mạng + lò rèn + mãnh thú làm vòng chơi chính bản offline — ACCEPTED (2026-12-11)
+Bối cảnh: chủ dự án yêu cầu rèn vũ khí, nâng cấp, chơi một mạng "chết là về mo", thêm quái thú farm kinh nghiệm và hỏi cách giữ chân người chơi.
+Quyết định:
+- Vòng chơi sinh tồn + thoát hiểm (GAME_DESIGN §11): lò rèn giữa các trận, trận một mạng có thuyền thoát hiểm, chết là xóa cả đời; chỉ bí kíp rèn và kỷ lục còn lại (truyền thừa).
+- Module mới, không sửa code M1/M2: `LacViet.Progression` (logic thuần + config: `ProgressionService`, `ProgressionConfig`, lưu `PlayerPrefs` JSON), `LacViet.Beasts` (`BeastBrain` thuần, `BeastController` cài `IInputSource`/`IActionInputSource` như bot, `BeastConfig`), `LacViet.Survival` (glue trận, UI dựng bằng code). Scene `SinhTu_Arena` là bản sao M2 arena (bỏ `ArenaRespawner`), `M2_Combat.unity` giữ nguyên.
+- Tài năng và binh khí rèn áp vào người chơi bằng bản sao runtime của `CombatConfig`/`WeaponConfig`; combat không biết gì về lò rèn.
+- Trạng thái "đang trong trận" được lưu trước khi vào trận: thoát app giữa trận = tử trận (`abandonCountsAsDeath`).
+- Không pay-to-win, không bán mạng/hồi đồ (GAME_DESIGN §9, §11).
+Lựa chọn khác: giữ đồ trong kho khi chết (chỉ mất đồ mang theo) — nhẹ tay hơn nhưng trái yêu cầu "về mo"; có thể bật lại sau bằng số liệu giữ chân người chơi. Lưu bằng file JSON trong `persistentDataPath` — bỏ vì Web cần đồng bộ IndexedDB thủ công.
+Hệ quả: Build Settings mở đầu bằng `LoRen_Hub`. Lưu trên máy (offline); khi có server (M5) phải chuyển save lên server để chống sửa save. Hình mãnh thú tạm là placeholder.
+Người quyết: Claude theo ủy quyền toàn bộ của chủ dự án.
+
 ## Mẫu ADR
 ```
 ### ADR-xxx: <tiêu đề> — <trạng thái> (<ngày>)

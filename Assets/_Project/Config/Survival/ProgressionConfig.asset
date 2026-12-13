@@ -1,0 +1,251 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8067fba69ce258c4698505bf6381d551, type: 3}
+  m_Name: ProgressionConfig
+  m_EditorClassIdentifier: LacViet.Progression::LacViet.Progression.ProgressionConfig
+  materials:
+  - id: tre
+    displayName: Tre
+    description: "Tre \u0111\u1EB1ng ng\xE0, l\xE0m c\xE1n v\xE0 chu\xF4i."
+  - id: go_lim
+    displayName: "G\u1ED7 lim"
+    description: "G\u1ED7 lim r\u1EAFn, l\xE0m c\xE1n th\u01B0\u01A1ng, c\xF4n."
+  - id: dong
+    displayName: "\u0110\u1ED3ng"
+    description: "\u0110\u1ED3ng thau, ngh\u1EC1 \u0111\xFAc t\u1EEB th\u1EDDi tr\u1ED1ng
+      \u0111\u1ED3ng."
+  - id: sat
+    displayName: "S\u1EAFt"
+    description: "S\u1EAFt qu\u1EB7ng, r\xE8n \u0111\u01B0\u1EE3c \u1EDF l\xF2 c\u1EA5p
+      2."
+  - id: thep
+    displayName: "Th\xE9p"
+    description: "Th\xE9p t\xF4i nhi\u1EC1u l\u1EA7n, c\u1EE9ng v\xE0 b\xE9n."
+  - id: huyen_thiet
+    displayName: "Huy\u1EC1n thi\u1EBFt"
+    description: "Kim lo\u1EA1i \u0111en hi\u1EBFm, th\u01B0\u1EDDng ch\u1EC9 c\xF3
+      \u1EDF m\xE3nh th\xFA."
+  forgeLevels:
+  - title: "L\xF2 \u0111\u1EA5t"
+    upgradeCost:
+      silver: 0
+      materials: []
+  - title: "L\xF2 g\u1EA1ch"
+    upgradeCost:
+      silver: 120
+      materials:
+      - materialId: dong
+        amount: 6
+      - materialId: go_lim
+        amount: 4
+  - title: "L\xF2 b\u1EC5 \u0111\xF4i"
+    upgradeCost:
+      silver: 350
+      materials:
+      - materialId: sat
+        amount: 10
+      - materialId: go_lim
+        amount: 6
+  - title: "L\xF2 Huy\u1EC1n thi\u1EBFt"
+    upgradeCost:
+      silver: 900
+      materials:
+      - materialId: thep
+        amount: 10
+      - materialId: huyen_thiet
+        amount: 3
+  tiers:
+  - id: dong
+    displayName: "\u0110\u1ED3ng"
+    requiredForgeLevel: 1
+    damageMultiplier: 1.1
+    forgeCost:
+      silver: 20
+      materials:
+      - materialId: dong
+        amount: 4
+      - materialId: tre
+        amount: 2
+    refineMaterialId: dong
+  - id: sat
+    displayName: "S\u1EAFt"
+    requiredForgeLevel: 2
+    damageMultiplier: 1.25
+    forgeCost:
+      silver: 60
+      materials:
+      - materialId: sat
+        amount: 5
+      - materialId: go_lim
+        amount: 2
+    refineMaterialId: sat
+  - id: thep
+    displayName: "Th\xE9p"
+    requiredForgeLevel: 3
+    damageMultiplier: 1.45
+    forgeCost:
+      silver: 150
+      materials:
+      - materialId: thep
+        amount: 5
+      - materialId: sat
+        amount: 3
+      - materialId: go_lim
+        amount: 2
+    refineMaterialId: thep
+  - id: huyen_thiet
+    displayName: "Huy\u1EC1n thi\u1EBFt"
+    requiredForgeLevel: 4
+    damageMultiplier: 1.75
+    forgeCost:
+      silver: 400
+      materials:
+      - materialId: huyen_thiet
+        amount: 3
+      - materialId: thep
+        amount: 4
+      - materialId: go_lim
+        amount: 3
+    refineMaterialId: huyen_thiet
+  blueprints:
+  - id: kiem
+    displayName: "Ki\u1EBFm"
+    baseWeapon: {fileID: 11400000, guid: cfaed8a162e62ea418742231072112d5, type: 2}
+    costMultiplier: 1
+    knownFromStart: 1
+  - id: dao
+    displayName: "\u0110ao"
+    baseWeapon: {fileID: 11400000, guid: 7d7d7bd673e3e3047b5a379b1a285abb, type: 2}
+    costMultiplier: 1.1
+    knownFromStart: 0
+  - id: thuong
+    displayName: "Th\u01B0\u01A1ng"
+    baseWeapon: {fileID: 11400000, guid: 00facaaa6d23d9b4099efb7210f3d7b4, type: 2}
+    costMultiplier: 1.2
+    knownFromStart: 0
+  - id: con
+    displayName: "C\xF4n"
+    baseWeapon: {fileID: 11400000, guid: 2fe5dbaa35db7e64ea665ceff7bd020a, type: 2}
+    costMultiplier: 0.8
+    knownFromStart: 1
+  - id: song_dao
+    displayName: "Song \u0111ao"
+    baseWeapon: {fileID: 11400000, guid: a2a6f7d3fa56d274a9b35a4afe085429, type: 2}
+    costMultiplier: 1.5
+    knownFromStart: 0
+  - id: quat_sat
+    displayName: "Qu\u1EA1t s\u1EAFt"
+    baseWeapon: {fileID: 11400000, guid: 46841aeebef43d94584809722cef9852, type: 2}
+    costMultiplier: 1.3
+    knownFromStart: 0
+  armorySize: 6
+  loadoutSlots: 2
+  refineDamagePerLevel: 0.06
+  refineCapPerForgeLevel: 2
+  refineSilverBase: 30
+  refineMaterialBase: 2
+  maxLevel: 30
+  xpBase: 100
+  xpGrowth: 1.3
+  talentChoices: 3
+  talents:
+  - id: khi_huyet
+    displayName: "Kh\xED huy\u1EBFt +12"
+    stat: 0
+    amount: 12
+  - id: the_luc
+    displayName: "Th\u1EC3 l\u1EF1c +12"
+    stat: 1
+    amount: 12
+  - id: ho_the
+    displayName: "H\u1ED9 th\u1EC3 +10 gi\xE1p"
+    stat: 2
+    amount: 10
+  - id: luc_tay
+    displayName: "L\u1EF1c tay +5% s\xE1t th\u01B0\u01A1ng"
+    stat: 3
+    amount: 5
+  - id: dai_luc
+    displayName: "\u0110\u1EA1i l\u1EF1c +8% s\xE1t th\u01B0\u01A1ng"
+    stat: 3
+    amount: 8
+  - id: thiet_bo_sam
+    displayName: "Thi\u1EBFt b\u1ED1 sam +20 kh\xED huy\u1EBFt"
+    stat: 0
+    amount: 20
+  startingKit:
+    silver: 30
+    materials:
+    - materialId: dong
+      amount: 4
+    - materialId: tre
+      amount: 2
+  abandonCountsAsDeath: 1
+  silverPerBotKill: 25
+  xpPerBotKill: 60
+  extractSilver: 40
+  clearBonusSilver: 100
+  botLoot:
+    rolls: 2
+    silverMin: 10
+    silverMax: 30
+    entries:
+    - materialId: tre
+      min: 1
+      max: 3
+      weight: 25
+    - materialId: go_lim
+      min: 1
+      max: 2
+      weight: 20
+    - materialId: dong
+      min: 1
+      max: 3
+      weight: 25
+    - materialId: sat
+      min: 1
+      max: 2
+      weight: 18
+    - materialId: thep
+      min: 1
+      max: 1
+      weight: 10
+    - materialId: huyen_thiet
+      min: 1
+      max: 1
+      weight: 2
+    scrollChance: 0.05
+  cacheLoot:
+    rolls: 2
+    silverMin: 5
+    silverMax: 20
+    entries:
+    - materialId: tre
+      min: 1
+      max: 3
+      weight: 35
+    - materialId: go_lim
+      min: 1
+      max: 2
+      weight: 30
+    - materialId: dong
+      min: 1
+      max: 2
+      weight: 25
+    - materialId: sat
+      min: 1
+      max: 1
+      weight: 10
+    scrollChance: 0
+  extractionOpensAfter: 90
+  extractionHoldSeconds: 5
+  extractionRadius: 3

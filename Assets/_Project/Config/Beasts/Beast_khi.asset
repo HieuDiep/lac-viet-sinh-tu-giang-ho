@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9df2c15cdc9764646a7afd61a920af68, type: 3}
+  m_Name: Beast_khi
+  m_EditorClassIdentifier: LacViet.Beasts::LacViet.Beasts.BeastConfig
+  beastId: khi
+  displayName: "Kh\u1EC9"
+  temperament: 0
+  isBoss: 0
+  combat: {fileID: 11400000, guid: 34f30cdd10a300a41ad241916f04fc16, type: 2}
+  attack: {fileID: 11400000, guid: cf8272dbf0b1e8d40b0543f3c9552a7d, type: 2}
+  movement: {fileID: 11400000, guid: f5bfc01781276ee48835269ec8fec0e5, type: 2}
+  aggroRange: 9
+  loseRange: 16
+  territoryRadius: 7
+  leashRange: 18
+  perceptionInterval: 0.25
+  provokedMemory: 8
+  roamMoveScale: 0.7
+  roamPauseMax: 1.5
+  maxIdleSeconds: 3
+  roamTimeout: 8
+  stuckTime: 1
+  attackRangeFactor: 0.9
+  attackIntervalMin: 0.6
+  attackIntervalMax: 1.2
+  heavyChance: 0.05
+  fleeHealthFraction: 0.35
+  fleeDuration: 4
+  xpReward: 15
+  loot:
+    rolls: 1
+    silverMin: 2
+    silverMax: 8
+    entries:
+    - materialId: tre
+      min: 1
+      max: 2
+      weight: 60
+    - materialId: dong
+      min: 1
+      max: 1
+      weight: 40
+    scrollChance: 0
+  respawnSeconds: 30
+  shape: 0
+  bodyColor: {r: 0.45, g: 0.32, b: 0.2, a: 1}
+  accentColor: {r: 0.15, g: 0.12, b: 0.1, a: 1}
+  bodySize: {x: 0.8, y: 0.6, z: 0.4}
