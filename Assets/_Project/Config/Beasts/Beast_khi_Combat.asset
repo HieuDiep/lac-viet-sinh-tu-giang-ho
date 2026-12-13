@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afad165d8e24cab4ea2a7fa431586e40, type: 3}
+  m_Name: Beast_khi_Combat
+  m_EditorClassIdentifier: LacViet.Combat::LacViet.Combat.CombatConfig
+  maxHealth: 40
+  maxArmor: 0
+  startArmor: 0
+  armorAbsorbFraction: 0.5
+  maxStamina: 500
+  staminaRegenPerSecond: 200
+  staminaRegenDelay: 0.8
+  sprintStaminaPerSecond: 10
+  dodgeStaminaCost: 15
+  blockDamageReduction: 0.8
+  heavyBlockDamageReduction: 0.4
+  blockStaminaPerDamage: 1.2
+  blockArcDegrees: 140
+  blockStunSeconds: 0.12
+  blockMoveMultiplier: 0.4
+  blockTurnSpeed: 540
+  guardBreakStunSeconds: 1
+  parryWindow: 0.18
+  parryCooldown: 0.6
+  parryStunSeconds: 1.2
+  heavyCanBeParried: 1
+  inputBufferTime: 0.2
+  comboContinueWindow: 0.35
+  heavyHoldTime: 0.35
+  attackHeight: 1.1
+  maxHeightDifference: 1.2
+  maxTargetRadius: 0.6
+  softLockRange: 3.5
+  softLockArcDegrees: 120
+  hurtboxMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  weaponSlots: 2
+  pickupRadius: 2
+  droppedWeaponPickupDelay: 1

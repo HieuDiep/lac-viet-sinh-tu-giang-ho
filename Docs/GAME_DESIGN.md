@@ -64,5 +64,52 @@ Bản đồ đầu tiên **"Vịnh Hạ Long"** (~1 km × 1 km ban đầu, mở 
 ## 9. Meta (M6)
 Sảnh chờ, bạn bè, rank, skin, Battle Pass. Chỉ triển khai cosmetic, không pay-to-win. Mọi dịch vụ backend có phí cần phê duyệt.
 
+## 11. Chế độ "Sinh Tử" — một mạng, lò rèn, mãnh thú (T-080, ADR-013)
+Chủ dự án muốn: rèn vũ khí, nâng cấp, chơi một mạng, "chết cái về mo luôn"; thêm quái thú để farm kinh nghiệm. Đây là thiết kế riêng của dự án theo thể loại sinh tồn một mạng + thoát hiểm (extraction), không lấy tên, hình ảnh hay nội dung của game nào.
+
+**Vòng chơi**
+1. **Lò rèn làng** (màn `LoRen_Hub`, mở đầu game): dùng bạc + nguyên liệu để nâng cấp lò, rèn binh khí, tinh luyện, chọn hành trang (2 món), chọn công phu khi lên cấp.
+2. **Vào trận** (`SinhTu_Arena`): mang hành trang vào. Ngay khi vào, đời này được đánh dấu "đang trong trận" và lưu lại.
+3. Trong trận: săn **mãnh thú** để lấy kinh nghiệm + nguyên liệu, đánh **hiệp khách** (bot) để lấy bạc + nguyên liệu, mở **chum** tiếp tế. Nhặt đồ bằng cách đi qua (không thêm nút trên mobile).
+4. **Thuyền thoát hiểm** cập bến sau `extractionOpensAfter` giây (mặc định 90 s), hoặc ngay lập tức khi hạ hết hiệp khách (Toàn thắng, thưởng thêm). Đứng trong bến đủ `extractionHoldSeconds` để thoát.
+5. **Thoát hiểm**: mọi thứ mang theo được cất vào đời này; kinh nghiệm cộng vào cấp; bí kíp nhặt được thành công thức rèn mới. Binh khí mang vào mà làm rơi trong trận thì mất.
+6. **Tử trận**: cả đời bị xóa ngay lập tức: bạc, nguyên liệu, binh khí, cấp lò, cấp độ, công phu. Bắt đầu **đời mới** với bộ khởi đầu (30 bạc, 4 Đồng, 2 Tre — vừa đủ rèn một thanh Kiếm Đồng). Thoát game giữa trận cũng tính là tử trận (tắt được trong config cho bản thử).
+
+**Truyền thừa (thứ duy nhất còn sau khi chết):** bí kíp rèn đã học (Kiếm, Côn biết từ đầu; Đao, Thương, Song đao, Quạt sắt phải tìm), kỷ lục (số đời, số lần tử trận, chuỗi thoát hiểm dài nhất, cấp cao nhất). Không giữ vật phẩm hay chỉ số, để "một mạng" có ý nghĩa nhưng cái chết vẫn để lại tiến bộ.
+
+**Lò rèn và binh khí**
+| Cấp lò | Tên | Mở bậc | Giá lên cấp |
+|---|---|---|---|
+| 1 | Lò đất | Đồng (×1.10 sát thương) | — |
+| 2 | Lò gạch | Sắt (×1.25) | 120 bạc, 6 Đồng, 4 Gỗ lim |
+| 3 | Lò bễ đôi | Thép (×1.45) | 350 bạc, 10 Sắt, 6 Gỗ lim |
+| 4 | Lò Huyền thiết | Huyền thiết (×1.75) | 900 bạc, 10 Thép, 3 Huyền thiết |
+- Nguyên liệu: Tre, Gỗ lim, Đồng, Sắt, Thép, Huyền thiết. Giá rèn = giá bậc × hệ số binh khí (Côn 0.8 … Song đao 1.5).
+- Tinh luyện +1…+(2 × cấp lò), mỗi cấp +6% sát thương; giá tăng theo cấp, dùng kim loại của bậc.
+- Kho tối đa 6 món; nung chảy trả lại một nửa nguyên liệu.
+
+**Cấp độ và tu luyện:** kinh nghiệm từ mãnh thú (khi người chơi ra đòn kết liễu) và hiệp khách; cần 100 × 1.3^(cấp−1). Mỗi cấp được chọn 1 trong 3 công phu ngẫu nhiên (Khí huyết, Thể lực, Hộ thể giáp, Lực tay % sát thương). Ba lựa chọn được lưu lại nên không "quay lại" được bằng cách mở lại game.
+
+**Mãnh thú** (AI riêng `BeastBrain`: lãnh thổ quanh hang, không đứng yên quá `maxIdleSeconds`, bỏ đuổi khi bị kéo quá xa hang, hồi sinh tại hang để farm):
+| Mãnh thú | Tính khí | Máu | XP | Rơi |
+|---|---|---|---|---|
+| Khỉ | Hung dữ, nhanh, yếu | 40 | 15 | Tre, Đồng |
+| Hươu sao | Nhút nhát: bỏ chạy, phải dồn góc | 50 | 20 | Tre, Gỗ lim |
+| Trâu rừng | Giữ lãnh thổ: chỉ húc khi bị đánh hoặc đến gần hang | 180 | 35 | Gỗ lim, Tre, Sắt |
+| Hổ | Hung dữ, thấy là vồ | 120 | 45 | Sắt, Thép, Đồng, ít Huyền thiết, 6% bí kíp |
+| **Thuồng luồng** (trùm) | Giữ hang, không bao giờ chạy, có giáp | 500 | 200 | Huyền thiết, Thép, 60% bí kíp |
+Thông số ở `Config/Beasts/Beast_*.asset`; hình hiện là PLACEHOLDER (U-020), thay bằng mô hình mãnh thú tự dựng của T-046 (`BeastRig`).
+
+**Vì sao người chơi quay lại (trả lời câu hỏi "làm sao để nghiện")** — dùng động lực lành mạnh, không dùng thủ thuật trả tiền:
+1. *Được ăn cả, ngã về không*: mỗi trận có cái để mất, nên mỗi lần thoát hiểm là một chiến thắng thật.
+2. *Phần thưởng biến thiên*: bảng rơi có trọng số, bí kíp hiếm từ hổ/thuồng luồng.
+3. *Mục tiêu ngắn nối tiếp*: luôn có món kế tiếp để rèn, cấp lò kế tiếp, một cấp nữa.
+4. *Quyết định rủi ro*: lên thuyền ngay hay ở lại đánh trùm lấy Huyền thiết.
+5. *Cái chết vẫn để lại tiến bộ*: bí kíp truyền thừa + kỷ lục để phá.
+6. *Trận ngắn*: thuyền 90 s, một trận 3–8 phút hợp mobile.
+Không làm: hộp quà trả tiền, mua mạng, mua lại đồ đã mất, thông báo dụ dỗ. Kiếm tiền (M6) chỉ cosmetic.
+
+**Quan hệ với Battle Royale:** chế độ Sinh Tử là vòng chơi chính của bản offline (ADR-010). Khi có bản đồ Hạ Long (M3) và vòng chướng khí (M4), trận Sinh Tử chuyển sang bản đồ lớn với 15 bot, mãnh thú theo vùng (vùng nguy hiểm rơi đồ hiếm hơn), thuyền thoát hiểm tại các bến; người cuối cùng còn sống cũng thoát hiểm.
+
 ## 10. Ngoài phạm vi hiện tại
 Súng, xe cộ, chế độ đội (squad) trước M5, voice chat.

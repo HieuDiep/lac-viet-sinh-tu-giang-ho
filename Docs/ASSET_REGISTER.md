@@ -51,6 +51,9 @@ Quy tắc:
 | S-006 | Shader StylizedLit, StylizedWater, GradientSky | Shader HLSL URP | Viết tay | LẠC VIỆT studio | Độc quyền dự án | 0 đ | `Assets/_Project/Art/Shaders/` | IN_USE | Chưa biên dịch trong Unity (T-041) |
 | S-008 | Trang phục Việt: áo giao lĩnh, áo tứ thân + yếm, váy/vạt áo, thắt lưng, khăn đóng, khăn mỏ quạ | Mesh skinned sinh bằng code trên thân A-003 | `Assets/_Project/Art/Editor/Costumes/CostumeMeshGenerator.cs` | LẠC VIỆT studio | Độc quyền dự án | 0 đ | `Assets/_Project/Art/Characters/Costumes/`, prefab `Assets/_Project/Prefabs/Characters/` | IN_USE | Tóc búi dùng `Hair_Buns` của A-003 (CC0). Màu lấy từ palette S-001 |
 | S-007 | Khối nền cỏ/cát trong ArtShowcase | Khối hộp | Unity primitive | — | — | 0 đ | `Assets/_Project/Scenes/Art/ArtShowcase.unity` (tạo bằng builder) | PLACEHOLDER | Thay bằng Terrain Hạ Long (M3) |
+| U-020 | Thân mãnh thú ghép khối (`PH_BeastBody`, `BeastVisual`) | Khối primitive + chuyển động thủ tục | Unity primitive | — | — | 0 đ | `Scenes/Survival/SinhTu_Arena.unity` (builder) | PLACEHOLDER | Thay bằng mô hình T-046 (T-085) |
+| U-021 | Túi đồ rơi (`PH_LootPouch`) | Khối hộp | Unity primitive | — | — | 0 đ | Sinh lúc chạy (`LootPickup.Spawn`) | PLACEHOLDER | Thay bằng túi vải/tay nải |
+| U-022 | Cột sáng bến thoát hiểm (`PH_EscapeBeacon`) | Trụ trong suốt | Unity primitive | — | — | 0 đ | `SinhTu_Arena.unity` | PLACEHOLDER | Thay bằng thuyền + cột khói/đèn lồng |
 
 ## Đã xem xét, chưa đưa vào repo
 | ID | Tên | Nguồn | Giấy phép | Chi phí | Trạng thái | Lý do |

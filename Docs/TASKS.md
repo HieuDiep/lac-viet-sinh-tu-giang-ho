@@ -51,3 +51,16 @@ Cột Vòng sửa: số vòng FIX đã dùng / tối đa 5.
 | T-042 | Trang phục Việt cho thân Quaternius: võ sĩ áo giao lĩnh + khăn đóng, nữ hiệp áo tứ thân + yếm + khăn mỏ quạ, búi tóc (nhánh `feature/T-042-vietnamese-costumes`) | character | IN_REVIEW | 2/5 | Prefab `Assets/_Project/Prefabs/Characters/VN_Male_VoSi.prefab`, `VN_Female_NuHiep.prefab`; trang phục ≤ 15k tam giác, 1 material palette; EditMode `CostumeTests` PASS; ảnh `Docs/Evidence/T-042/`. Còn sau: nón lá đội đầu, giáp vảy |
 | T-043 | LOD cho tre (LOD1 ~3k tam giác, billboard xa) và núi đá vôi (LOD1) | world | TODO | 0/5 | Draw call/tam giác ArtShowcase giảm, đo bằng Frame Debugger |
 | T-044 | Animator nhân vật dùng clip UAL (Idle/Walk/Jog/Sprint/Jump/Roll) nối với CharacterMotor M1 | character | IN_REVIEW | 1/5 | Làm chung với T-009: `PlayerAnimatorBridge`, `Animations/Player.controller`, test TC-M1-ANIM-01..03 PASS |
+
+## Sinh Tử: một mạng, lò rèn, mãnh thú (nhánh `claude/project-thread-crv9je`, ADR-013)
+| ID | Nhiệm vụ | Owner | Trạng thái | Vòng sửa | Tiêu chí chấp nhận / Bằng chứng |
+|---|---|---|---|---|---|
+| T-080 | Thiết kế vòng chơi Sinh Tử (GAME_DESIGN §11, ADR-013) | director | DONE | 0/5 | Tài liệu trong commit |
+| T-081 | `LacViet.Progression`: lò rèn 4 cấp, 4 bậc kim loại, 6 bí kíp, tinh luyện, kho/hành trang, cấp + công phu, thoát hiểm cất đồ, tử trận xóa đời, thoát app = tử trận, lưu PlayerPrefs | gameplay | DONE | 0/5 | 21 test `ProgressionServiceTests` + 10 `LootAndConfigTests`; Unity 6000.3.30f1: EditMode 136/136, PlayMode 53/53 (`Docs/Evidence/T-081/2026-12-12_sinhtu_*.xml`) |
+| T-082 | `LacViet.Beasts`: `BeastBrain` (hung dữ/giữ lãnh thổ/nhút nhát, xích hang, bỏ chạy, không đứng yên), `BeastController`, 5 mãnh thú (khỉ, hươu sao, trâu rừng, hổ, thuồng luồng), hồi sinh tại hang | bot | DONE | 1/5 | 9 test `BeastBrainTests` + PlayMode TC-SURV-25..27; Unity 6000.3.30f1: EditMode 136/136, PlayMode 53/53 (`Docs/Evidence/T-081/2026-12-12_sinhtu_*.xml`); sửa BUG collider thuồng luồng |
+| T-083 | `LacViet.Survival`: `MatchSession`, rơi đồ/chum/nhặt tự động, `ExtractionPoint`, HUD trận + màn Tử trận/Thoát hiểm, màn Lò rèn (5 tab, nút thật ≥ 88 px) | gameplay + mobile-ui | DONE | 0/5 | PlayMode `SurvivalPlayModeTests` TC-SURV-20..24; Unity 6000.3.30f1: EditMode 136/136, PlayMode 53/53 (`Docs/Evidence/T-081/2026-12-12_sinhtu_*.xml`) |
+| T-084 | `SurvivalSceneBuilder`: config assets, scene `LoRen_Hub` + `SinhTu_Arena`, Build Settings | gameplay | DONE | 0/5 | Builder batchmode exit 0, 0 lỗi Console (`Docs/Evidence/T-081/2026-12-12_sinhtu_scene_builder_tail.log`); M1/M2 scene không đổi |
+| T-085 | Thay placeholder mãnh thú bằng mô hình T-046 (`BeastRig`, nhánh `feature/T-045-armor-hats-beasts`) | character | TODO | 0/5 | Không còn `PH_BeastBody` trong scene |
+| T-086 | Chơi thử Sinh Tử 10 phút trên PC + Android: rèn → vào trận → thoát/tử trận → lò rèn | qa | TODO | 0/5 | 0 lỗi Console; ghi cảm nhận cân bằng |
+| T-087 | Đưa Sinh Tử lên bản đồ Hạ Long (M3) + 15 bot + chướng khí (M4): mãnh thú theo vùng, nhiều bến thuyền | gameplay + world | TODO | 0/5 | Sau khi M3/M4 merge |
+
