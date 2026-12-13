@@ -287,6 +287,8 @@ namespace LacViet.Art.EditorTools
 
             r.Ellipsoid(hips, new Vector3(0f, 0f, -0.05f), new Vector3(0.42f, 0.44f, 0.62f), p => p.y > 0.25f ? "charcoal" : "hide_grey", 7, 12);
             r.Ellipsoid(chest, Vector3.zero, new Vector3(0.48f, 0.52f, 0.62f), p => p.y > 0.3f ? "charcoal" : "hide_grey", 7, 12);
+            // barrel between rump and chest so the body reads as one trunk, not two balls with a waist
+            r.Ellipsoid(hips, new Vector3(0f, 0.02f, 0.5f), new Vector3(0.45f, 0.47f, 0.48f), p => p.y > 0.28f ? "charcoal" : "hide_grey", 6, 10);
             r.Ellipsoid(chest, new Vector3(0f, 0.32f, -0.05f), new Vector3(0.3f, 0.2f, 0.4f), "charcoal", 4, 8); // shoulder hump
             r.Ellipsoid(chest, new Vector3(0f, 0f, 0.42f), new Vector3(0.28f, 0.32f, 0.3f), "hide_grey", 5, 10);
 
@@ -432,19 +434,21 @@ namespace LacViet.Art.EditorTools
             cam.fieldOfView = 35f;
 
             // small beasts in a row, side-on (facing +X), walking
-            float[] xs = { -3.6f, -1.1f, 1.0f, 2.8f };
+            // tiger, buffalo, monkey in a row; the snake slithers side-on just behind the monkey.
+            // The camera sits far enough back that the tiger's tail and the snake's head stay in frame.
+            float[] xs = { -3.0f, -0.2f, 2.0f, 4.3f };
             var placed = new List<BeastRig>();
             for (int i = 0; i < 4; i++)
             {
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath(Beasts[i].id));
                 if (prefab == null) continue;
                 var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
-                go.transform.SetPositionAndRotation(new Vector3(xs[i], 0f, i == 3 ? 0.8f : 0f), Quaternion.Euler(0f, i == 3 ? 60f : 90f, 0f));
+                go.transform.SetPositionAndRotation(new Vector3(xs[i], 0f, i == 3 ? 1.1f : 0f), Quaternion.Euler(0f, 90f, 0f));
                 placed.Add(go.GetComponent<BeastRig>());
             }
             Pose(placed, 2.5f);
-            cam.transform.position = new Vector3(0f, 1.6f, -7.2f);
-            cam.transform.LookAt(new Vector3(0f, 0.6f, 0f));
+            cam.transform.position = new Vector3(0.4f, 1.9f, -9.2f);
+            cam.transform.LookAt(new Vector3(0.4f, 0.6f, 0f));
             Save(cam, EvidenceFolder + "unity_beasts_walk.png");
 
             foreach (BeastRig b in placed) { b.Revive(); b.Attack(); b.SpeedOverride = 0f; for (int k = 0; k < 12; k++) b.Tick(1f / 60f); }
@@ -455,10 +459,11 @@ namespace LacViet.Art.EditorTools
             if (bossPrefab != null)
             {
                 var boss = (GameObject)PrefabUtility.InstantiatePrefab(bossPrefab);
-                boss.transform.SetPositionAndRotation(new Vector3(-2f, 0f, 4f), Quaternion.Euler(0f, 150f, 0f));
+                // three-quarter side view: head toward the right of frame, the 18 m body trailing left behind it
+                boss.transform.SetPositionAndRotation(new Vector3(7f, 0f, 0f), Quaternion.Euler(0f, 70f, 0f));
                 Pose(new List<BeastRig> { boss.GetComponent<BeastRig>() }, 3f);
-                cam.transform.position = new Vector3(6f, 5f, -12f);
-                cam.transform.LookAt(new Vector3(-1f, 1f, 6f));
+                cam.transform.position = new Vector3(0f, 6.5f, -20f);
+                cam.transform.LookAt(new Vector3(-0.5f, 0.8f, -1.5f));
                 Save(cam, EvidenceFolder + "unity_boss_thuongluong.png");
             }
         }

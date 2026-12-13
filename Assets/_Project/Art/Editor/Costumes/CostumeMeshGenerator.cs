@@ -443,19 +443,41 @@ namespace LacViet.Art.EditorTools
                 foreach (bool back in new[] { false, true })
                     for (float x = -half + shift; x + plateW <= half + 1e-4f; x += plateW)
                     {
-                        // top edge lies on the body, bottom edge lifts out so each row overlaps the next
-                        SurfacePoint a = OnSurface(new Vector2(x, h), 0.034f + row * 0.0004f, back);
-                        SurfacePoint b = OnSurface(new Vector2(x + plateW, h), 0.034f + row * 0.0004f, back);
-                        SurfacePoint c = OnSurface(new Vector2(x + plateW, h - plateH), 0.046f + row * 0.0004f, back);
-                        SurfacePoint d = OnSurface(new Vector2(x, h - plateH), 0.046f + row * 0.0004f, back);
-                        if (!(a.Ok && b.Ok && c.Ok && d.Ok)) continue;
+                        // top edge lies on the body, bottom edge lifts out so each row overlaps the next.
+                        // Each plate is a small grid sampled on the body so it follows the chest curve
+                        // instead of a flat quad whose middle sinks under the cuirass.
+                        const int G = 2;
+                        var grid = new SurfacePoint[G + 1, G + 1];
+                        bool ok = true;
+                        for (int gy = 0; gy <= G && ok; gy++)
+                            for (int gx = 0; gx <= G && ok; gx++)
+                            {
+                                float u = (float)gx / G, v = (float)gy / G;
+                                float off = Mathf.Lerp(0.038f, 0.05f, v) + row * 0.0006f;
+                                grid[gy, gx] = OnSurface(new Vector2(x + plateW * u, h - plateH * v), off, back);
+                                ok = grid[gy, gx].Ok;
+                            }
+                        if (!ok) continue;
+                        // A plate is rigid: weight it all to the spine bone under its centre. Taking each corner's
+                        // weights from the nearest body vertex put shoulder-side corners on the clavicle/upper arm,
+                        // which tore the plates apart once the arms left the bind pose.
+                        int ci = Surface(x + plateW * 0.5f, h - plateH * 0.5f, back, out _);
+                        string plateBone = ci >= 0 && dom[ci].StartsWith("spine_") ? dom[ci] : "spine_03";
+                        BoneWeight pw = Rigid(plateBone);
                         Vector3 o = back ? -fwd : fwd;
-                        Tri(a.P, d.P, c.P, o, col, a.W, d.W, c.W);
-                        Tri(a.P, c.P, b.P, o, col, a.W, c.W, b.W);
-                        n += 2;
+                        for (int gy = 0; gy < G; gy++)
+                            for (int gx = 0; gx < G; gx++)
+                            {
+                                SurfacePoint a = grid[gy, gx], b = grid[gy, gx + 1], c = grid[gy + 1, gx + 1], d = grid[gy + 1, gx];
+                                Tri(a.P, d.P, c.P, o, col, pw, pw, pw);
+                                Tri(a.P, c.P, b.P, o, col, pw, pw, pw);
+                                n += 2;
+                            }
                     }
             }
-            // shoulder guards: three flared bands down each upper arm, rigid to the upper arm
+            // shoulder guards: three bands down each upper arm, rigid to the upper arm. They cover only the
+            // top of the arm (about ±100° from the top) and sit close to it, so they read as pauldrons, not wings.
+            const float guardArc = 100f * Mathf.Deg2Rad;
             foreach (string side in new[] { "l", "r" })
             {
                 string bone = "upperarm_" + side;
@@ -465,8 +487,8 @@ namespace LacViet.Art.EditorTools
                 {
                     float xa = sgn * (x0 + (0.01f + band * 0.045f) * k), xb = sgn * (x0 + (0.065f + band * 0.045f) * k);
                     if (!ArmSection(bone, xa, out float cy, out float cf, out float rad)) continue;
-                    float ra = rad + (0.035f + band * 0.004f) * k, rb = rad + (0.05f + band * 0.004f) * k;
-                    n += Ring(bone, xa, xb, cy, cf, ra, rb, band == 2 ? spec.armorTrim : spec.armorColor, 12, 0.15f, Mathf.PI - 0.15f);
+                    float ra = rad + (0.018f + band * 0.003f) * k, rb = rad + (0.026f + band * 0.003f) * k;
+                    n += Ring(bone, xa, xb, cy, cf, ra, rb, band == 2 ? spec.armorTrim : spec.armorColor, 8, 0f, guardArc);
                 }
             }
             Count("Armor", n);

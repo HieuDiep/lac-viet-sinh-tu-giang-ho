@@ -192,13 +192,23 @@ namespace LacViet.Art
             float wavePhase = phase + time * idleRate * (1f - gait);
             float amp = waveAmplitude * (0.35f + 0.65f * gait);
             float k = 2f * Mathf.PI / Mathf.Max(1f, waveLength);
+            // Rear up and strike. The head is the root of the chain, so tilting it alone would swing the whole body
+            // down into the ground. Instead lift the head about one segment, tip the nose up, and let the first two
+            // segments slope back down to the ground before the rest of the body lies flat again.
+            float segLen = spine.Length > 2 && spine[2] ? spine[2].localPosition.magnitude : 0.2f;
+            float rise = 0.9f * segLen * attack;
+            float noseUp = 18f * attack;
+            float slope = Mathf.Asin(Mathf.Clamp01(rise / Mathf.Max(1e-3f, 2f * segLen))) * Mathf.Rad2Deg;
+            if (body) body.localPosition = bodyRestPos + Vector3.up * rise;
             for (int i = 0; i < spine.Length; i++)
             {
                 if (!spine[i]) continue;
                 float taper = i == 0 ? 0.3f : 1f;                     // the head segment stays steady
                 float yaw = amp * taper * Mathf.Sin(wavePhase - i * k);
                 float pitch = humpAmplitude * Mathf.Sin(wavePhase * 0.5f - i * k * 0.6f);
-                if (i < 4) pitch -= 22f * attack * (4 - i) / 4f;      // rear up and strike
+                if (i == 0) pitch -= noseUp;                          // nose up
+                else if (i == 1) pitch += noseUp - slope;             // undo the nose tilt, then slope down to the ground
+                else if (i == 3) pitch += slope;                      // lie flat again after two sloping segments
                 spine[i].localRotation = spineRest[i] * Quaternion.Euler(pitch, yaw, 0f);
             }
             if (jaw) jaw.localRotation = jawRest * Quaternion.Euler(40f * attack, 0f, 0f);
