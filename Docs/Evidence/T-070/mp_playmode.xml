@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-13 07:25:54Z" end-time="2026-12-13 07:25:59Z" duration="5,6920442">
+  <test-suite type="TestSuite" id="1094" name="Lac Viet_ Sinh Tu Giang Ho" fullname="Lac Viet_ Sinh Tu Giang Ho" runstate="Runnable" testcasecount="64" result="Passed" start-time="2026-12-13 07:25:54Z" end-time="2026-12-13 07:25:59Z" duration="5.692044" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1038" name="LacViet.Tests.Network.PlayMode.dll" fullname="D:/Claude code/lacviet-mp/Library/ScriptAssemblies/LacViet.Tests.Network.PlayMode.dll" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-13 07:25:54Z" end-time="2026-12-13 07:25:59Z" duration="5.677581" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="12824" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1039" name="LacViet" fullname="LacViet" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-13 07:25:54Z" end-time="2026-12-13 07:25:59Z" duration="5.676674" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1040" name="Tests" fullname="LacViet.Tests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-13 07:25:54Z" end-time="2026-12-13 07:25:59Z" duration="5.676102" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1034" name="NetworkHostPlayModeTests" fullname="LacViet.Tests.NetworkHostPlayModeTests" classname="LacViet.Tests.NetworkHostPlayModeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-13 07:25:54Z" end-time="2026-12-13 07:25:59Z" duration="5.674360" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1035" name="ServerMovesCharacterFromNetworkInput" fullname="LacViet.Tests.NetworkHostPlayModeTests.ServerMovesCharacterFromNetworkInput" methodname="ServerMovesCharacterFromNetworkInput" classname="LacViet.Tests.NetworkHostPlayModeTests" runstate="Runnable" seed="1503570383" result="Passed" start-time="2026-12-13 07:25:54Z" end-time="2026-12-13 07:25:57Z" duration="3.504455" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1036" name="ServerResolvesHitAndReplicatesHealth" fullname="LacViet.Tests.NetworkHostPlayModeTests.ServerResolvesHitAndReplicatesHealth" methodname="ServerResolvesHitAndReplicatesHealth" classname="LacViet.Tests.NetworkHostPlayModeTests" runstate="Runnable" seed="1669194808" result="Passed" start-time="2026-12-13 07:25:57Z" end-time="2026-12-13 07:25:59Z" duration="1.822388" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1037" name="SwitchPressCyclesLoadoutWeapon" fullname="LacViet.Tests.NetworkHostPlayModeTests.SwitchPressCyclesLoadoutWeapon" methodname="SwitchPressCyclesLoadoutWeapon" classname="LacViet.Tests.NetworkHostPlayModeTests" runstate="Runnable" seed="1774489886" result="Passed" start-time="2026-12-13 07:25:59Z" end-time="2026-12-13 07:25:59Z" duration="0.328047" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/diepv/AppData/LocalLow/HieuDiep/Lac Viet_ Sinh Tu Giang Ho\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
