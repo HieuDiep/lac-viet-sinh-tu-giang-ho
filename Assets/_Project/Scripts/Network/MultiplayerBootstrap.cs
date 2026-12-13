@@ -275,24 +275,37 @@ namespace LacViet.Network
 
         // ------------------------------------------------------------------ server rules
 
+        // Spawn points handed out by approvals whose player object may not exist yet (clients that connect in the same
+        // frame would otherwise all get the same point: found in the LAN test, T-073).
+        private readonly System.Collections.Generic.List<(Vector3 pos, float until)> _reservedSpawns =
+            new System.Collections.Generic.List<(Vector3, float)>();
+        private int _approvals;
+
         private void ApproveConnection(NetworkManager.ConnectionApprovalRequest request, NetworkManager.ConnectionApprovalResponse response)
         {
+            float now = Time.realtimeSinceStartup;
+            _reservedSpawns.RemoveAll(r => r.until < now);
             int players = NetworkPlayer.All.Count;
             int max = config != null ? config.maxPlayers : 4;
-            bool ok = MatchRules.CanJoin(players, max);
+            // Approved-but-not-yet-spawned players count too (reservations also cover recently spawned ones).
+            bool ok = MatchRules.CanJoin(Mathf.Max(players, _reservedSpawns.Count), max);
             response.Approved = ok;
             response.CreatePlayerObject = ok;
             response.Reason = ok ? null : "Phòng đã đủ " + max + " người";
             if (!ok) { Log($"REJECT client={request.ClientNetworkId} (full)"); return; }
 
             Vector3[] spawns = config != null ? config.spawnPoints : null;
-            var occupied = new Vector3[players];
+            int reserved = _reservedSpawns.Count;
+            var occupied = new Vector3[players + reserved];
             for (int i = 0; i < players; i++) occupied[i] = NetworkPlayer.All[i].transform.position;
-            int index = MatchRules.PickSpawn(spawns, occupied, players, players);
+            for (int i = 0; i < reserved; i++) occupied[players + i] = _reservedSpawns[i].pos;
+            int index = MatchRules.PickSpawn(spawns, occupied, occupied.Length, _approvals++);
             if (index >= 0)
             {
                 response.Position = spawns[index];
                 response.Rotation = NetworkPlayer.FacingArenaCentre(spawns[index]);
+                _reservedSpawns.Add((spawns[index], now + 5f));
+                Log($"APPROVE client={request.ClientNetworkId} spawn={index}");
             }
         }
 
@@ -366,6 +379,7 @@ namespace LacViet.Network
             try
             {
                 _log = new StreamWriter(_args.LogPath, append: true, Encoding.UTF8) { AutoFlush = true };
+                NetworkPlayer.ServerTrace = Log;
             }
             catch (Exception e)
             {
@@ -375,6 +389,7 @@ namespace LacViet.Network
 
         private void CloseLog()
         {
+            if (NetworkPlayer.ServerTrace == (Action<string>)Log) NetworkPlayer.ServerTrace = null;
             _log?.Dispose();
             _log = null;
         }

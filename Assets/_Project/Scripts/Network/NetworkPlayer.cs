@@ -27,6 +27,12 @@ namespace LacViet.Network
         /// <summary>Raised on every peer when a player spawns or despawns (HUD refresh).</summary>
         public static event Action RosterChanged;
 
+        /// <summary>
+        /// Server-side combat trace (swings, hits, hit-query details) for test evidence. Null = off (no allocations);
+        /// MultiplayerBootstrap sets it when -mpLog is given.
+        /// </summary>
+        public static Action<string> ServerTrace;
+
         [SerializeField] private NetworkMatchConfig config;
         [SerializeField] private NetworkInputSource input;
         [SerializeField] private CharacterMotor motor;
@@ -99,6 +105,8 @@ namespace LacViet.Network
                 if (animator != null) animator.cullingMode = AnimatorCullingMode.AlwaysAnimate; // headless server has no camera
                 fighter.Died += OnServerDied;
                 fighter.HitLanded += OnServerHitLanded;
+                fighter.AttackStarted += OnServerAttackStarted;
+                fighter.AttackActiveBegan += OnServerAttackActive;
                 input.Clear();
                 EquipLoadoutSlot(0);
                 PushState();
@@ -129,6 +137,8 @@ namespace LacViet.Network
             {
                 fighter.Died -= OnServerDied;
                 fighter.HitLanded -= OnServerHitLanded;
+                fighter.AttackStarted -= OnServerAttackStarted;
+                fighter.AttackActiveBegan -= OnServerAttackActive;
             }
             if (IsOwner && IsLocalPlayer)
             {
@@ -223,9 +233,20 @@ namespace LacViet.Network
 
         private void OnServerHitLanded(IDamageable target, DamageResult result)
         {
-            if (result != DamageResult.Killed) return;
             var victim = (target as Component) != null ? ((Component)target).GetComponent<NetworkPlayer>() : null;
+            ServerTrace?.Invoke($"HIT P{OwnerClientId} -> {(victim != null ? "P" + victim.OwnerClientId : target.ToString())} {result}");
+            if (result != DamageResult.Killed) return;
             if (victim != null && victim != this) _kills.Value++;
+        }
+
+        private void OnServerAttackStarted(AttackData attack, int comboIndex, bool heavy)
+        {
+            ServerTrace?.Invoke($"SWING P{OwnerClientId} combo={comboIndex} heavy={heavy} stamina={fighter.Stamina.Current:F0}");
+        }
+
+        private void OnServerAttackActive()
+        {
+            if (ServerTrace != null) ServerTrace("ACTIVE P" + OwnerClientId + " " + fighter.DescribeHitQuery(fighter.CurrentAttack));
         }
 
         /// <summary>Server: revive at the spawn point farthest from living players.</summary>
