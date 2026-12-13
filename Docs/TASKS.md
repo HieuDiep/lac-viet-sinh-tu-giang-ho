@@ -48,7 +48,7 @@ Cột Vòng sửa: số vòng FIX đã dùng / tối đa 5.
 |---|---|---|---|---|---|
 | T-070 | Chọn stack mạng, ADR-070, module `LacViet.Network`: gói input, input server, `NetworkPlayer` server-authoritative, hồi sinh, điểm hạ/bị hạ | network | IN_TEST | 0/5 | EditMode TC-M5-01..08, PlayMode TC-M5-10..12 qua trong Unity |
 | T-071 | Scene `MP_Arena` + prefab `NetPlayer` dựng bằng `MPSceneBuilder`; menu (Tìm trận nhanh / Tạo phòng / Mã phòng / LAN) + HUD (máu, thể lực, vũ khí, mã phòng, ping, bảng điểm, Rời trận) | network + mobile-ui | IN_TEST | 0/5 | Không nút giả: nút internet ẩn khi chưa liên kết Unity Cloud, nút LAN ẩn trên Web |
-| T-072 | Liên kết dự án Unity Cloud (Relay + Lobby, gói miễn phí) | network | BLOCKED | 0/5 | Cần chủ dự án đăng nhập Unity một lần |
+| T-072 | Liên kết dự án Unity Cloud (Relay + Lobby, gói miễn phí) | network | IN_TEST | 0/5 | 2026-12-13: tạo project "LacViet" (org diepvanhieuuet, Project ID 6968984f-1402-4d3a-bf6e-09529790190e) trên cloud.unity.com, Relay không yêu cầu thanh toán; ghi vào ProjectSettings. Chờ test phòng internet |
 | T-073 | Kiểm thử 2 tiến trình thật: máy chủ riêng + 2 client tự đánh nhau (`-mpBot`), log làm bằng chứng | qa | TODO | 0/5 | Log có vị trí thay đổi, máu giảm, hạ/bị hạ khớp giữa 2 client |
 | T-074 | Trận thật qua internet: bản PC + bản Web (và Android) vào cùng phòng qua Relay | qa | TODO | 0/5 | Ảnh chụp 2 nhân vật, log RTT |
 | T-075 | Bản build MP: Windows (kiêm máy chủ riêng), Web, Android | optimization | TODO | 0/5 | Build thành công, kích thước ghi PROGRESS |
