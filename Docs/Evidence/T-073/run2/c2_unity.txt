@@ -1,0 +1,136 @@
+Mono path[0] = 'D:/Claude code/lacviet-mp/Builds/MP/Windows/LacViet-MP_Data/Managed'
+Mono config path = 'D:/Claude code/lacviet-mp/Builds/MP/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.3.30f1 (2fdaaa454674)
+[Subsystems] Discovering subsystems at path D:/Claude code/lacviet-mp/Builds/MP/Windows/LacViet-MP_Data/UnitySubsystems
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  4.697 seconds
+- Finished resetting the current domain, in  0.006 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Microsoft Media Foundation video decoding to texture disabled: graphics device is Null, only Direct3D 11 and Direct3D 12 (only on desktop) are supported for hardware-accelerated video decoding.
+UnloadTime: 0.960900 ms
+NetworkPrefab (NetPlayer) has a duplicate GlobalObjectIdHash source entry value of: 3022737304!
+[Netcode] Removing invalid prefabs from Network Prefab registration: {SourceHash: 0, TargetHash: 0}
+[MP] [07:54:49.880Z t=0.0] AUTOMATED mode=Client bot=True profile=
+NetworkPrefab (NetPlayer) has a duplicate GlobalObjectIdHash source entry value of: 3022737304!
+[Netcode] Removing invalid prefabs from Network Prefab registration: {SourceHash: 0, TargetHash: 0}
+[MP] Kết nối tới 127.0.0.1 (cổng 7777)
+[MP] [07:54:50.072Z t=0.2] DIRECT client ok=True port=7777
+[MP] [07:54:50.097Z t=0.2] STATE role=client me=0 rtt=0 players=0
+[MP] [07:54:50.661Z t=0.8] CONNECTED client=2 local=2
+[MP] [07:54:51.110Z t=1.2] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,-4.67 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.76
+[MP] [07:54:52.111Z t=2.2] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,1.83 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:54:53.111Z t=3.2] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,6.50 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:54:54.112Z t=4.2] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:54:55.112Z t=5.2] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:54:56.113Z t=6.2] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:54:57.114Z t=7.2] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:54:58.114Z t=8.2] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:54:59.114Z t=9.2] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:00.115Z t=10.2] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:01.115Z t=11.2] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:02.116Z t=12.2] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:03.117Z t=13.2] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:04.118Z t=14.2] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:05.119Z t=15.2] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:06.121Z t=16.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:07.154Z t=17.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:08.154Z t=18.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:09.156Z t=19.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:10.156Z t=20.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:11.157Z t=21.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:12.158Z t=22.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:13.158Z t=23.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:14.158Z t=24.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:15.159Z t=25.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:16.159Z t=26.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:17.159Z t=27.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:18.161Z t=28.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:19.162Z t=29.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:20.162Z t=30.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:21.163Z t=31.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:22.164Z t=32.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:23.164Z t=33.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:24.166Z t=34.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:25.168Z t=35.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:26.168Z t=36.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:27.169Z t=37.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:28.170Z t=38.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:29.171Z t=39.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:30.171Z t=40.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:31.172Z t=41.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:32.173Z t=42.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:33.174Z t=43.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:34.185Z t=44.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:35.185Z t=45.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:36.185Z t=46.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:37.188Z t=47.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:38.189Z t=48.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:39.190Z t=49.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:40.191Z t=50.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:41.192Z t=51.3] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:42.225Z t=52.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:43.227Z t=53.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:44.228Z t=54.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:45.228Z t=55.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:46.231Z t=56.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:47.232Z t=57.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:48.232Z t=58.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:49.233Z t=59.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:50.233Z t=60.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:51.233Z t=61.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:52.234Z t=62.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:53.235Z t=63.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:54.235Z t=64.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:55.236Z t=65.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:56.237Z t=66.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:57.238Z t=67.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:58.238Z t=68.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:55:59.239Z t=69.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:56:00.243Z t=70.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:56:01.244Z t=71.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:56:02.245Z t=72.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:56:03.246Z t=73.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:56:04.246Z t=74.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:56:05.247Z t=75.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:56:06.248Z t=76.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:56:07.250Z t=77.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:56:08.252Z t=78.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:56:09.252Z t=79.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:56:10.252Z t=80.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:56:11.253Z t=81.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:56:12.254Z t=82.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:56:13.255Z t=83.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:56:14.258Z t=84.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:56:15.258Z t=85.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:56:16.259Z t=86.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:56:17.259Z t=87.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:56:18.259Z t=88.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:56:19.261Z t=89.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:56:20.262Z t=90.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:56:21.262Z t=91.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:56:22.264Z t=92.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:56:23.264Z t=93.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:56:24.265Z t=94.4] STATE role=client me=2 rtt=247 players=2 | P1 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,7.51 | P2 hp=100 alive=1 k=0 d=0 w=0 pos=0.00,0.04,8.49
+[MP] [07:56:24.899Z t=95.0] QUIT after 95s
+[MP] Đã rời trận
+[MP] [07:56:24.925Z t=95.1] DISCONNECTED client=2 reason=[Disconnect Event][Client-2][TransportClientId-4294967296][TransportShutdown] NetworkConnectionManager was shutdown. The transport was shutdown.
+[MP] [Disconnect Event][Client-2][TransportClientId-4294967296][TransportShutdown] NetworkConnectionManager was shutdown. The transport was shutdown.
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
