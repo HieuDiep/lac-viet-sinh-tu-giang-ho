@@ -3,6 +3,7 @@
     "rootNamespace": "LacViet.EditorTools",
     "references": [
         "LacViet.World",
+        "LacViet.Minimap",
         "LacViet.Player",
         "LacViet.CameraSystem",
         "LacViet.Gameplay",

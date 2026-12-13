@@ -101,6 +101,17 @@ Editor/World  M3SceneBuilder → Scenes/Maps/M3_HaLong.unity (mở M2_Combat, th
 ```
 World không phụ thuộc module gameplay nào. Xem trước bản đồ không cần Unity: `Tools/MapPreview/run_map_preview.sh`.
 
+## 6d. Mini map + chỉ đường `LacViet.Minimap` (T-091..T-094, ADR-014)
+```
+World/Logic   MapFrame (tọa độ ảnh bản đồ), MinimapBaker (nướng ảnh từ height field), RouteGraph (mạng đường + Dijkstra),
+              RouteGuide (lộ trình đang theo, khoảng cách, waypoint kế), OpenGroundFinder, SinhTuSites (chỗ đặt đồ trận)
+World         HaLongTerrain ẩn chunk ngoài sương; MobileViewDistance (thu tầm nhìn trên điện thoại)
+Minimap       MinimapMarker (đăng ký tĩnh, ẩn khi chết/tắt), MinimapStyle (SO: màu, cỡ, bán kính lộ diện),
+              MinimapController (dựng UI lúc chạy: canvas 15 góc phải + bản đồ lớn canvas 40), MinimapSprites
+Editor/World  MinimapSceneTools (nướng PNG, tạo style, marker địa danh) — dùng bởi M3SceneBuilder và SurvivalSceneBuilder
+```
+Minimap phụ thuộc World, Core (IDamageable), Input (SafeArea); không phụ thuộc Survival/Combat. Gameplay gắn `MinimapMarker` lên đối tượng muốn hiện.
+
 ## 7. Ngân sách hiệu năng ban đầu (giả thuyết, sẽ hiệu chỉnh sau khi đo thiết bị thật)
 | Hạng mục | Mục tiêu mobile tầm trung |
 |---|---|

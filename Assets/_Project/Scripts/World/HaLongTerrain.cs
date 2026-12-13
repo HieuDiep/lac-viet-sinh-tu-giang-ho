@@ -17,14 +17,23 @@ namespace LacViet.World
         [SerializeField] private HaLongMapConfig config;
         [SerializeField] private Material material;
         [SerializeField] private bool buildColliders = true;
+        [Tooltip("T-094: hide chunk meshes farther than this from the camera (m); colliders stay. " +
+                 "< 0 = follow the fog end distance (+ one chunk), 0 = never hide.")]
+        [SerializeField] private float renderDistance = -1f;
+        [SerializeField] private float cullInterval = 0.25f;
 
         private readonly List<GameObject> _chunks = new List<GameObject>();
         private readonly List<Mesh> _meshes = new List<Mesh>();
+        private readonly List<MeshRenderer> _renderers = new List<MeshRenderer>();
+        private readonly List<Vector4> _rects = new List<Vector4>(); // minX, minZ, maxX, maxZ per chunk
+        private float _nextCull;
 
         public HaLongMapConfig Config => config;
         public int ChunkCount => _chunks.Count;
         public int TriangleCount { get; private set; }
         public float LastBuildMilliseconds { get; private set; }
+        public int VisibleChunkCount { get; private set; }
+        public float RenderDistance { get => renderDistance; set => renderDistance = value; }
 
         public void Setup(HaLongMapConfig mapConfig, Material terrainMaterial)
         {
@@ -66,11 +75,51 @@ namespace LacViet.World
                 // Colliders only when playing: cooking 100 chunks on every Editor recompile slows the Editor down.
                 if (buildColliders && !preview) go.AddComponent<MeshCollider>().sharedMesh = mesh;
                 _chunks.Add(go);
+                _renderers.Add(mr);
+                float size = builder.ChunkSize;
+                _rects.Add(new Vector4(data.OriginX, data.OriginZ, data.OriginX + size, data.OriginZ + size));
                 _meshes.Add(mesh);
                 tris += data.TriangleCount;
             }
             TriangleCount = tris;
+            VisibleChunkCount = _chunks.Count;
+            _nextCull = 0f;
             LastBuildMilliseconds = (float)sw.Elapsed.TotalMilliseconds;
+        }
+
+        private void Update()
+        {
+            if (!Application.isPlaying || _renderers.Count == 0 || Time.time < _nextCull) return;
+            _nextCull = Time.time + cullInterval;
+            Camera cam = Camera.main;
+            if (cam != null) Cull(cam.transform.position);
+        }
+
+        /// <summary>Distance at which chunks are hidden right now (0 = never).</summary>
+        public float EffectiveRenderDistance =>
+            renderDistance >= 0f ? renderDistance
+            : (RenderSettings.fog ? RenderSettings.fogEndDistance + (config != null ? config.settings.chunkCells * config.settings.cellSize : 128f) : 0f);
+
+        /// <summary>Shows chunks whose square is within the render distance of <paramref name="viewer"/> (x/z).</summary>
+        public void Cull(Vector3 viewer)
+        {
+            float max = EffectiveRenderDistance;
+            float max2 = max * max;
+            int visible = 0;
+            for (int i = 0; i < _renderers.Count; i++)
+            {
+                bool show = true;
+                if (max > 0f)
+                {
+                    Vector4 r = _rects[i];
+                    float dx = viewer.x < r.x ? r.x - viewer.x : (viewer.x > r.z ? viewer.x - r.z : 0f);
+                    float dz = viewer.z < r.y ? r.y - viewer.z : (viewer.z > r.w ? viewer.z - r.w : 0f);
+                    show = dx * dx + dz * dz <= max2;
+                }
+                if (_renderers[i] != null && _renderers[i].enabled != show) _renderers[i].enabled = show;
+                if (show) visible++;
+            }
+            VisibleChunkCount = visible;
         }
 
         private static Mesh ToMesh(TerrainChunkData d)
@@ -107,6 +156,8 @@ namespace LacViet.World
                 if (m != null) DestroyNow(m);
             _chunks.Clear();
             _meshes.Clear();
+            _renderers.Clear();
+            _rects.Clear();
             TriangleCount = 0;
         }
 

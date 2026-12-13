@@ -47,6 +47,8 @@ Trạng thái: Tuần tra/Tìm loot → Phát hiện địch → Tiếp cận �
 Bản đồ đầu tiên **"Vịnh Hạ Long"** (~1 km × 1 km ban đầu, mở rộng sau đo hiệu năng). Đã dựng ở M3 (ADR-012), 12 địa danh, tên hiện lên khi đi tới:
 - Làng Cổ Lạc Việt (đình, cây đa, giếng, 9 nhà ba gian có nội thất, cổng làng, lũy tre), Rừng Tre Trúc Lâm + Suối Tre (2 cầu gỗ), Ruộng Bậc Thang, Đỉnh Bài Thơ (chòi vọng cảnh, rừng thông), Hang Xuyên Thủy (vòm đá đi xuyên qua), Chùa Liên Trì (chùa một cột giữa hồ), Làng Chài Cửa Vạn (nhà bè, cầu tàu, thuyền), Bãi Ti Tốp, Hòn Gà Chọi, Hòn Trống Mái, Đồi Thông Gò Nam, Miếu Sơn Thần.
 - Quanh đảo là nước nông lội được tới tường biên; bơi và lướt nước bằng khinh công làm sau.
+- Từ 2026-12-13 (ADR-014) trận Sinh Tử chơi trên đảo này (0,61 km² đất khô, gấp ~96 lần sân thử 80 m).
+- **Mini map** góc trên phải (bắc lên trên, mũi tên = hướng camera): địa danh, bến thoát hiểm, chum; hiệp khách chỉ hiện trong 70 m, thú trong 90 m, boss luôn hiện. Chấm vàng là lộ trình theo đường đất tới đích; dưới mini map ghi "Bến thoát hiểm · 320 m" với mũi tên hướng đi so với camera. Chạm mini map (PC: phím M) mở bản đồ lớn; chạm tên địa danh để được chỉ đường tới đó, tới nơi thì tự quay về chỉ bến.
 Thiết kế ban đầu:
 - Núi đá vôi nhô lên từ mặt nước, hang động.
 - Mặt nước (bơi chậm, khinh công lướt).
@@ -72,7 +74,7 @@ Chủ dự án muốn: rèn vũ khí, nâng cấp, chơi một mạng, "chết c
 
 **Vòng chơi**
 1. **Lò rèn làng** (màn `LoRen_Hub`, mở đầu game): dùng bạc + nguyên liệu để nâng cấp lò, rèn binh khí, tinh luyện, chọn hành trang (2 món), chọn công phu khi lên cấp.
-2. **Vào trận** (`SinhTu_Arena`): mang hành trang vào. Ngay khi vào, đời này được đánh dấu "đang trong trận" và lưu lại.
+2. **Vào trận** (`SinhTu_Arena`, trên đảo Hạ Long: xuất phát ở cổng làng, bến thoát hiểm ở Bãi Ti Tốp): mang hành trang vào. Ngay khi vào, đời này được đánh dấu "đang trong trận" và lưu lại.
 3. Trong trận: săn **mãnh thú** để lấy kinh nghiệm + nguyên liệu, đánh **hiệp khách** (bot) để lấy bạc + nguyên liệu, mở **chum** tiếp tế. Nhặt đồ bằng cách đi qua (không thêm nút trên mobile).
 4. **Thuyền thoát hiểm** cập bến sau `extractionOpensAfter` giây (mặc định 90 s), hoặc ngay lập tức khi hạ hết hiệp khách (Toàn thắng, thưởng thêm). Đứng trong bến đủ `extractionHoldSeconds` để thoát.
 5. **Thoát hiểm**: mọi thứ mang theo được cất vào đời này; kinh nghiệm cộng vào cấp; bí kíp nhặt được thành công thức rèn mới. Binh khí mang vào mà làm rơi trong trận thì mất.

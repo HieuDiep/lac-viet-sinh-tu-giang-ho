@@ -97,6 +97,18 @@ Lựa chọn khác: giữ đồ trong kho khi chết (chỉ mất đồ mang the
 Hệ quả: Build Settings mở đầu bằng `LoRen_Hub`. Lưu trên máy (offline); khi có server (M5) phải chuyển save lên server để chống sửa save. Hình mãnh thú tạm là placeholder.
 Người quyết: Claude theo ủy quyền toàn bộ của chủ dự án.
 
+### ADR-014: Trận Sinh Tử chơi trên đảo Hạ Long ~1 km, không phóng to thêm; mini map + chỉ đường là module riêng — ACCEPTED (2026-12-13)
+Bối cảnh: chủ dự án chơi bản Web thấy "bản đồ quá hẹp, cho rộng gấp 20 lần", muốn mini map chỉ đường. Bản Web vào thẳng `SinhTu_Arena`, là bản sao sân thử 80 × 80 m (0,0064 km²); đảo Hạ Long M3 đã có trong build nhưng không có đường vào. Điện thoại của chủ dự án là iPhone (Safari WebGL, giới hạn bộ nhớ chặt).
+Quyết định:
+- `SinhTu_Arena` dựng từ scene `M3_HaLong`: đất khô trong biên 0,612 km², **gấp 96 lần** sân cũ (vượt yêu cầu 20 lần về diện tích). Không phóng to đảo thêm: gấp 20 lần theo chiều dài (1,6 km × 1,6 km, 400 lần diện tích) cần streaming terrain/đồ vật theo vùng, gấp ~4 lần tam giác và bộ nhớ, rủi ro văng tab trên iPhone; và với 6 đối thủ + 9 thú, bản đồ lớn hơn sẽ trống.
+- Mọi thứ của trận đặt theo địa danh (`SinhTuSites`), bến thoát hiểm ở Bãi Ti Tốp, xa cổng làng 476 m (đường đi 636 m).
+- Mini map là module `LacViet.Minimap` riêng (canvas riêng, `MinimapStyle` asset) để luồng giao diện HUD đổi kiểu mà không sửa code; ảnh bản đồ nướng sẵn thành PNG lúc dựng scene, điện thoại không tính gì.
+- Chỉ đường theo mạng đường đất + trung tâm địa danh (Dijkstra, đi tắt tính phí 1,6×), không dùng NavMesh (chưa có, T-028).
+- Điện thoại: ẩn chunk địa hình ngoài sương, thu tầm nhìn 70 %.
+Lựa chọn khác: phóng to đảo 1,6–2 km với streaming theo ô — để dành khi đo được FPS/bộ nhớ thật trên iPhone (T-066) và có đủ người chơi/bot (M4: 15 bot). Giữ sân nhỏ và chỉ thêm mini map — không đáp ứng yêu cầu.
+Hệ quả: scene `SinhTu_Arena` nặng như `M3_HaLong` (tải lâu hơn sân cũ, sinh terrain lúc load ~0,85 s trong Editor). Bot chưa có NavMesh nên vẫn đi thẳng quanh trại. Hiệp khách chỉ hiện trên mini map khi gần (70 m), thú 90 m, boss và chum luôn hiện.
+Người quyết: Claude theo ủy quyền toàn bộ của chủ dự án.
+
 ## Mẫu ADR
 ```
 ### ADR-xxx: <tiêu đề> — <trạng thái> (<ngày>)

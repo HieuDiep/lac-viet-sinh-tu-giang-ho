@@ -4,6 +4,11 @@
     "references": [
         "UnityEngine.TestRunner",
         "LacViet.World",
+        "LacViet.Minimap",
+        "LacViet.Survival",
+        "LacViet.Progression",
+        "LacViet.Combat",
+        "LacViet.AI",
         "LacViet.Player",
         "LacViet.Gameplay",
         "UnityEngine.UI"

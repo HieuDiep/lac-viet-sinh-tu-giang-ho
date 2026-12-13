@@ -161,5 +161,37 @@ Dựng scene: `& $UNITY -batchmode -quit -projectPath . -executeMethod LacViet.E
 
 Dựng scene: `& $UNITY -batchmode -quit -projectPath . -executeMethod LacViet.EditorTools.SurvivalSceneBuilder.BuildFromCommandLine -logFile Logs\scene_survival.log`
 
+## 4d. Ca kiểm thử bản đồ lớn + mini map (T-090..T-094)
+EditMode `MinimapRouteTests` (chạy được ngoài Unity bằng `Tools/LogicTests/run_logic_tests.sh`):
+| ID | Nội dung | Test |
+|---|---|---|
+| TC-MAP-01 | Khung ảnh bản đồ phủ hết biên, đổi qua lại tọa độ chính xác | `MapFrame_RoundTripsAndCoversBoundary` |
+| TC-MAP-02 | Điểm xa bị ghim ở mép mini map | `ToView_PinsFarPointsToTheEdge` |
+| TC-MAP-03 | Ảnh nướng: biển quanh đảo, làng là đất | `Bake_PaintsSeaAroundAndLandInTheMiddle` |
+| TC-MAP-04 | Chỉ vẽ mái nhà cho công trình (không cây, đá) | `Roofs_AreBuildingsOnly` |
+| TC-MAP-05 | Mạng đường liền một khối | `Graph_IsConnectedAcrossTheIsland` |
+| TC-MAP-06 | Lộ trình làng → Bãi Ti Tốp đi theo đường, không dài hơn đi thẳng × 1,6 | `Route_FromVillageToTiTopBeach_FollowsRoads` |
+| TC-MAP-07 | Tới được mọi địa danh | `Route_ReachesEveryLandmark` |
+| TC-MAP-08 | Đích trùng chỗ đứng | `Route_ToSelf_IsTwoPoints` |
+| TC-MAP-09 | Đi theo mũi tên tới nơi, khoảng cách giảm dần | `Guide_CountsDownAndArrives` |
+| TC-MAP-10 | Hướng mũi tên đúng waypoint kế | `Guide_BearingPointsAtNextWaypoint` |
+| TC-MAP-11 | Chỗ đặt đồ khô, thoải, không đè công trình | `OpenGround_IsDryGentleAndApart` |
+| TC-MAP-12 | Diện tích chơi ≥ 20 lần sân 80 m | `PlayArea_IsAtLeastTwentyTimesTheOldArena` |
+| TC-MAP-13 | Mọi thứ của trận Sinh Tử nằm trên đất khô, tới được, trải khắp đảo | `SinhTuSites_AllPlacedOnDryGroundAndReachable` |
+
+PlayMode `SinhTuMapPlayModeTests` (nạp scene thật, save trong bộ nhớ):
+| ID | Nội dung | Test |
+|---|---|---|
+| TC-MAP-20 | `SinhTu_Arena` là đảo Hạ Long, 6 đối thủ, bến cách người chơi > 300 m | `Arena_IsTheHaLongMap` |
+| TC-MAP-21 | Người chơi, bot, thú đứng trên đất sau khi vào | `Actors_SpawnGrounded` |
+| TC-MAP-22 | Mini map chỉ tới bến thoát hiểm: chấm lộ trình, biểu tượng, chữ "Bến thoát hiểm · N m" | `Minimap_RoutesToLanding` |
+| TC-MAP-23 | Đi theo lộ trình thì khoảng cách giảm | `Route_GetsShorterWhenFollowed` |
+| TC-MAP-24 | Bản đồ lớn mở/đóng, chọn địa danh để chỉ đường, về mục tiêu chính | `BigMap_PickLandmark` |
+| TC-MAP-25 | Ẩn chunk địa hình xa; chế độ điện thoại thu sương | `FarTerrain_IsCulled_AndMobileViewShrinks` |
+| TC-MAP-26 | Scene `M3_HaLong` có mini map + 12 địa danh, chọn đích được | `MapScene_HasMinimapWithLandmarks` |
+| TC-MAP-30 | Chơi thử iPhone Safari: mini map rõ, chạm mở bản đồ lớn, chạm địa danh đổi đường, đi theo chấm vàng tới bến | Thủ công |
+
+Dựng lại scene (thứ tự bắt buộc): M2SceneBuilder → M3SceneBuilder → SurvivalSceneBuilder.
+
 ## 5. Hiệu năng
 Chỉ báo FPS đo trên thiết bị thật: ghi máy, chip, OS, scene, thời lượng (≥ 5 phút), FPS trung bình và 1% low, cấu hình chất lượng. FPS trong Editor ghi rõ "không đại diện cho mobile".

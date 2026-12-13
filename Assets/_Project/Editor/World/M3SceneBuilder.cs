@@ -77,6 +77,13 @@ namespace LacViet.EditorTools
             }
             RenderSettings.sun = sun;
 
+            // T-091/T-094: minimap with route guidance, shorter view distance on phones.
+            MinimapSceneTools.AddMinimap(config, layout, motors.Count > 0 ? motors[0].transform : null, cam, null, root);
+            var view = new GameObject("MobileViewDistance").AddComponent<MobileViewDistance>();
+            view.transform.SetParent(root, false);
+            view.Setup(cam, 0.7f);
+            EditorUtility.SetDirty(view);
+
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);
             AddSceneToBuildSettings(ScenePath);
