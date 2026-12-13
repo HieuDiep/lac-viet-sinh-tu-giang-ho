@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using LacViet.AI;
+using LacViet.Art;
 using LacViet.Art.EditorTools;
 using LacViet.Beasts;
 using LacViet.Combat;
@@ -137,8 +138,8 @@ namespace LacViet.EditorTools
             ("trau_rung", new Vector3(-27f, 0.05f, -22f)),
             ("khi", new Vector3(-32f, 0.05f, 4f)),
             ("khi", new Vector3(-30f, 0.05f, 8f)),
-            ("huou_sao", new Vector3(30f, 0.05f, 10f)),
-            ("huou_sao", new Vector3(26f, 0.05f, 14f)),
+            ("ran", new Vector3(30f, 0.05f, 10f)), // hươu sao has no model yet (T-085): its dens hold cobras
+            ("ran", new Vector3(26f, 0.05f, 14f)),
             ("thuong_luong", new Vector3(0f, 0.05f, 34f)),
         };
 
@@ -235,15 +236,56 @@ namespace LacViet.EditorTools
             var beast = go.AddComponent<BeastController>();
             var link = go.AddComponent<CombatCharacter>();
             var drop = go.AddComponent<LootDropper>();
-            var visual = go.AddComponent<BeastVisual>();
 
             motor.Setup(cfg.movement, beast, null); // world-relative movement
             fighter.Setup(cfg.combat, cfg.attack, beast);
             beast.Setup(cfg, fighter, motor, index);
             link.SetReferences(beast, null);
             drop.Setup(progression, pouchMat, cfg.bodyColor);
-            visual.Build(cfg, fighter, bodyMat);
+            Component visual = AddBeastModel(go, cfg, fighter, beast, bodyMat);
             foreach (var c in new Object[] { motor, fighter, beast, link, drop, visual }) EditorUtility.SetDirty(c);
+        }
+
+        /// <summary>T-085: beast id → T-046 model prefab (<see cref="BeastBuilder"/>). Hươu sao has none yet.</summary>
+        public static readonly (string id, string prefab)[] BeastModels =
+        {
+            ("ho", "Beast_Ho"),
+            ("trau_rung", "Beast_TrauRung"),
+            ("khi", "Beast_Khi"),
+            ("ran", "Beast_Ran"),
+            ("thuong_luong", "Boss_ThuongLuong"),
+        };
+
+        public static string BeastModelPath(string beastId)
+        {
+            foreach (var m in BeastModels)
+                if (m.id == beastId) return BeastBuilder.PrefabPath(m.prefab);
+            return null;
+        }
+
+        /// <summary>Puts the low-poly model under the beast and drives it from combat events;
+        /// falls back to the PLACEHOLDER primitive body (U-020) only when no model exists for the id.</summary>
+        private static Component AddBeastModel(GameObject go, BeastConfig cfg, Fighter fighter, BeastController beast, Material placeholderMat)
+        {
+            string path = BeastModelPath(cfg.beastId);
+            var prefab = path != null ? AssetDatabase.LoadAssetAtPath<GameObject>(path) : null;
+            BeastRig rig = prefab != null ? prefab.GetComponent<BeastRig>() : null;
+            if (rig == null)
+            {
+                if (path != null) Debug.LogWarning($"[SinhTu] Beast model missing or without BeastRig: {path}. Using placeholder.");
+                var visual = go.AddComponent<BeastVisual>();
+                visual.Build(cfg, fighter, placeholderMat);
+                return visual;
+            }
+
+            var model = (GameObject)PrefabUtility.InstantiatePrefab(prefab, go.transform);
+            model.name = "Model";
+            model.transform.localPosition = Vector3.zero;
+            model.transform.localRotation = Quaternion.identity; // T-046 beasts face +Z like the motor
+            model.transform.localScale = Vector3.one;
+            var driver = go.AddComponent<BeastRigDriver>();
+            driver.Setup(fighter, beast, model.GetComponent<BeastRig>());
+            return driver;
         }
 
         // ---------------- Helpers ----------------

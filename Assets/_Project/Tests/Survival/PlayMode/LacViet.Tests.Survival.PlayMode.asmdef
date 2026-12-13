@@ -13,6 +13,7 @@
         "LacViet.Progression",
         "LacViet.Beasts",
         "LacViet.Survival",
+        "LacViet.Art",
         "UnityEngine.UI"
     ],
     "includePlatforms": [],

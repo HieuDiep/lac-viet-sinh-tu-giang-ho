@@ -14,6 +14,7 @@
         "LacViet.Progression",
         "LacViet.Beasts",
         "LacViet.Survival",
+        "LacViet.Art",
         "LacViet.Art.Editor",
         "UnityEngine.UI",
         "Unity.InputSystem"

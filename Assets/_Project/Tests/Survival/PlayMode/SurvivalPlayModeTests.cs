@@ -343,6 +343,38 @@ namespace LacViet.Tests
         }
 
         [UnityTest]
+        public IEnumerator BeastModel_AttacksDiesAndRevives_WithTheBeast()
+        {
+            // T-085: the T-046 model follows the beast's fight: strike, death fall, back to rest at the den.
+            Floor();
+            Beast snake = MakeBeast("ran", new Vector3(0f, 0.05f, 0f), Progression());
+            var model = new GameObject("Model");
+            model.transform.SetParent(snake.Fighter.transform, false);
+            var rig = model.AddComponent<LacViet.Art.BeastRig>();
+            rig.kind = LacViet.Art.BeastRig.Kind.Serpent;
+            var driver = snake.Fighter.gameObject.AddComponent<BeastRigDriver>();
+            driver.Setup(snake.Fighter, snake.Brain, rig);
+            var combat = Track(ScriptableObject.CreateInstance<CombatConfig>());
+            Fighter victim = MakeFighter("Victim", new Vector3(3f, 1f, 0f), combat, out _);
+            yield return null;
+
+            bool struck = false;
+            for (int i = 0; i < 60 * 8 && !struck; i++)
+            {
+                snake.Tick();
+                struck |= rig.IsAttacking;
+            }
+            Assert.IsTrue(struck, "the model plays the strike when the snake attacks");
+
+            snake.Fighter.ApplyEnvironmentDamage(10000f);
+            Assert.IsTrue(rig.IsDead, "death fall on death");
+            for (int i = 0; i < 70 && !snake.Fighter.IsAlive; i++) snake.Tick();
+            Assert.IsTrue(snake.Fighter.IsAlive, "respawned");
+            Assert.IsFalse(rig.IsDead, "model back to rest after respawn");
+            Assert.IsFalse(rig.IsAttacking);
+        }
+
+        [UnityTest]
         public IEnumerator Beasts_DoNotFightEachOther()
         {
             Floor();
