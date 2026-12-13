@@ -98,17 +98,7 @@ namespace LacViet.Art.EditorTools
             return rig.Root;
         }
 
-        private static Mesh SaveMesh(Mesh mesh, string path)
-        {
-            var existing = AssetDatabase.LoadAssetAtPath<Mesh>(path);
-            if (existing == null) { AssetDatabase.CreateAsset(mesh, path); return mesh; }
-            string name = existing.name;
-            EditorUtility.CopySerialized(mesh, existing);
-            existing.name = name;
-            UnityEngine.Object.DestroyImmediate(mesh);
-            EditorUtility.SetDirty(existing);
-            return existing;
-        }
+        private static Mesh SaveMesh(Mesh mesh, string path) => MeshAssetUtil.SaveInPlace(mesh, path);
 
         // ================================================================== rig helper
         public sealed class Rig

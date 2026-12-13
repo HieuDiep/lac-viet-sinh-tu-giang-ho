@@ -140,21 +140,7 @@ namespace LacViet.Art.EditorTools
         }
 
         /// <summary>Writes the mesh in place (keeps the asset GUID so prefabs keep their reference).</summary>
-        private static Mesh SaveMesh(Mesh mesh, string path)
-        {
-            var existing = AssetDatabase.LoadAssetAtPath<Mesh>(path);
-            if (existing == null)
-            {
-                AssetDatabase.CreateAsset(mesh, path);
-                return mesh;
-            }
-            string name = existing.name;
-            EditorUtility.CopySerialized(mesh, existing);
-            existing.name = name;
-            Object.DestroyImmediate(mesh);
-            EditorUtility.SetDirty(existing);
-            return existing;
-        }
+        private static Mesh SaveMesh(Mesh mesh, string path) => MeshAssetUtil.SaveInPlace(mesh, path);
 
         private static SkinnedMeshRenderer AddSkinned(GameObject root, SkinnedMeshRenderer body, string name, Mesh mesh,
                                                       Transform[] bones, Transform rootBone, Material mat)

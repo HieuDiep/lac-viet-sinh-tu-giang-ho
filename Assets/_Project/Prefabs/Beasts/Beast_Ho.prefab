@@ -239,7 +239,7 @@ SkinnedMeshRenderer:
   m_RootBone: {fileID: 7575028524123673128}
   m_AABB:
     m_Center: {x: 0, y: -0.185, z: 0.020729214}
-    m_Extent: {x: 0.7731415, y: 1.1651616, z: 2.0044324}
+    m_Extent: {x: 0.7700161, y: 1.1650159, z: 2.0042868}
   m_DirtyAABB: 0
 --- !u!1 &1577873272380013164
 GameObject:
