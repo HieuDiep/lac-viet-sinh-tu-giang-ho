@@ -1,16 +1,19 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using LacViet.AI;
 using LacViet.Art;
 using LacViet.Art.EditorTools;
 using LacViet.Beasts;
 using LacViet.Combat;
 using LacViet.Gameplay;
+using LacViet.Minimap;
 using LacViet.Player;
 using LacViet.Progression;
 using LacViet.Survival;
 using LacViet.Survival.UI;
 using LacViet.Weapons;
+using LacViet.World;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -21,9 +24,10 @@ using UnityEngine.SceneManagement;
 namespace LacViet.EditorTools
 {
     /// <summary>
-    /// Builds the one-life survival loop (T-084): the forge hub scene and the "Sinh Tử" arena (a copy of the M2 arena
-    /// without respawns, plus beasts, supply jars, the escape landing and the survival HUD), and creates the
-    /// Progression/Beast config assets when missing (hand tuning is never overwritten). M2_Combat.unity is not modified.
+    /// Builds the one-life survival loop (T-084): the forge hub scene and the "Sinh Tử" arena, and creates the
+    /// Progression/Beast config assets when missing (hand tuning is never overwritten). Since T-093 the arena is a copy
+    /// of the Hạ Long map scene (M3_HaLong) without respawns, with beasts, rivals, supply jars and the escape landing
+    /// spread over the landmarks, the survival HUD and the minimap routed to the landing. Source scenes are not modified.
     /// Menu: LacViet/Build Survival Scenes. Batchmode: -executeMethod LacViet.EditorTools.SurvivalSceneBuilder.BuildFromCommandLine -quit
     /// </summary>
     public static class SurvivalSceneBuilder
@@ -131,36 +135,24 @@ namespace LacViet.EditorTools
 
         // ---------------- Arena ----------------
 
-        /// <summary>Beast dens inside the 80 m M1/M2 arena, clear of the test geometry and the village.</summary>
-        private static readonly (string id, Vector3 den)[] Dens =
-        {
-            ("ho", new Vector3(30f, 0.05f, -30f)),
-            ("trau_rung", new Vector3(-27f, 0.05f, -22f)),
-            ("khi", new Vector3(-32f, 0.05f, 4f)),
-            ("khi", new Vector3(-30f, 0.05f, 8f)),
-            ("ran", new Vector3(30f, 0.05f, 10f)), // hươu sao has no model yet (T-085): its dens hold cobras
-            ("ran", new Vector3(26f, 0.05f, 14f)),
-            ("thuong_luong", new Vector3(0f, 0.05f, 34f)),
-        };
-
-        private static readonly Vector3[] Jars =
-        {
-            new Vector3(-35f, 0f, -6f), new Vector3(35f, 0f, 20f), new Vector3(-6f, 0f, -35f),
-            new Vector3(15f, 0f, 36f), new Vector3(-36f, 0f, 18f),
-        };
-
-        private static readonly Vector3 LandingPosition = new Vector3(34f, 0f, -10f);
+        public const string LandingMarkerId = "ben_thoat_hiem";
 
         private static void BuildArena(ProgressionConfig progression, List<BeastConfig> beasts, Font font)
         {
-            Scene scene = EditorSceneManager.OpenScene(M2SceneBuilder.ScenePath, OpenSceneMode.Single);
+            // T-093: the Sinh Tử match now happens on the ~1 km Hạ Long island (M3 scene), not the 80 m test arena.
+            if (!File.Exists(M3SceneBuilder.ScenePath)) M3SceneBuilder.Build();
+            Scene scene = EditorSceneManager.OpenScene(M3SceneBuilder.ScenePath, OpenSceneMode.Single);
+            var mapConfig = AssetDatabase.LoadAssetAtPath<HaLongMapConfig>(M3SceneBuilder.ConfigPath);
+            if (mapConfig == null) throw new System.InvalidOperationException("Missing " + M3SceneBuilder.ConfigPath + " (run the M3 builder)");
+            HaLongLayout layout = HaLongLayout.Generate(new HaLongHeightField(mapConfig.settings));
+            SinhTuSites.Plan plan = SinhTuSites.Make(layout, progression.extractionRadius + 1f);
 
             // One life: no respawning of the player or rivals.
             GameObject respawner = GameObject.Find("ArenaRespawner");
             if (respawner != null) Object.DestroyImmediate(respawner);
 
             GameObject playerGo = GameObject.Find("Player");
-            if (playerGo == null) throw new System.InvalidOperationException("Player not found in M2 scene");
+            if (playerGo == null) throw new System.InvalidOperationException("Player not found in M3 scene");
             var player = playerGo.GetComponent<Fighter>();
             var holder = playerGo.GetComponent<WeaponHolder>();
 
@@ -168,39 +160,46 @@ namespace LacViet.EditorTools
             Material beastMat = LoadOrCreateMaterial("PH_Beast", Color.white, false);
             Material beacon = LoadOrCreateMaterial("PH_EscapeBeacon", new Color(0.3f, 0.9f, 1f, 0.45f), true);
 
+            List<BotController> bots = PlaceRivals(layout, plan);
             var rivals = new List<Fighter>();
-            foreach (var bot in Object.FindObjectsByType<BotController>(FindObjectsSortMode.None))
+            foreach (var bot in bots)
             {
                 var f = bot.GetComponent<Fighter>();
                 rivals.Add(f);
                 var drop = bot.gameObject.AddComponent<LootDropper>();
                 drop.Setup(progression, pouch, new Color(0.85f, 0.65f, 0.25f));
                 EditorUtility.SetDirty(drop);
+                MinimapSceneTools.AddMarker(bot.gameObject, bot.name, "Hiệp khách", MinimapMarkerKind.Rival);
             }
 
             var beastRoot = new GameObject("Beasts").transform;
-            for (int i = 0; i < Dens.Length; i++)
+            for (int i = 0; i < SinhTuSites.Dens.Length; i++)
             {
-                BeastConfig cfg = beasts.Find(b => b.beastId == Dens[i].id);
-                CreateBeast(beastRoot, cfg, Dens[i].den, i, progression, beastMat, pouch);
+                string beastId = SinhTuSites.Dens[i].beast;
+                BeastConfig cfg = beasts.Find(b => b.beastId == beastId);
+                GameObject beast = CreateBeast(beastRoot, cfg, OnGround(layout, plan.Dens[i]), i, progression, beastMat, pouch);
+                bool boss = beastId == "thuong_luong";
+                MinimapSceneTools.AddMarker(beast, beast.name, boss ? "Thuồng Luồng" : cfg.displayName,
+                                            boss ? MinimapMarkerKind.Boss : MinimapMarkerKind.Beast);
             }
 
             var jarRoot = new GameObject("SupplyJars").transform;
             var jars = new List<LootPickup>();
             var chum = AssetDatabase.LoadAssetAtPath<GameObject>(ArtPaths.Generated + "Props/Prop_Chum.obj");
-            for (int i = 0; i < Jars.Length; i++)
+            for (int i = 0; i < SinhTuSites.JarLandmarks.Length; i++)
             {
-                var go = new GameObject("Chum_" + i);
+                var go = new GameObject("Chum_" + SinhTuSites.JarLandmarks[i]);
                 go.transform.SetParent(jarRoot, false);
-                go.transform.position = Jars[i];
+                go.transform.position = OnGround(layout, plan.Jars[i]);
                 if (chum != null) ((GameObject)PrefabUtility.InstantiatePrefab(chum, go.transform)).transform.localPosition = Vector3.zero;
                 var p = go.AddComponent<LootPickup>();
                 p.Setup(new LootBundle(), null, 0f, 0f);
                 jars.Add(p);
+                MinimapSceneTools.AddMarker(go, go.name, "Chum tiếp tế", MinimapMarkerKind.Loot);
             }
 
             var landing = new GameObject("BenThoatHiem");
-            landing.transform.position = LandingPosition;
+            landing.transform.position = OnGround(layout, plan.Landing);
             var drum = AssetDatabase.LoadAssetAtPath<GameObject>(ArtPaths.Generated + "Props/Prop_TrongDong.obj");
             if (drum != null) ((GameObject)PrefabUtility.InstantiatePrefab(drum, landing.transform)).transform.localPosition = new Vector3(2.5f, 0f, 0f);
             GameObject beam = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
@@ -212,6 +211,26 @@ namespace LacViet.EditorTools
             beam.GetComponent<MeshRenderer>().sharedMaterial = beacon;
             var point = landing.AddComponent<ExtractionPoint>();
             point.Setup(progression.extractionOpensAfter, progression.extractionHoldSeconds, progression.extractionRadius, beam);
+            MinimapSceneTools.AddMarker(landing, LandingMarkerId, "Bến thoát hiểm", MinimapMarkerKind.Objective);
+
+            // The minimap (added by the M3 builder) routes to the escape boat from the start.
+            var minimap = Object.FindFirstObjectByType<MinimapController>();
+            if (minimap == null)
+                minimap = MinimapSceneTools.AddMinimap(mapConfig, layout, playerGo.transform, Camera.main, LandingMarkerId);
+            minimap.DefaultTargetId = LandingMarkerId;
+            EditorUtility.SetDirty(minimap);
+
+            // Out-of-bounds safety net also covers the extra rivals.
+            var guard = Object.FindFirstObjectByType<OutOfBoundsGuard>();
+            if (guard != null)
+            {
+                var motors = new List<CharacterMotor> { playerGo.GetComponent<CharacterMotor>() };
+                foreach (var bot in bots) motors.Add(bot.GetComponent<CharacterMotor>());
+                var spawns = layout.Spawns.Select(sp => new Vector3(sp.X, sp.Y, sp.Z)).ToList();
+                HaLongMapSettings ms = mapConfig.settings;
+                guard.Setup(motors, spawns, ms.waterLevel - ms.wadeDepth - ms.outOfBoundsDepth, ms.BoundaryRadius + ms.outOfBoundsMargin);
+                EditorUtility.SetDirty(guard);
+            }
 
             var hud = new GameObject("SurvivalHud").AddComponent<SurvivalHud>();
             hud.SetFont(font);
@@ -222,9 +241,49 @@ namespace LacViet.EditorTools
             EditorUtility.SetDirty(point);
 
             EditorSceneManager.SaveScene(scene, ArenaPath);
+            Debug.Log($"[SinhTu] arena on Hạ Long: {rivals.Count} rivals, {SinhTuSites.Dens.Length} beasts, {jars.Count} jars, " +
+                      $"landing at {landing.transform.position}");
         }
 
-        private static void CreateBeast(Transform parent, BeastConfig cfg, Vector3 den, int index, ProgressionConfig progression,
+        private static Vector3 OnGround(HaLongLayout layout, MapPoint p) =>
+            new Vector3(p.x, layout.Field.Height(p.x, p.z) + 0.05f, p.z);
+
+        /// <summary>
+        /// Moves the three M2 bots to rival camps and adds a copy of each (6 rivals on the big map), each with a
+        /// weapon lying next to its camp so nobody fights bare-handed for long.
+        /// </summary>
+        private static List<BotController> PlaceRivals(HaLongLayout layout, SinhTuSites.Plan plan)
+        {
+            var originals = Object.FindObjectsByType<BotController>(FindObjectsSortMode.None).OrderBy(b => b.name).ToList();
+            if (originals.Count == 0) throw new System.InvalidOperationException("No bots in the M3 scene");
+            var bots = new List<BotController>(originals);
+            for (int i = 0; bots.Count < plan.Rivals.Count; i++)
+            {
+                BotController src = originals[i % originals.Count];
+                GameObject copy = Object.Instantiate(src.gameObject, src.transform.parent);
+                copy.name = src.name + "_" + (i + 2);
+                var bot = copy.GetComponent<BotController>();
+                bot.Setup(bot.Config, copy.GetComponent<Fighter>(), copy.GetComponent<WeaponHolder>(), 10 + i);
+                EditorUtility.SetDirty(bot);
+                bots.Add(bot);
+            }
+
+            GameObject pickups = GameObject.Find("WeaponPickups");
+            int weaponCount = pickups != null ? pickups.transform.childCount : 0;
+            for (int i = 0; i < bots.Count; i++)
+            {
+                Vector3 camp = OnGround(layout, plan.Rivals[i]);
+                bots[i].GetComponent<CharacterMotor>().transform.SetPositionAndRotation(camp, Quaternion.Euler(0f, i * 61f, 0f));
+                if (weaponCount == 0) continue;
+                Transform src = pickups.transform.GetChild(i % weaponCount);
+                GameObject w = Object.Instantiate(src.gameObject, pickups.transform);
+                w.name = src.name + "_Camp_" + i;
+                w.transform.position = camp + new Vector3(2.5f, 0.4f, 0f);
+            }
+            return bots;
+        }
+
+        private static GameObject CreateBeast(Transform parent, BeastConfig cfg, Vector3 den, int index, ProgressionConfig progression,
             Material bodyMat, Material pouchMat)
         {
             var go = new GameObject("Beast_" + cfg.beastId + "_" + index);
@@ -244,6 +303,7 @@ namespace LacViet.EditorTools
             drop.Setup(progression, pouchMat, cfg.bodyColor);
             Component visual = AddBeastModel(go, cfg, fighter, beast, bodyMat);
             foreach (var c in new Object[] { motor, fighter, beast, link, drop, visual }) EditorUtility.SetDirty(c);
+            return go;
         }
 
         /// <summary>T-085: beast id → T-046 model prefab (<see cref="BeastBuilder"/>). Hươu sao has none yet.</summary>

@@ -77,5 +77,16 @@ Cột Vòng sửa: số vòng FIX đã dùng / tối đa 5.
 | T-084 | `SurvivalSceneBuilder`: config assets, scene `LoRen_Hub` + `SinhTu_Arena`, Build Settings | gameplay | DONE | 0/5 | Builder batchmode exit 0, 0 lỗi Console (`Docs/Evidence/T-081/2026-12-12_sinhtu_scene_builder_tail.log`); M1/M2 scene không đổi |
 | T-085 | Thay placeholder mãnh thú bằng mô hình T-046: `BeastRigDriver` (vồ/chết/hồi sinh), thêm rắn hổ mang thay hang hươu sao (chưa có mô hình hươu), bot mặc trang phục VN (`M2SceneBuilder.BotModelFor`); sửa danh sách màu `PaletteSwatch` thiếu 8 màu thú của T-046 | character | DONE | 0/5 | Logic test mono 114/114; Unity 6000.3.30f1: builder M2/Sinh Tử/M3 exit 0, 0 lỗi Console; EditMode 169/169, PlayMode 62/62; `SinhTu_Arena` có 7 `BeastRigDriver`, 0 `PH_BeastBody`; ảnh `Docs/Evidence/T-085/arena_*.png` |
 | T-086 | Chơi thử Sinh Tử 10 phút trên PC + Android: rèn → vào trận → thoát/tử trận → lò rèn | qa | TODO | 0/5 | 0 lỗi Console; ghi cảm nhận cân bằng |
-| T-087 | Đưa Sinh Tử lên bản đồ Hạ Long (M3) + 15 bot + chướng khí (M4): mãnh thú theo vùng, nhiều bến thuyền | gameplay + world | TODO | 0/5 | Sau khi M3/M4 merge |
+| T-087 | Đưa Sinh Tử lên bản đồ Hạ Long (M3) + 15 bot + chướng khí (M4): mãnh thú theo vùng, nhiều bến thuyền | gameplay + world | IN_PROGRESS | 0/5 | Phần bản đồ + mãnh thú theo vùng xong ở T-093; còn 15 bot + chướng khí (M4), nhiều bến |
 
+
+## Bản đồ lớn + mini map chỉ đường (nhánh `claude/project-thread-elfpfm`, ADR-014)
+Chủ dự án (2026-12-13): "bản đồ quá hẹp, cho rộng gấp 20 lần lên, có mini map chỉ đường". Bản Web mở Lò Rèn → `SinhTu_Arena` là sân thử 80 × 80 m; đảo Hạ Long (M3) có trong build nhưng không có đường vào.
+| ID | Nhiệm vụ | Owner | Trạng thái | Vòng sửa | Tiêu chí chấp nhận / Bằng chứng |
+|---|---|---|---|---|---|
+| T-090 | Chốt kích thước: trận Sinh Tử chuyển lên đảo Hạ Long (ADR-014) | director | DONE | 0/5 | Đất khô trong biên 0,612 km² = 96 lần sân 80 m (test `PlayArea_IsAtLeastTwentyTimesTheOldArena`); ảnh `Docs/Evidence/T-090/sinhtu_halong_plan.png` |
+| T-091 | `LacViet.Minimap`: mini map tròn góc phải (bắc lên trên, mũi tên theo camera), điểm đánh dấu theo loại, bản đồ lớn chạm mở/phím M, ảnh bản đồ nướng sẵn từ height field (`MinimapBaker`), giao diện theo `MinimapStyle` | mobile-ui + world | IN_TEST | 0/5 | Logic test mono 127/127 (`Docs/Evidence/T-090/logic-tests.xml`); kiểm tra kiểu runtime với UnityEngine 2021.3 OK; chờ Unity |
+| T-092 | Chỉ đường: `RouteGraph` (đường đất + trung tâm địa danh, Dijkstra, đi tắt tính phí 1,6×), `RouteGuide` (tính lại khi đi, khoảng cách còn lại, mũi tên hướng đi), chấm lộ trình trên mini map và bản đồ lớn, chạm địa danh để đổi đích | gameplay | IN_TEST | 0/5 | TC-MAP-05..10 PASS (mono); PlayMode TC-MAP-22..24 chờ Unity |
+| T-093 | `SinhTu_Arena` dựng trên `M3_HaLong`: 6 hiệp khách (3 bot + 3 bản sao, có binh khí cạnh trại), 9 hang thú, boss ở Cửa Vạn, 10 chum, bến thoát hiểm ở Bãi Ti Tốp (476 m từ cổng làng), mini map chỉ tới bến (`SinhTuSites`) | gameplay + world | IN_TEST | 0/5 | TC-MAP-13 PASS (mono); PlayMode TC-MAP-20..21 chờ Unity |
+| T-094 | Hiệu năng điện thoại: `HaLongTerrain` ẩn chunk ngoài sương (+1 chunk), `MobileViewDistance` thu sương và far clip còn 70 % trên mobile | optimization | IN_TEST | 0/5 | PlayMode TC-MAP-25 chờ Unity; FPS iPhone chưa đo |
+| T-095 | Build Web + đăng gh-pages, chơi thử trên iPhone Safari | qa | TODO | 0/5 | Bản Web mở Lò Rèn → vào trận trên đảo Hạ Long; mini map chỉ đường hoạt động |

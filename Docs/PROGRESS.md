@@ -246,3 +246,11 @@ Lý do: chủ dự án xem ảnh bản M1 (capsule xanh, khối trơn) và nhậ
 - EditMode 169/169, PlayMode 62/62. Không cần sửa code.
 - `SinhTu_Arena`: 7 `BeastRigDriver`, 0 `PH_BeastBody`. Ảnh: `Docs/Evidence/T-085/arena_overview.png` + 6 ảnh từng con.
 - Ghi chú: asset `Config/Beasts/Beast_huou_sao*` cũ vẫn còn (không còn dùng trong scene), giữ lại chờ chủ dự án quyết định xóa.
+
+## 2026-12-13 — Bản đồ lớn + mini map chỉ đường (nhánh `claude/project-thread-elfpfm`, T-090..T-095)
+- Phát hiện: bản Web vào `SinhTu_Arena` = sân thử 80 × 80 m; đảo Hạ Long chưa bao giờ được chơi.
+- Trận Sinh Tử chuyển lên đảo Hạ Long (ADR-014): 0,612 km² đất khô = 96 lần sân cũ. 6 hiệp khách, 9 hang thú + boss, 10 chum, bến thoát hiểm ở Bãi Ti Tốp.
+- Module mới `LacViet.Minimap` (mini map, bản đồ lớn, chỉ đường) + logic thuần trong `World/Logic` (`MapFrame`, `MinimapBaker`, `RouteGraph`, `RouteGuide`, `OpenGroundFinder`, `SinhTuSites`).
+- Logic test mono: 127/127 PASS (`Docs/Evidence/T-090/logic-tests.xml`; 13 test mới TC-MAP-01..13). Lộ trình cổng làng → Bãi Ti Tốp: 48 điểm, 636 m (đường chim bay 474 m); 100 lần tìm đường 13 ms (mono).
+- Ảnh kế hoạch trận: `Docs/Evidence/T-090/sinhtu_halong_plan.png`.
+- Chưa: biên dịch + EditMode/PlayMode trong Unity, build Web, thử trên iPhone, đo FPS.

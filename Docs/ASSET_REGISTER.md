@@ -57,6 +57,8 @@ Quy tắc:
 | U-020 | Thân mãnh thú ghép khối (`PH_BeastBody`, `BeastVisual`) | Khối primitive + chuyển động thủ tục | Unity primitive | — | — | 0 đ | `Scenes/Survival/SinhTu_Arena.unity` (builder) | PLACEHOLDER (chỉ còn dự phòng) | T-085: đấu trường dùng mô hình T-046; khối ghép chỉ dùng khi thú chưa có mô hình (hươu sao, không thả vào trận) và trong PlayMode test |
 | U-021 | Túi đồ rơi (`PH_LootPouch`) | Khối hộp | Unity primitive | — | — | 0 đ | Sinh lúc chạy (`LootPickup.Spawn`) | PLACEHOLDER | Thay bằng túi vải/tay nải |
 | U-022 | Cột sáng bến thoát hiểm (`PH_EscapeBeacon`) | Trụ trong suốt | Unity primitive | — | — | 0 đ | `SinhTu_Arena.unity` | PLACEHOLDER | Thay bằng thuyền + cột khói/đèn lồng |
+| U-023 | Ảnh bản đồ Hạ Long cho mini map (`HaLong_Minimap.png`, 1024²) | Texture | Nướng từ height field bởi `MinimapBaker` (T-091) | LẠC VIỆT studio | Độc quyền dự án | 0 đ | `Assets/_Project/Art/Maps/HaLong_Minimap.png` | IN_USE | Sinh lại mỗi lần chạy `M3SceneBuilder` |
+| U-024 | Hình tròn, vòng, mũi tên của mini map | Sprite sinh bằng code | `MinimapSprites` | LẠC VIỆT studio | Độc quyền dự án | 0 đ | Sinh lúc chạy | PLACEHOLDER | Luồng giao diện HUD thay bằng sprite thật qua `MinimapStyle` |
 
 ## Đã xem xét, chưa đưa vào repo
 | ID | Tên | Nguồn | Giấy phép | Chi phí | Trạng thái | Lý do |
