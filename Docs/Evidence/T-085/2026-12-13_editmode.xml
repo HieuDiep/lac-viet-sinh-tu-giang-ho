@@ -1,0 +1,1182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="169" result="Passed" total="169" passed="169" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-13 07:17:17Z" end-time="2026-12-13 07:17:22Z" duration="5,0714265">
+  <test-suite type="TestSuite" id="1000" name="Lac Viet_ Sinh Tu Giang Ho" fullname="Lac Viet_ Sinh Tu Giang Ho" runstate="Runnable" testcasecount="169" result="Passed" start-time="2026-12-13 07:17:17Z" end-time="2026-12-13 07:17:22Z" duration="5.071427" total="169" passed="169" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1043" name="LacViet.Art.Tests.Editor.dll" fullname="D:/Claude code/lacviet-sinhtu/Library/ScriptAssemblies/LacViet.Art.Tests.Editor.dll" runstate="Runnable" testcasecount="33" result="Passed" start-time="2026-12-13 07:17:17Z" end-time="2026-12-13 07:17:21Z" duration="3.705405" total="33" passed="33" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="10824" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1044" name="LacViet" fullname="LacViet" runstate="Runnable" testcasecount="33" result="Passed" start-time="2026-12-13 07:17:17Z" end-time="2026-12-13 07:17:21Z" duration="3.704955" total="33" passed="33" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1045" name="Art" fullname="LacViet.Art" runstate="Runnable" testcasecount="33" result="Passed" start-time="2026-12-13 07:17:17Z" end-time="2026-12-13 07:17:21Z" duration="3.704813" total="33" passed="33" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1046" name="Tests" fullname="LacViet.Art.Tests" runstate="Runnable" testcasecount="33" result="Passed" start-time="2026-12-13 07:17:17Z" end-time="2026-12-13 07:17:21Z" duration="3.704623" total="33" passed="33" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1001" name="ArtPipelineTests" fullname="LacViet.Art.Tests.ArtPipelineTests" classname="LacViet.Art.Tests.ArtPipelineTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-13 07:17:17Z" end-time="2026-12-13 07:17:18Z" duration="1.130949" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1008" name="AnimationLibrary_HasEveryRequiredClip" fullname="LacViet.Art.Tests.ArtPipelineTests.AnimationLibrary_HasEveryRequiredClip" methodname="AnimationLibrary_HasEveryRequiredClip" classname="LacViet.Art.Tests.ArtPipelineTests" runstate="Runnable" seed="1830932230" result="Passed" start-time="2026-12-13 07:17:17Z" end-time="2026-12-13 07:17:17Z" duration="0.102365" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1009" name="AnimationLibrary_LoopFlagsMatchNames" fullname="LacViet.Art.Tests.ArtPipelineTests.AnimationLibrary_LoopFlagsMatchNames" methodname="AnimationLibrary_LoopFlagsMatchNames" classname="LacViet.Art.Tests.ArtPipelineTests" runstate="Runnable" seed="695082479" result="Passed" start-time="2026-12-13 07:17:17Z" end-time="2026-12-13 07:17:17Z" duration="0.092574" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1012" name="Character_IsValidHumanoid" fullname="LacViet.Art.Tests.ArtPipelineTests.Character_IsValidHumanoid" classname="LacViet.Art.Tests.ArtPipelineTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-13 07:17:17Z" end-time="2026-12-13 07:17:18Z" duration="0.290513" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1010" name="Character_IsValidHumanoid(&quot;Superhero_Male_FullBody.fbx&quot;)" fullname="LacViet.Art.Tests.ArtPipelineTests.Character_IsValidHumanoid(&quot;Superhero_Male_FullBody.fbx&quot;)" methodname="Character_IsValidHumanoid" classname="LacViet.Art.Tests.ArtPipelineTests" runstate="Runnable" seed="1926569971" result="Passed" start-time="2026-12-13 07:17:17Z" end-time="2026-12-13 07:17:18Z" duration="0.284152" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1011" name="Character_IsValidHumanoid(&quot;Superhero_Female_FullBody.fbx&quot;)" fullname="LacViet.Art.Tests.ArtPipelineTests.Character_IsValidHumanoid(&quot;Superhero_Female_FullBody.fbx&quot;)" methodname="Character_IsValidHumanoid" classname="LacViet.Art.Tests.ArtPipelineTests" runstate="Runnable" seed="1084886140" result="Passed" start-time="2026-12-13 07:17:18Z" end-time="2026-12-13 07:17:18Z" duration="0.003527" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1017" name="ClipNaming_StripsArmaturePrefix_AndDetectsLoops" fullname="LacViet.Art.Tests.ArtPipelineTests.ClipNaming_StripsArmaturePrefix_AndDetectsLoops" classname="LacViet.Art.Tests.ArtPipelineTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-13 07:17:18Z" end-time="2026-12-13 07:17:18Z" duration="0.002439" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1014" name="ClipNaming_StripsArmaturePrefix_AndDetectsLoops(&quot;Armature|Idle_Loop&quot;,&quot;Idle_Loop&quot;,True)" fullname="LacViet.Art.Tests.ArtPipelineTests.ClipNaming_StripsArmaturePrefix_AndDetectsLoops(&quot;Armature|Idle_Loop&quot;,&quot;Idle_Loop&quot;,True)" methodname="ClipNaming_StripsArmaturePrefix_AndDetectsLoops" classname="LacViet.Art.Tests.ArtPipelineTests" runstate="Runnable" seed="1032554606" result="Passed" start-time="2026-12-13 07:17:18Z" end-time="2026-12-13 07:17:18Z" duration="0.001289" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1015" name="ClipNaming_StripsArmaturePrefix_AndDetectsLoops(&quot;Sword_Attack&quot;,&quot;Sword_Attack&quot;,False)" fullname="LacViet.Art.Tests.ArtPipelineTests.ClipNaming_StripsArmaturePrefix_AndDetectsLoops(&quot;Sword_Attack&quot;,&quot;Sword_Attack&quot;,False)" methodname="ClipNaming_StripsArmaturePrefix_AndDetectsLoops" classname="LacViet.Art.Tests.ArtPipelineTests" runstate="Runnable" seed="916256848" result="Passed" start-time="2026-12-13 07:17:18Z" end-time="2026-12-13 07:17:18Z" duration="0.000175" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1016" name="ClipNaming_StripsArmaturePrefix_AndDetectsLoops(&quot;Armature|Sword_Idle&quot;,&quot;Sword_Idle&quot;,True)" fullname="LacViet.Art.Tests.ArtPipelineTests.ClipNaming_StripsArmaturePrefix_AndDetectsLoops(&quot;Armature|Sword_Idle&quot;,&quot;Sword_Idle&quot;,True)" methodname="ClipNaming_StripsArmaturePrefix_AndDetectsLoops" classname="LacViet.Art.Tests.ArtPipelineTests" runstate="Runnable" seed="2030903436" result="Passed" start-time="2026-12-13 07:17:18Z" end-time="2026-12-13 07:17:18Z" duration="0.000142" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1006" name="GeneratedModels_AreInsideTriangleBudget" fullname="LacViet.Art.Tests.ArtPipelineTests.GeneratedModels_AreInsideTriangleBudget" methodname="GeneratedModels_AreInsideTriangleBudget" classname="LacViet.Art.Tests.ArtPipelineTests" runstate="Runnable" seed="2140771095" result="Passed" start-time="2026-12-13 07:17:18Z" end-time="2026-12-13 07:17:18Z" duration="0.041144" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1007" name="PaletteTexture_IsPointFilteredAndUncompressed" fullname="LacViet.Art.Tests.ArtPipelineTests.PaletteTexture_IsPointFilteredAndUncompressed" methodname="PaletteTexture_IsPointFilteredAndUncompressed" classname="LacViet.Art.Tests.ArtPipelineTests" runstate="Runnable" seed="1923532353" result="Passed" start-time="2026-12-13 07:17:18Z" end-time="2026-12-13 07:17:18Z" duration="0.017556" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1013" name="PostProfiles_HaveExpectedEffects" fullname="LacViet.Art.Tests.ArtPipelineTests.PostProfiles_HaveExpectedEffects" methodname="PostProfiles_HaveExpectedEffects" classname="LacViet.Art.Tests.ArtPipelineTests" runstate="Runnable" seed="894438252" result="Passed" start-time="2026-12-13 07:17:18Z" end-time="2026-12-13 07:17:18Z" duration="0.394616" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[LacViet.Art] Post-processing profiles ready.
+]]></output>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1005" name="Shader_ExistsAndIsSupported" fullname="LacViet.Art.Tests.ArtPipelineTests.Shader_ExistsAndIsSupported" classname="LacViet.Art.Tests.ArtPipelineTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-13 07:17:18Z" end-time="2026-12-13 07:17:18Z" duration="0.168543" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1002" name="Shader_ExistsAndIsSupported(&quot;LacViet/StylizedLit&quot;)" fullname="LacViet.Art.Tests.ArtPipelineTests.Shader_ExistsAndIsSupported(&quot;LacViet/StylizedLit&quot;)" methodname="Shader_ExistsAndIsSupported" classname="LacViet.Art.Tests.ArtPipelineTests" runstate="Runnable" seed="369093120" result="Passed" start-time="2026-12-13 07:17:18Z" end-time="2026-12-13 07:17:18Z" duration="0.166935" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1003" name="Shader_ExistsAndIsSupported(&quot;LacViet/StylizedWater&quot;)" fullname="LacViet.Art.Tests.ArtPipelineTests.Shader_ExistsAndIsSupported(&quot;LacViet/StylizedWater&quot;)" methodname="Shader_ExistsAndIsSupported" classname="LacViet.Art.Tests.ArtPipelineTests" runstate="Runnable" seed="996753320" result="Passed" start-time="2026-12-13 07:17:18Z" end-time="2026-12-13 07:17:18Z" duration="0.000353" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1004" name="Shader_ExistsAndIsSupported(&quot;LacViet/GradientSky&quot;)" fullname="LacViet.Art.Tests.ArtPipelineTests.Shader_ExistsAndIsSupported(&quot;LacViet/GradientSky&quot;)" methodname="Shader_ExistsAndIsSupported" classname="LacViet.Art.Tests.ArtPipelineTests" runstate="Runnable" seed="1305656333" result="Passed" start-time="2026-12-13 07:17:18Z" end-time="2026-12-13 07:17:18Z" duration="0.000221" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1018" name="BeastTests" fullname="LacViet.Art.Tests.BeastTests" classname="LacViet.Art.Tests.BeastTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-13 07:17:18Z" end-time="2026-12-13 07:17:19Z" duration="0.729979" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1024" name="Beast_BuildsOneSkinnedMeshWithinBudget" fullname="LacViet.Art.Tests.BeastTests.Beast_BuildsOneSkinnedMeshWithinBudget" classname="LacViet.Art.Tests.BeastTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-13 07:17:18Z" end-time="2026-12-13 07:17:19Z" duration="0.680882" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1019" name="Beast_BuildsOneSkinnedMeshWithinBudget(&quot;Beast_Ho&quot;)" fullname="LacViet.Art.Tests.BeastTests.Beast_BuildsOneSkinnedMeshWithinBudget(&quot;Beast_Ho&quot;)" methodname="Beast_BuildsOneSkinnedMeshWithinBudget" classname="LacViet.Art.Tests.BeastTests" runstate="Runnable" seed="1571457426" result="Passed" start-time="2026-12-13 07:17:18Z" end-time="2026-12-13 07:17:19Z" duration="0.415833" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1020" name="Beast_BuildsOneSkinnedMeshWithinBudget(&quot;Beast_TrauRung&quot;)" fullname="LacViet.Art.Tests.BeastTests.Beast_BuildsOneSkinnedMeshWithinBudget(&quot;Beast_TrauRung&quot;)" methodname="Beast_BuildsOneSkinnedMeshWithinBudget" classname="LacViet.Art.Tests.BeastTests" runstate="Runnable" seed="393743287" result="Passed" start-time="2026-12-13 07:17:19Z" end-time="2026-12-13 07:17:19Z" duration="0.049155" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1021" name="Beast_BuildsOneSkinnedMeshWithinBudget(&quot;Beast_Khi&quot;)" fullname="LacViet.Art.Tests.BeastTests.Beast_BuildsOneSkinnedMeshWithinBudget(&quot;Beast_Khi&quot;)" methodname="Beast_BuildsOneSkinnedMeshWithinBudget" classname="LacViet.Art.Tests.BeastTests" runstate="Runnable" seed="744134831" result="Passed" start-time="2026-12-13 07:17:19Z" end-time="2026-12-13 07:17:19Z" duration="0.108811" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1022" name="Beast_BuildsOneSkinnedMeshWithinBudget(&quot;Beast_Ran&quot;)" fullname="LacViet.Art.Tests.BeastTests.Beast_BuildsOneSkinnedMeshWithinBudget(&quot;Beast_Ran&quot;)" methodname="Beast_BuildsOneSkinnedMeshWithinBudget" classname="LacViet.Art.Tests.BeastTests" runstate="Runnable" seed="37750043" result="Passed" start-time="2026-12-13 07:17:19Z" end-time="2026-12-13 07:17:19Z" duration="0.040926" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1023" name="Beast_BuildsOneSkinnedMeshWithinBudget(&quot;Boss_ThuongLuong&quot;)" fullname="LacViet.Art.Tests.BeastTests.Beast_BuildsOneSkinnedMeshWithinBudget(&quot;Boss_ThuongLuong&quot;)" methodname="Beast_BuildsOneSkinnedMeshWithinBudget" classname="LacViet.Art.Tests.BeastTests" runstate="Runnable" seed="646605606" result="Passed" start-time="2026-12-13 07:17:19Z" end-time="2026-12-13 07:17:19Z" duration="0.065044" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1031" name="LegPose_TrotPairsAreOpposite" fullname="LacViet.Art.Tests.BeastTests.LegPose_TrotPairsAreOpposite" methodname="LegPose_TrotPairsAreOpposite" classname="LacViet.Art.Tests.BeastTests" runstate="Runnable" seed="1385108295" result="Passed" start-time="2026-12-13 07:17:19Z" end-time="2026-12-13 07:17:19Z" duration="0.000755" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1032" name="Prefabs_AreBuilt" fullname="LacViet.Art.Tests.BeastTests.Prefabs_AreBuilt" methodname="Prefabs_AreBuilt" classname="LacViet.Art.Tests.BeastTests" runstate="Runnable" seed="1439823248" result="Passed" start-time="2026-12-13 07:17:19Z" end-time="2026-12-13 07:17:19Z" duration="0.021227" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1030" name="Rig_MovesWhenWalking_AndDies" fullname="LacViet.Art.Tests.BeastTests.Rig_MovesWhenWalking_AndDies" classname="LacViet.Art.Tests.BeastTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-13 07:17:19Z" end-time="2026-12-13 07:17:19Z" duration="0.025820" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1025" name="Rig_MovesWhenWalking_AndDies(&quot;Beast_Ho&quot;)" fullname="LacViet.Art.Tests.BeastTests.Rig_MovesWhenWalking_AndDies(&quot;Beast_Ho&quot;)" methodname="Rig_MovesWhenWalking_AndDies" classname="LacViet.Art.Tests.BeastTests" runstate="Runnable" seed="140859672" result="Passed" start-time="2026-12-13 07:17:19Z" end-time="2026-12-13 07:17:19Z" duration="0.008978" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1026" name="Rig_MovesWhenWalking_AndDies(&quot;Beast_TrauRung&quot;)" fullname="LacViet.Art.Tests.BeastTests.Rig_MovesWhenWalking_AndDies(&quot;Beast_TrauRung&quot;)" methodname="Rig_MovesWhenWalking_AndDies" classname="LacViet.Art.Tests.BeastTests" runstate="Runnable" seed="714198516" result="Passed" start-time="2026-12-13 07:17:19Z" end-time="2026-12-13 07:17:19Z" duration="0.003182" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1027" name="Rig_MovesWhenWalking_AndDies(&quot;Beast_Khi&quot;)" fullname="LacViet.Art.Tests.BeastTests.Rig_MovesWhenWalking_AndDies(&quot;Beast_Khi&quot;)" methodname="Rig_MovesWhenWalking_AndDies" classname="LacViet.Art.Tests.BeastTests" runstate="Runnable" seed="1553367696" result="Passed" start-time="2026-12-13 07:17:19Z" end-time="2026-12-13 07:17:19Z" duration="0.002746" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1028" name="Rig_MovesWhenWalking_AndDies(&quot;Beast_Ran&quot;)" fullname="LacViet.Art.Tests.BeastTests.Rig_MovesWhenWalking_AndDies(&quot;Beast_Ran&quot;)" methodname="Rig_MovesWhenWalking_AndDies" classname="LacViet.Art.Tests.BeastTests" runstate="Runnable" seed="1745108057" result="Passed" start-time="2026-12-13 07:17:19Z" end-time="2026-12-13 07:17:19Z" duration="0.004727" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1029" name="Rig_MovesWhenWalking_AndDies(&quot;Boss_ThuongLuong&quot;)" fullname="LacViet.Art.Tests.BeastTests.Rig_MovesWhenWalking_AndDies(&quot;Boss_ThuongLuong&quot;)" methodname="Rig_MovesWhenWalking_AndDies" classname="LacViet.Art.Tests.BeastTests" runstate="Runnable" seed="157872263" result="Passed" start-time="2026-12-13 07:17:19Z" end-time="2026-12-13 07:17:19Z" duration="0.004757" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1033" name="CostumeTests" fullname="LacViet.Art.Tests.CostumeTests" classname="LacViet.Art.Tests.CostumeTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-13 07:17:19Z" end-time="2026-12-13 07:17:21Z" duration="1.842578" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1035" name="DefaultSpecs_UseOnlyPaletteColours" fullname="LacViet.Art.Tests.CostumeTests.DefaultSpecs_UseOnlyPaletteColours" methodname="DefaultSpecs_UseOnlyPaletteColours" classname="LacViet.Art.Tests.CostumeTests" runstate="Runnable" seed="1970813627" result="Passed" start-time="2026-12-13 07:17:19Z" end-time="2026-12-13 07:17:19Z" duration="0.003482" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1041" name="Generator_BuildsEveryPieceWithinBudget" fullname="LacViet.Art.Tests.CostumeTests.Generator_BuildsEveryPieceWithinBudget" classname="LacViet.Art.Tests.CostumeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-13 07:17:19Z" end-time="2026-12-13 07:17:20Z" duration="1.299124" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1037" name="Generator_BuildsEveryPieceWithinBudget(&quot;male&quot;)" fullname="LacViet.Art.Tests.CostumeTests.Generator_BuildsEveryPieceWithinBudget(&quot;male&quot;)" methodname="Generator_BuildsEveryPieceWithinBudget" classname="LacViet.Art.Tests.CostumeTests" runstate="Runnable" seed="789467007" result="Passed" start-time="2026-12-13 07:17:19Z" end-time="2026-12-13 07:17:19Z" duration="0.326978" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1038" name="Generator_BuildsEveryPieceWithinBudget(&quot;female&quot;)" fullname="LacViet.Art.Tests.CostumeTests.Generator_BuildsEveryPieceWithinBudget(&quot;female&quot;)" methodname="Generator_BuildsEveryPieceWithinBudget" classname="LacViet.Art.Tests.CostumeTests" runstate="Runnable" seed="1489191605" result="Passed" start-time="2026-12-13 07:17:19Z" end-time="2026-12-13 07:17:20Z" duration="0.342536" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1039" name="Generator_BuildsEveryPieceWithinBudget(&quot;general&quot;)" fullname="LacViet.Art.Tests.CostumeTests.Generator_BuildsEveryPieceWithinBudget(&quot;general&quot;)" methodname="Generator_BuildsEveryPieceWithinBudget" classname="LacViet.Art.Tests.CostumeTests" runstate="Runnable" seed="20846462" result="Passed" start-time="2026-12-13 07:17:20Z" end-time="2026-12-13 07:17:20Z" duration="0.280576" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1040" name="Generator_BuildsEveryPieceWithinBudget(&quot;female_hat&quot;)" fullname="LacViet.Art.Tests.CostumeTests.Generator_BuildsEveryPieceWithinBudget(&quot;female_hat&quot;)" methodname="Generator_BuildsEveryPieceWithinBudget" classname="LacViet.Art.Tests.CostumeTests" runstate="Runnable" seed="1023312588" result="Passed" start-time="2026-12-13 07:17:20Z" end-time="2026-12-13 07:17:20Z" duration="0.348068" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1036" name="MakeWeight_IsSortedAndNormalised" fullname="LacViet.Art.Tests.CostumeTests.MakeWeight_IsSortedAndNormalised" methodname="MakeWeight_IsSortedAndNormalised" classname="LacViet.Art.Tests.CostumeTests" runstate="Runnable" seed="591607290" result="Passed" start-time="2026-12-13 07:17:20Z" end-time="2026-12-13 07:17:20Z" duration="0.000551" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1034" name="PaletteSwatches_MatchPythonPalette" fullname="LacViet.Art.Tests.CostumeTests.PaletteSwatches_MatchPythonPalette" methodname="PaletteSwatches_MatchPythonPalette" classname="LacViet.Art.Tests.CostumeTests" runstate="Runnable" seed="1415163" result="Passed" start-time="2026-12-13 07:17:20Z" end-time="2026-12-13 07:17:21Z" duration="0.461646" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1042" name="Prefabs_AreBuiltWithCostumeAndHair" fullname="LacViet.Art.Tests.CostumeTests.Prefabs_AreBuiltWithCostumeAndHair" methodname="Prefabs_AreBuiltWithCostumeAndHair" classname="LacViet.Art.Tests.CostumeTests" runstate="Runnable" seed="1595555102" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.076087" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1059" name="LacViet.Tests.AI.EditMode.dll" fullname="D:/Claude code/lacviet-sinhtu/Library/ScriptAssemblies/LacViet.Tests.AI.EditMode.dll" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.030981" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="10824" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1060" name="LacViet" fullname="LacViet" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.030470" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1061" name="Tests" fullname="LacViet.Tests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.030276" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1047" name="BotBrainTests" fullname="LacViet.Tests.BotBrainTests" classname="LacViet.Tests.BotBrainTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.029986" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1057" name="Dead_DoesNothing" fullname="LacViet.Tests.BotBrainTests.Dead_DoesNothing" methodname="Dead_DoesNothing" classname="LacViet.Tests.BotBrainTests" runstate="Runnable" seed="661955530" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.004988" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1055" name="Defence_LateReactionToFinishedSwing_IsDropped" fullname="LacViet.Tests.BotBrainTests.Defence_LateReactionToFinishedSwing_IsDropped" methodname="Defence_LateReactionToFinishedSwing_IsDropped" classname="LacViet.Tests.BotBrainTests" runstate="Runnable" seed="1219683346" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.003652" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1054" name="Defence_ReactsOnlyAfterReactionTime" fullname="LacViet.Tests.BotBrainTests.Defence_ReactsOnlyAfterReactionTime" methodname="Defence_ReactsOnlyAfterReactionTime" classname="LacViet.Tests.BotBrainTests" runstate="Runnable" seed="1250770590" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.001059" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1050" name="FarTarget_Chases_WithSprint" fullname="LacViet.Tests.BotBrainTests.FarTarget_Chases_WithSprint" methodname="FarTarget_Chases_WithSprint" classname="LacViet.Tests.BotBrainTests" runstate="Runnable" seed="1991631076" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000606" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1049" name="IdleWatchdog_ForcesMovementWhenBodyDoesNotMove" fullname="LacViet.Tests.BotBrainTests.IdleWatchdog_ForcesMovementWhenBodyDoesNotMove" methodname="IdleWatchdog_ForcesMovementWhenBodyDoesNotMove" classname="LacViet.Tests.BotBrainTests" runstate="Runnable" seed="1826540016" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.002214" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1052" name="LowHealth_Retreats_ThenComesBack" fullname="LacViet.Tests.BotBrainTests.LowHealth_Retreats_ThenComesBack" methodname="LowHealth_Retreats_ThenComesBack" classname="LacViet.Tests.BotBrainTests" runstate="Runnable" seed="2009038146" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000960" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1048" name="NoTarget_Wanders_AndNeverIdlesBeyondLimit" fullname="LacViet.Tests.BotBrainTests.NoTarget_Wanders_AndNeverIdlesBeyondLimit" methodname="NoTarget_Wanders_AndNeverIdlesBeyondLimit" classname="LacViet.Tests.BotBrainTests" runstate="Runnable" seed="794308100" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.001943" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1058" name="Presets_AreValid_AndHarderIsFaster" fullname="LacViet.Tests.BotBrainTests.Presets_AreValid_AndHarderIsFaster" methodname="Presets_AreValid_AndHarderIsFaster" classname="LacViet.Tests.BotBrainTests" runstate="Runnable" seed="868363436" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.001121" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1056" name="SameSeed_SameDecisions" fullname="LacViet.Tests.BotBrainTests.SameSeed_SameDecisions" methodname="SameSeed_SameDecisions" classname="LacViet.Tests.BotBrainTests" runstate="Runnable" seed="619986087" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.008408" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1051" name="TargetInRange_FightsAndAttacks" fullname="LacViet.Tests.BotBrainTests.TargetInRange_FightsAndAttacks" methodname="TargetInRange_FightsAndAttacks" classname="LacViet.Tests.BotBrainTests" runstate="Runnable" seed="1185854036" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000809" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1053" name="Unarmed_SeeksNearbyWeapon_AndPicksItUp" fullname="LacViet.Tests.BotBrainTests.Unarmed_SeeksNearbyWeapon_AndPicksItUp" methodname="Unarmed_SeeksNearbyWeapon_AndPicksItUp" classname="LacViet.Tests.BotBrainTests" runstate="Runnable" seed="1107013689" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000973" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1113" name="LacViet.Tests.Combat.EditMode.dll" fullname="D:/Claude code/lacviet-sinhtu/Library/ScriptAssemblies/LacViet.Tests.Combat.EditMode.dll" runstate="Runnable" testcasecount="45" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.043018" total="45" passed="45" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="10824" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1114" name="LacViet" fullname="LacViet" runstate="Runnable" testcasecount="45" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.042769" total="45" passed="45" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1115" name="Tests" fullname="LacViet.Tests" runstate="Runnable" testcasecount="45" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.042552" total="45" passed="45" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1062" name="CombatConfigTests" fullname="LacViet.Tests.CombatConfigTests" classname="LacViet.Tests.CombatConfigTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.006732" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1064" name="AllWeaponPresets_AreValidAndDistinct" fullname="LacViet.Tests.CombatConfigTests.AllWeaponPresets_AreValidAndDistinct" methodname="AllWeaponPresets_AreValidAndDistinct" classname="LacViet.Tests.CombatConfigTests" runstate="Runnable" seed="364919356" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.003313" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1063" name="DefaultConfigs_AreValid" fullname="LacViet.Tests.CombatConfigTests.DefaultConfigs_AreValid" methodname="DefaultConfigs_AreValid" classname="LacViet.Tests.CombatConfigTests" runstate="Runnable" seed="2129090476" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.001412" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1065" name="Validate_CatchesBadNumbers" fullname="LacViet.Tests.CombatConfigTests.Validate_CatchesBadNumbers" methodname="Validate_CatchesBadNumbers" classname="LacViet.Tests.CombatConfigTests" runstate="Runnable" seed="1417864090" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000956" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1066" name="ComboControllerTests" fullname="LacViet.Tests.ComboControllerTests" classname="LacViet.Tests.ComboControllerTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.011101" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1078" name="Cancel_ResetsEverything" fullname="LacViet.Tests.ComboControllerTests.Cancel_ResetsEverything" methodname="Cancel_ResetsEverything" classname="LacViet.Tests.ComboControllerTests" runstate="Runnable" seed="304851171" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.002117" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1079" name="CommittedOnlyDuringWindupAndActive" fullname="LacViet.Tests.ComboControllerTests.CommittedOnlyDuringWindupAndActive" methodname="CommittedOnlyDuringWindupAndActive" classname="LacViet.Tests.ComboControllerTests" runstate="Runnable" seed="2028708505" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000617" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1077" name="DisallowedStart_StaysBufferedBriefly" fullname="LacViet.Tests.ComboControllerTests.DisallowedStart_StaysBufferedBriefly" methodname="DisallowedStart_StaysBufferedBriefly" classname="LacViet.Tests.ComboControllerTests" runstate="Runnable" seed="1269299039" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000523" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1075" name="Heavy_CanCancelLightRecovery" fullname="LacViet.Tests.ComboControllerTests.Heavy_CanCancelLightRecovery" methodname="Heavy_CanCancelLightRecovery" classname="LacViet.Tests.ComboControllerTests" runstate="Runnable" seed="1275831864" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000390" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1074" name="Heavy_StartsFromIdle_AndLightAfterHeavyRestartsCombo" fullname="LacViet.Tests.ComboControllerTests.Heavy_StartsFromIdle_AndLightAfterHeavyRestartsCombo" methodname="Heavy_StartsFromIdle_AndLightAfterHeavyRestartsCombo" classname="LacViet.Tests.ComboControllerTests" runstate="Runnable" seed="39976330" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000841" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1067" name="LightPress_StartsFirstStepImmediately" fullname="LacViet.Tests.ComboControllerTests.LightPress_StartsFirstStepImmediately" methodname="LightPress_StartsFirstStepImmediately" classname="LacViet.Tests.ComboControllerTests" runstate="Runnable" seed="467354647" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000653" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1076" name="NotEnoughStamina_DoesNotStart" fullname="LacViet.Tests.ComboControllerTests.NotEnoughStamina_DoesNotStart" methodname="NotEnoughStamina_DoesNotStart" classname="LacViet.Tests.ComboControllerTests" runstate="Runnable" seed="1170869495" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000435" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1068" name="Phases_FollowConfiguredDurations" fullname="LacViet.Tests.ComboControllerTests.Phases_FollowConfiguredDurations" methodname="Phases_FollowConfiguredDurations" classname="LacViet.Tests.ComboControllerTests" runstate="Runnable" seed="1978327907" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000402" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1072" name="PressDuringActive_IsBufferedIntoNextStep" fullname="LacViet.Tests.ComboControllerTests.PressDuringActive_IsBufferedIntoNextStep" methodname="PressDuringActive_IsBufferedIntoNextStep" classname="LacViet.Tests.ComboControllerTests" runstate="Runnable" seed="2092301064" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000516" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1069" name="PressInRecovery_ChainsThroughComboAndWraps" fullname="LacViet.Tests.ComboControllerTests.PressInRecovery_ChainsThroughComboAndWraps" methodname="PressInRecovery_ChainsThroughComboAndWraps" classname="LacViet.Tests.ComboControllerTests" runstate="Runnable" seed="1191761000" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000477" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1070" name="PressShortlyAfterSwing_ContinuesCombo" fullname="LacViet.Tests.ComboControllerTests.PressShortlyAfterSwing_ContinuesCombo" methodname="PressShortlyAfterSwing_ContinuesCombo" classname="LacViet.Tests.ComboControllerTests" runstate="Runnable" seed="2121085725" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000482" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1073" name="PressTooEarly_IsDropped" fullname="LacViet.Tests.ComboControllerTests.PressTooEarly_IsDropped" methodname="PressTooEarly_IsDropped" classname="LacViet.Tests.ComboControllerTests" runstate="Runnable" seed="1794009350" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000521" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1071" name="PressTooLate_RestartsCombo" fullname="LacViet.Tests.ComboControllerTests.PressTooLate_RestartsCombo" methodname="PressTooLate_RestartsCombo" classname="LacViet.Tests.ComboControllerTests" runstate="Runnable" seed="1277706812" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000383" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1080" name="DamageCalculatorTests" fullname="LacViet.Tests.DamageCalculatorTests" classname="LacViet.Tests.DamageCalculatorTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.008400" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1085" name="Block_FromBehind_IsACleanHit" fullname="LacViet.Tests.DamageCalculatorTests.Block_FromBehind_IsACleanHit" methodname="Block_FromBehind_IsACleanHit" classname="LacViet.Tests.DamageCalculatorTests" runstate="Runnable" seed="1820066305" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.001330" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1083" name="Block_HeavyAttackIsReducedLess" fullname="LacViet.Tests.DamageCalculatorTests.Block_HeavyAttackIsReducedLess" methodname="Block_HeavyAttackIsReducedLess" classname="LacViet.Tests.DamageCalculatorTests" runstate="Runnable" seed="298277604" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000495" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1082" name="Block_ReducesDamageAndCostsStamina" fullname="LacViet.Tests.DamageCalculatorTests.Block_ReducesDamageAndCostsStamina" methodname="Block_ReducesDamageAndCostsStamina" classname="LacViet.Tests.DamageCalculatorTests" runstate="Runnable" seed="1261824463" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000472" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1084" name="Block_WithoutStamina_BreaksGuard" fullname="LacViet.Tests.DamageCalculatorTests.Block_WithoutStamina_BreaksGuard" methodname="Block_WithoutStamina_BreaksGuard" classname="LacViet.Tests.DamageCalculatorTests" runstate="Runnable" seed="1700579532" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000481" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1081" name="CleanHit_FullDamageAndHitStun" fullname="LacViet.Tests.DamageCalculatorTests.CleanHit_FullDamageAndHitStun" methodname="CleanHit_FullDamageAndHitStun" classname="LacViet.Tests.DamageCalculatorTests" runstate="Runnable" seed="667130007" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000413" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1088" name="DodgeInvulnerability_AvoidsHit" fullname="LacViet.Tests.DamageCalculatorTests.DodgeInvulnerability_AvoidsHit" methodname="DodgeInvulnerability_AvoidsHit" classname="LacViet.Tests.DamageCalculatorTests" runstate="Runnable" seed="1695004781" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.001072" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1087" name="Parry_HeavyWhenDisabled_FallsBackToBlock" fullname="LacViet.Tests.DamageCalculatorTests.Parry_HeavyWhenDisabled_FallsBackToBlock" methodname="Parry_HeavyWhenDisabled_FallsBackToBlock" classname="LacViet.Tests.DamageCalculatorTests" runstate="Runnable" seed="520287561" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000402" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1086" name="Parry_NoDamageAndStunsAttacker" fullname="LacViet.Tests.DamageCalculatorTests.Parry_NoDamageAndStunsAttacker" methodname="Parry_NoDamageAndStunsAttacker" classname="LacViet.Tests.DamageCalculatorTests" runstate="Runnable" seed="1090509605" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000550" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1089" name="Unblockable_IgnoresGuardAndInvulnerability" fullname="LacViet.Tests.DamageCalculatorTests.Unblockable_IgnoresGuardAndInvulnerability" methodname="Unblockable_IgnoresGuardAndInvulnerability" classname="LacViet.Tests.DamageCalculatorTests" runstate="Runnable" seed="774825600" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000547" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1090" name="ZeroDamage_IsIgnored" fullname="LacViet.Tests.DamageCalculatorTests.ZeroDamage_IsIgnored" methodname="ZeroDamage_IsIgnored" classname="LacViet.Tests.DamageCalculatorTests" runstate="Runnable" seed="1095346483" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000354" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1091" name="GuardAndMathTests" fullname="LacViet.Tests.GuardAndMathTests" classname="LacViet.Tests.GuardAndMathTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.005431" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1099" name="AttackButton_TapIsLightOnRelease_HoldIsHeavyOnce" fullname="LacViet.Tests.GuardAndMathTests.AttackButton_TapIsLightOnRelease_HoldIsHeavyOnce" methodname="AttackButton_TapIsLightOnRelease_HoldIsHeavyOnce" classname="LacViet.Tests.GuardAndMathTests" runstate="Runnable" seed="2088712647" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000568" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1095" name="Cone_HitsInFrontWithinRange" fullname="LacViet.Tests.GuardAndMathTests.Cone_HitsInFrontWithinRange" methodname="Cone_HitsInFrontWithinRange" classname="LacViet.Tests.GuardAndMathTests" runstate="Runnable" seed="1491360329" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000753" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1096" name="Cone_RejectsBehindAndOutsideArc" fullname="LacViet.Tests.GuardAndMathTests.Cone_RejectsBehindAndOutsideArc" methodname="Cone_RejectsBehindAndOutsideArc" classname="LacViet.Tests.GuardAndMathTests" runstate="Runnable" seed="778302102" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000473" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1097" name="Cone_RejectsLargeHeightDifference" fullname="LacViet.Tests.GuardAndMathTests.Cone_RejectsLargeHeightDifference" methodname="Cone_RejectsLargeHeightDifference" classname="LacViet.Tests.GuardAndMathTests" runstate="Runnable" seed="1565930444" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000339" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1098" name="Facing_UsesBlockArc" fullname="LacViet.Tests.GuardAndMathTests.Facing_UsesBlockArc" methodname="Facing_UsesBlockArc" classname="LacViet.Tests.GuardAndMathTests" runstate="Runnable" seed="424952035" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000538" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1094" name="Guard_CannotBlockWhenNotAllowed" fullname="LacViet.Tests.GuardAndMathTests.Guard_CannotBlockWhenNotAllowed" methodname="Guard_CannotBlockWhenNotAllowed" classname="LacViet.Tests.GuardAndMathTests" runstate="Runnable" seed="1147050530" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000364" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1093" name="Guard_MashingDoesNotGiveNewParryWindowDuringCooldown" fullname="LacViet.Tests.GuardAndMathTests.Guard_MashingDoesNotGiveNewParryWindowDuringCooldown" methodname="Guard_MashingDoesNotGiveNewParryWindowDuringCooldown" classname="LacViet.Tests.GuardAndMathTests" runstate="Runnable" seed="1290194139" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000350" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1092" name="Guard_ParryWindowOnlyRightAfterRaising" fullname="LacViet.Tests.GuardAndMathTests.Guard_ParryWindowOnlyRightAfterRaising" methodname="Guard_ParryWindowOnlyRightAfterRaising" classname="LacViet.Tests.GuardAndMathTests" runstate="Runnable" seed="1080447571" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000232" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1100" name="QingGongAndInventoryTests" fullname="LacViet.Tests.QingGongAndInventoryTests" classname="LacViet.Tests.QingGongAndInventoryTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.005957" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1102" name="AirJump_FailsWithoutPower" fullname="LacViet.Tests.QingGongAndInventoryTests.AirJump_FailsWithoutPower" methodname="AirJump_FailsWithoutPower" classname="LacViet.Tests.QingGongAndInventoryTests" runstate="Runnable" seed="105270399" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.001321" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1101" name="AirJump_NeedsMinAirTime_LimitedCount_CostsPower" fullname="LacViet.Tests.QingGongAndInventoryTests.AirJump_NeedsMinAirTime_LimitedCount_CostsPower" methodname="AirJump_NeedsMinAirTime_LimitedCount_CostsPower" classname="LacViet.Tests.QingGongAndInventoryTests" runstate="Runnable" seed="1244065704" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000599" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1103" name="Glide_OnlyWhileHoldingAndFalling_DrainsAndStopsWhenEmpty" fullname="LacViet.Tests.QingGongAndInventoryTests.Glide_OnlyWhileHoldingAndFalling_DrainsAndStopsWhenEmpty" methodname="Glide_OnlyWhileHoldingAndFalling_DrainsAndStopsWhenEmpty" classname="LacViet.Tests.QingGongAndInventoryTests" runstate="Runnable" seed="1196242499" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000614" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1105" name="Inventory_CycleGoesThroughSlotsAndBareHands" fullname="LacViet.Tests.QingGongAndInventoryTests.Inventory_CycleGoesThroughSlotsAndBareHands" methodname="Inventory_CycleGoesThroughSlotsAndBareHands" classname="LacViet.Tests.QingGongAndInventoryTests" runstate="Runnable" seed="1917791030" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.001154" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1104" name="Inventory_FillsSlotsThenSwapsEquipped" fullname="LacViet.Tests.QingGongAndInventoryTests.Inventory_FillsSlotsThenSwapsEquipped" methodname="Inventory_FillsSlotsThenSwapsEquipped" classname="LacViet.Tests.QingGongAndInventoryTests" runstate="Runnable" seed="129674018" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000877" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1106" name="ResourceAndHealthTests" fullname="LacViet.Tests.ResourceAndHealthTests" classname="LacViet.Tests.ResourceAndHealthTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.003826" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1110" name="Health_ArmorAbsorbsFractionUntilDepleted" fullname="LacViet.Tests.ResourceAndHealthTests.Health_ArmorAbsorbsFractionUntilDepleted" methodname="Health_ArmorAbsorbsFractionUntilDepleted" classname="LacViet.Tests.ResourceAndHealthTests" runstate="Runnable" seed="2076994539" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000685" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1111" name="Health_BypassArmor" fullname="LacViet.Tests.ResourceAndHealthTests.Health_BypassArmor" methodname="Health_BypassArmor" classname="LacViet.Tests.ResourceAndHealthTests" runstate="Runnable" seed="1530400284" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000238" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1112" name="Health_DiesAtZeroAndIgnoresFurtherDamageAndHealing" fullname="LacViet.Tests.ResourceAndHealthTests.Health_DiesAtZeroAndIgnoresFurtherDamageAndHealing" methodname="Health_DiesAtZeroAndIgnoresFurtherDamageAndHealing" classname="LacViet.Tests.ResourceAndHealthTests" runstate="Runnable" seed="1791786077" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000644" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1108" name="ResourcePool_RegenWaitsForDelay" fullname="LacViet.Tests.ResourceAndHealthTests.ResourcePool_RegenWaitsForDelay" methodname="ResourcePool_RegenWaitsForDelay" classname="LacViet.Tests.ResourceAndHealthTests" runstate="Runnable" seed="1774271550" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000309" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1109" name="ResourcePool_SpendClampsAtZero" fullname="LacViet.Tests.ResourceAndHealthTests.ResourcePool_SpendClampsAtZero" methodname="ResourcePool_SpendClampsAtZero" classname="LacViet.Tests.ResourceAndHealthTests" runstate="Runnable" seed="1455365163" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000219" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1107" name="ResourcePool_TrySpend_FailsWhenNotEnough" fullname="LacViet.Tests.ResourceAndHealthTests.ResourcePool_TrySpend_FailsWhenNotEnough" methodname="ResourcePool_TrySpend_FailsWhenNotEnough" classname="LacViet.Tests.ResourceAndHealthTests" runstate="Runnable" seed="2076969086" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000216" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1140" name="LacViet.Tests.EditMode.dll" fullname="D:/Claude code/lacviet-sinhtu/Library/ScriptAssemblies/LacViet.Tests.EditMode.dll" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.027269" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="10824" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1141" name="LacViet" fullname="LacViet" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.027024" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1142" name="Tests" fullname="LacViet.Tests" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.026845" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1116" name="ConfigTests" fullname="LacViet.Tests.ConfigTests" classname="LacViet.Tests.ConfigTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.017173" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1119" name="CameraConfig_DefaultsAreValid" fullname="LacViet.Tests.ConfigTests.CameraConfig_DefaultsAreValid" methodname="CameraConfig_DefaultsAreValid" classname="LacViet.Tests.ConfigTests" runstate="Runnable" seed="1048618383" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000915" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1117" name="MovementConfig_DefaultsAreValid" fullname="LacViet.Tests.ConfigTests.MovementConfig_DefaultsAreValid" methodname="MovementConfig_DefaultsAreValid" classname="LacViet.Tests.ConfigTests" runstate="Runnable" seed="347558450" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.001239" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1118" name="MovementConfig_DetectsBadValues" fullname="LacViet.Tests.ConfigTests.MovementConfig_DetectsBadValues" methodname="MovementConfig_DetectsBadValues" classname="LacViet.Tests.ConfigTests" runstate="Runnable" seed="1879912616" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000601" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1121" name="OrbitMath_ClampsPitchAndWrapsYaw" fullname="LacViet.Tests.ConfigTests.OrbitMath_ClampsPitchAndWrapsYaw" methodname="OrbitMath_ClampsPitchAndWrapsYaw" classname="LacViet.Tests.ConfigTests" runstate="Runnable" seed="1677283383" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000415" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1122" name="OrbitMath_DesiredPosition_IsBehindPivotAtDistance" fullname="LacViet.Tests.ConfigTests.OrbitMath_DesiredPosition_IsBehindPivotAtDistance" methodname="OrbitMath_DesiredPosition_IsBehindPivotAtDistance" classname="LacViet.Tests.ConfigTests" runstate="Runnable" seed="1777996890" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.001437" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1120" name="ProjectConfigAssets_IfPresent_AreValid" fullname="LacViet.Tests.ConfigTests.ProjectConfigAssets_IfPresent_AreValid" methodname="ProjectConfigAssets_IfPresent_AreValid" classname="LacViet.Tests.ConfigTests" runstate="Runnable" seed="536389227" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.011068" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1123" name="MovementLogicTests" fullname="LacViet.Tests.MovementLogicTests" classname="LacViet.Tests.MovementLogicTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.009190" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1129" name="ApplyGravity_IsLimitedByTerminalSpeed" fullname="LacViet.Tests.MovementLogicTests.ApplyGravity_IsLimitedByTerminalSpeed" methodname="ApplyGravity_IsLimitedByTerminalSpeed" classname="LacViet.Tests.MovementLogicTests" runstate="Runnable" seed="1397091385" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000300" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1137" name="Dodge_CooldownBlocksThenAllows" fullname="LacViet.Tests.MovementLogicTests.Dodge_CooldownBlocksThenAllows" methodname="Dodge_CooldownBlocksThenAllows" classname="LacViet.Tests.MovementLogicTests" runstate="Runnable" seed="1056044885" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.001005" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1136" name="Dodge_CoversConfiguredDistanceExactly" fullname="LacViet.Tests.MovementLogicTests.Dodge_CoversConfiguredDistanceExactly" methodname="Dodge_CoversConfiguredDistanceExactly" classname="LacViet.Tests.MovementLogicTests" runstate="Runnable" seed="1731292402" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000522" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1138" name="Dodge_InvulnerabilityWindowMatchesConfig" fullname="LacViet.Tests.MovementLogicTests.Dodge_InvulnerabilityWindowMatchesConfig" methodname="Dodge_InvulnerabilityWindowMatchesConfig" classname="LacViet.Tests.MovementLogicTests" runstate="Runnable" seed="407653309" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000474" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1139" name="Dodge_ZeroDirection_IsRejected" fullname="LacViet.Tests.MovementLogicTests.Dodge_ZeroDirection_IsRejected" methodname="Dodge_ZeroDirection_IsRejected" classname="LacViet.Tests.MovementLogicTests" runstate="Runnable" seed="1476057531" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000230" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1134" name="JumpTimer_AfterCoyoteExpires_NoJump" fullname="LacViet.Tests.MovementLogicTests.JumpTimer_AfterCoyoteExpires_NoJump" methodname="JumpTimer_AfterCoyoteExpires_NoJump" classname="LacViet.Tests.MovementLogicTests" runstate="Runnable" seed="416897152" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000325" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1131" name="JumpTimer_BufferedPressBeforeLanding_JumpsOnLanding" fullname="LacViet.Tests.MovementLogicTests.JumpTimer_BufferedPressBeforeLanding_JumpsOnLanding" methodname="JumpTimer_BufferedPressBeforeLanding_JumpsOnLanding" classname="LacViet.Tests.MovementLogicTests" runstate="Runnable" seed="905928473" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000276" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1133" name="JumpTimer_CoyoteTime_AllowsLateJump" fullname="LacViet.Tests.MovementLogicTests.JumpTimer_CoyoteTime_AllowsLateJump" methodname="JumpTimer_CoyoteTime_AllowsLateJump" classname="LacViet.Tests.MovementLogicTests" runstate="Runnable" seed="456630941" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000215" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1130" name="JumpTimer_GroundedPress_JumpsImmediately" fullname="LacViet.Tests.MovementLogicTests.JumpTimer_GroundedPress_JumpsImmediately" methodname="JumpTimer_GroundedPress_JumpsImmediately" classname="LacViet.Tests.MovementLogicTests" runstate="Runnable" seed="1440666980" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000138" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1135" name="JumpTimer_NoDoubleJumpInAir" fullname="LacViet.Tests.MovementLogicTests.JumpTimer_NoDoubleJumpInAir" methodname="JumpTimer_NoDoubleJumpInAir" classname="LacViet.Tests.MovementLogicTests" runstate="Runnable" seed="1182769536" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000196" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1132" name="JumpTimer_PressTooEarly_IsForgotten" fullname="LacViet.Tests.MovementLogicTests.JumpTimer_PressTooEarly_IsForgotten" methodname="JumpTimer_PressTooEarly_IsForgotten" classname="LacViet.Tests.MovementLogicTests" runstate="Runnable" seed="788254369" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000186" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1125" name="JumpVelocity_InvalidInputs_ReturnZero" fullname="LacViet.Tests.MovementLogicTests.JumpVelocity_InvalidInputs_ReturnZero" methodname="JumpVelocity_InvalidInputs_ReturnZero" classname="LacViet.Tests.MovementLogicTests" runstate="Runnable" seed="395032244" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000307" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1124" name="JumpVelocity_ReachesConfiguredHeight" fullname="LacViet.Tests.MovementLogicTests.JumpVelocity_ReachesConfiguredHeight" methodname="JumpVelocity_ReachesConfiguredHeight" classname="LacViet.Tests.MovementLogicTests" runstate="Runnable" seed="1157426556" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000206" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1128" name="StepHorizontalVelocity_NeverOvershootsTarget" fullname="LacViet.Tests.MovementLogicTests.StepHorizontalVelocity_NeverOvershootsTarget" methodname="StepHorizontalVelocity_NeverOvershootsTarget" classname="LacViet.Tests.MovementLogicTests" runstate="Runnable" seed="603147794" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000920" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1127" name="ViewRelativeDirection_ClampsDiagonalMagnitude" fullname="LacViet.Tests.MovementLogicTests.ViewRelativeDirection_ClampsDiagonalMagnitude" methodname="ViewRelativeDirection_ClampsDiagonalMagnitude" classname="LacViet.Tests.MovementLogicTests" runstate="Runnable" seed="645837742" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000548" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1126" name="ViewRelativeDirection_ForwardFollowsViewYaw" fullname="LacViet.Tests.MovementLogicTests.ViewRelativeDirection_ForwardFollowsViewYaw" methodname="ViewRelativeDirection_ForwardFollowsViewYaw" classname="LacViet.Tests.MovementLogicTests" runstate="Runnable" seed="985349782" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000394" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1185" name="LacViet.Tests.Survival.EditMode.dll" fullname="D:/Claude code/lacviet-sinhtu/Library/ScriptAssemblies/LacViet.Tests.Survival.EditMode.dll" runstate="Runnable" testcasecount="39" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.070198" total="39" passed="39" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="10824" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1186" name="LacViet" fullname="LacViet" runstate="Runnable" testcasecount="39" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.069874" total="39" passed="39" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1187" name="Tests" fullname="LacViet.Tests" runstate="Runnable" testcasecount="39" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.069674" total="39" passed="39" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1143" name="BeastBrainTests" fullname="LacViet.Tests.BeastBrainTests" classname="LacViet.Tests.BeastBrainTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.015965" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1145" name="Aggressive_AttacksInReach_WithCooldown" fullname="LacViet.Tests.BeastBrainTests.Aggressive_AttacksInReach_WithCooldown" methodname="Aggressive_AttacksInReach_WithCooldown" classname="LacViet.Tests.BeastBrainTests" runstate="Runnable" seed="1024097651" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.003929" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1144" name="Aggressive_ChasesTargetInAggroRange" fullname="LacViet.Tests.BeastBrainTests.Aggressive_ChasesTargetInAggroRange" methodname="Aggressive_ChasesTargetInAggroRange" classname="LacViet.Tests.BeastBrainTests" runstate="Runnable" seed="1053215490" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000498" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1152" name="Dead_DoesNothing_ThenResetsOnRevive" fullname="LacViet.Tests.BeastBrainTests.Dead_DoesNothing_ThenResetsOnRevive" methodname="Dead_DoesNothing_ThenResetsOnRevive" classname="LacViet.Tests.BeastBrainTests" runstate="Runnable" seed="694952029" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.001074" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1149" name="Leash_ReturnsHome_AndForgetsTheFight" fullname="LacViet.Tests.BeastBrainTests.Leash_ReturnsHome_AndForgetsTheFight" methodname="Leash_ReturnsHome_AndForgetsTheFight" classname="LacViet.Tests.BeastBrainTests" runstate="Runnable" seed="444145663" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000851" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1150" name="NormalBeast_FleesWhenBadlyHurt_BossNever" fullname="LacViet.Tests.BeastBrainTests.NormalBeast_FleesWhenBadlyHurt_BossNever" methodname="NormalBeast_FleesWhenBadlyHurt_BossNever" classname="LacViet.Tests.BeastBrainTests" runstate="Runnable" seed="880614560" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000558" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1151" name="Roaming_NeverStandsStillLongerThanMaxIdle" fullname="LacViet.Tests.BeastBrainTests.Roaming_NeverStandsStillLongerThanMaxIdle" methodname="Roaming_NeverStandsStillLongerThanMaxIdle" classname="LacViet.Tests.BeastBrainTests" runstate="Runnable" seed="1962748107" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.005667" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1147" name="Territorial_DefendsTheDen" fullname="LacViet.Tests.BeastBrainTests.Territorial_DefendsTheDen" methodname="Territorial_DefendsTheDen" classname="LacViet.Tests.BeastBrainTests" runstate="Runnable" seed="358205745" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000492" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1146" name="Territorial_IgnoresPasserBy_UntilHit" fullname="LacViet.Tests.BeastBrainTests.Territorial_IgnoresPasserBy_UntilHit" methodname="Territorial_IgnoresPasserBy_UntilHit" classname="LacViet.Tests.BeastBrainTests" runstate="Runnable" seed="1608548604" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000495" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1148" name="Timid_RunsAway" fullname="LacViet.Tests.BeastBrainTests.Timid_RunsAway" methodname="Timid_RunsAway" classname="LacViet.Tests.BeastBrainTests" runstate="Runnable" seed="1791869221" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000419" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1153" name="LootAndConfigTests" fullname="LacViet.Tests.LootAndConfigTests" classname="LacViet.Tests.LootAndConfigTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.023494" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1162" name="BeastPresets_AreValid_AndUseKnownMaterials" fullname="LacViet.Tests.LootAndConfigTests.BeastPresets_AreValid_AndUseKnownMaterials" methodname="BeastPresets_AreValid_AndUseKnownMaterials" classname="LacViet.Tests.LootAndConfigTests" runstate="Runnable" seed="58056855" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.007448" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1163" name="Boss_IsWorthMoreThanEveryNormalBeast" fullname="LacViet.Tests.LootAndConfigTests.Boss_IsWorthMoreThanEveryNormalBeast" methodname="Boss_IsWorthMoreThanEveryNormalBeast" classname="LacViet.Tests.LootAndConfigTests" runstate="Runnable" seed="1786207601" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000932" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1154" name="DefaultProgressionConfig_IsValid" fullname="LacViet.Tests.LootAndConfigTests.DefaultProgressionConfig_IsValid" methodname="DefaultProgressionConfig_IsValid" classname="LacViet.Tests.LootAndConfigTests" runstate="Runnable" seed="319207889" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.002285" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1160" name="LootBundle_MergesStacks" fullname="LacViet.Tests.LootAndConfigTests.LootBundle_MergesStacks" methodname="LootBundle_MergesStacks" classname="LacViet.Tests.LootAndConfigTests" runstate="Runnable" seed="875731351" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.001582" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1158" name="LootRoller_IsDeterministic_AndWithinBounds" fullname="LacViet.Tests.LootAndConfigTests.LootRoller_IsDeterministic_AndWithinBounds" methodname="LootRoller_IsDeterministic_AndWithinBounds" classname="LacViet.Tests.LootAndConfigTests" runstate="Runnable" seed="189661001" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.004079" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1159" name="LootRoller_RespectsWeights" fullname="LacViet.Tests.LootAndConfigTests.LootRoller_RespectsWeights" methodname="LootRoller_RespectsWeights" classname="LacViet.Tests.LootAndConfigTests" runstate="Runnable" seed="1137504502" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.001913" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1161" name="MatchLoot_RaisesChanged" fullname="LacViet.Tests.LootAndConfigTests.MatchLoot_RaisesChanged" methodname="MatchLoot_RaisesChanged" classname="LacViet.Tests.LootAndConfigTests" runstate="Runnable" seed="758711668" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000763" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1157" name="TierDamage_IncreasesWithForgeRequirement" fullname="LacViet.Tests.LootAndConfigTests.TierDamage_IncreasesWithForgeRequirement" methodname="TierDamage_IncreasesWithForgeRequirement" classname="LacViet.Tests.LootAndConfigTests" runstate="Runnable" seed="1349991724" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000536" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1155" name="Validate_CatchesUnknownMaterialAndMissingStarter" fullname="LacViet.Tests.LootAndConfigTests.Validate_CatchesUnknownMaterialAndMissingStarter" methodname="Validate_CatchesUnknownMaterialAndMissingStarter" classname="LacViet.Tests.LootAndConfigTests" runstate="Runnable" seed="907958792" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.001018" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1156" name="XpCurve_GrowsGeometrically" fullname="LacViet.Tests.LootAndConfigTests.XpCurve_GrowsGeometrically" methodname="XpCurve_GrowsGeometrically" classname="LacViet.Tests.LootAndConfigTests" runstate="Runnable" seed="1402788784" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000529" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1164" name="ProgressionServiceTests" fullname="LacViet.Tests.ProgressionServiceTests" classname="LacViet.Tests.ProgressionServiceTests" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.029381" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1184" name="CorruptOrPartialSave_IsRepaired" fullname="LacViet.Tests.ProgressionServiceTests.CorruptOrPartialSave_IsRepaired" methodname="CorruptOrPartialSave_IsRepaired" classname="LacViet.Tests.ProgressionServiceTests" runstate="Runnable" seed="1596360027" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.002612" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1168" name="CostMultiplier_ScalesAndRoundsUp" fullname="LacViet.Tests.ProgressionServiceTests.CostMultiplier_ScalesAndRoundsUp" methodname="CostMultiplier_ScalesAndRoundsUp" classname="LacViet.Tests.ProgressionServiceTests" runstate="Runnable" seed="119113099" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.002642" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1181" name="DamageTalent_MultipliesForgedAndBareHands" fullname="LacViet.Tests.ProgressionServiceTests.DamageTalent_MultipliesForgedAndBareHands" methodname="DamageTalent_MultipliesForgedAndBareHands" classname="LacViet.Tests.ProgressionServiceTests" runstate="Runnable" seed="224008801" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.001117" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1176" name="Death_WipesTheWholeLife_KeepsOnlyBlueprintsAndRecords" fullname="LacViet.Tests.ProgressionServiceTests.Death_WipesTheWholeLife_KeepsOnlyBlueprintsAndRecords" methodname="Death_WipesTheWholeLife_KeepsOnlyBlueprintsAndRecords" classname="LacViet.Tests.ProgressionServiceTests" runstate="Runnable" seed="1588738522" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.003046" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1174" name="Escape_BanksLoot_XpLevelsUp_AndLearnsScrollBlueprint" fullname="LacViet.Tests.ProgressionServiceTests.Escape_BanksLoot_XpLevelsUp_AndLearnsScrollBlueprint" methodname="Escape_BanksLoot_XpLevelsUp_AndLearnsScrollBlueprint" classname="LacViet.Tests.ProgressionServiceTests" runstate="Runnable" seed="1393753834" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.001498" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1175" name="Escape_LosesCarriedWeaponsThatWereDropped" fullname="LacViet.Tests.ProgressionServiceTests.Escape_LosesCarriedWeaponsThatWereDropped" methodname="Escape_LosesCarriedWeaponsThatWereDropped" classname="LacViet.Tests.ProgressionServiceTests" runstate="Runnable" seed="1529874655" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.001577" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1167" name="Forge_RespectsBlueprintKnowledge_ForgeLevel_AndArmorySize" fullname="LacViet.Tests.ProgressionServiceTests.Forge_RespectsBlueprintKnowledge_ForgeLevel_AndArmorySize" methodname="Forge_RespectsBlueprintKnowledge_ForgeLevel_AndArmorySize" classname="LacViet.Tests.ProgressionServiceTests" runstate="Runnable" seed="1682820068" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000625" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1179" name="ForgeActions_AreRefused_WhileInMatch" fullname="LacViet.Tests.ProgressionServiceTests.ForgeActions_AreRefused_WhileInMatch" methodname="ForgeActions_AreRefused_WhileInMatch" classname="LacViet.Tests.ProgressionServiceTests" runstate="Runnable" seed="843531353" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.001176" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1182" name="Level_StopsAtMax" fullname="LacViet.Tests.ProgressionServiceTests.Level_StopsAtMax" methodname="Level_StopsAtMax" classname="LacViet.Tests.ProgressionServiceTests" runstate="Runnable" seed="1155870626" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000639" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1172" name="Loadout_LimitedToSlots_AndToggles" fullname="LacViet.Tests.ProgressionServiceTests.Loadout_LimitedToSlots_AndToggles" methodname="Loadout_LimitedToSlots_AndToggles" classname="LacViet.Tests.ProgressionServiceTests" runstate="Runnable" seed="684071157" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.002236" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1165" name="NewLife_StartsWithStarterKitOnly_AndKnowsStarterBlueprints" fullname="LacViet.Tests.ProgressionServiceTests.NewLife_StartsWithStarterKitOnly_AndKnowsStarterBlueprints" methodname="NewLife_StartsWithStarterKitOnly_AndKnowsStarterBlueprints" classname="LacViet.Tests.ProgressionServiceTests" runstate="Runnable" seed="1954794486" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000690" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1177" name="QuittingMidMatch_CountsAsDeath_OnNextLoad" fullname="LacViet.Tests.ProgressionServiceTests.QuittingMidMatch_CountsAsDeath_OnNextLoad" methodname="QuittingMidMatch_CountsAsDeath_OnNextLoad" classname="LacViet.Tests.ProgressionServiceTests" runstate="Runnable" seed="549589250" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000569" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1178" name="QuittingMidMatch_IsForgiven_WhenConfigSaysSo" fullname="LacViet.Tests.ProgressionServiceTests.QuittingMidMatch_IsForgiven_WhenConfigSaysSo" methodname="QuittingMidMatch_IsForgiven_WhenConfigSaysSo" classname="LacViet.Tests.ProgressionServiceTests" runstate="Runnable" seed="889212500" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000555" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1170" name="Refine_IsCappedByForgeLevel_AndRaisesDamage" fullname="LacViet.Tests.ProgressionServiceTests.Refine_IsCappedByForgeLevel_AndRaisesDamage" methodname="Refine_IsCappedByForgeLevel_AndRaisesDamage" classname="LacViet.Tests.ProgressionServiceTests" runstate="Runnable" seed="1652299901" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.001145" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1171" name="RefineCost_GrowsWithLevel_AndUsesTierMaterial" fullname="LacViet.Tests.ProgressionServiceTests.RefineCost_GrowsWithLevel_AndUsesTierMaterial" methodname="RefineCost_GrowsWithLevel_AndUsesTierMaterial" classname="LacViet.Tests.ProgressionServiceTests" runstate="Runnable" seed="1851554348" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000500" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1173" name="Salvage_ReturnsHalfMaterials_AndFreesSlot" fullname="LacViet.Tests.ProgressionServiceTests.Salvage_ReturnsHalfMaterials_AndFreesSlot" methodname="Salvage_ReturnsHalfMaterials_AndFreesSlot" classname="LacViet.Tests.ProgressionServiceTests" runstate="Runnable" seed="196361181" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000588" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1183" name="ScrollWithNothingLeftToLearn_IsSoldForSilver" fullname="LacViet.Tests.ProgressionServiceTests.ScrollWithNothingLeftToLearn_IsSoldForSilver" methodname="ScrollWithNothingLeftToLearn_IsSoldForSilver" classname="LacViet.Tests.ProgressionServiceTests" runstate="Runnable" seed="164178339" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000680" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1166" name="StarterKit_IsEnoughForExactlyOneBronzeSword" fullname="LacViet.Tests.ProgressionServiceTests.StarterKit_IsEnoughForExactlyOneBronzeSword" methodname="StarterKit_IsEnoughForExactlyOneBronzeSword" classname="LacViet.Tests.ProgressionServiceTests" runstate="Runnable" seed="205094157" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000560" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1180" name="Talents_OfferDistinctChoices_StableUntilChosen_AndApplyStats" fullname="LacViet.Tests.ProgressionServiceTests.Talents_OfferDistinctChoices_StableUntilChosen_AndApplyStats" methodname="Talents_OfferDistinctChoices_StableUntilChosen_AndApplyStats" classname="LacViet.Tests.ProgressionServiceTests" runstate="Runnable" seed="1843500591" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.002482" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1169" name="UpgradeForge_PaysAndUnlocksNextTier_UntilMax" fullname="LacViet.Tests.ProgressionServiceTests.UpgradeForge_PaysAndUnlocksNextTier_UntilMax" methodname="UpgradeForge_PaysAndUnlocksNextTier_UntilMax" classname="LacViet.Tests.ProgressionServiceTests" runstate="Runnable" seed="417360157" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:21Z" duration="0.000666" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1209" name="LacViet.Tests.World.EditMode.dll" fullname="D:/Claude code/lacviet-sinhtu/Library/ScriptAssemblies/LacViet.Tests.World.EditMode.dll" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:22Z" duration="1.184183" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="10824" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1210" name="LacViet" fullname="LacViet" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:22Z" duration="1.183677" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1211" name="Tests" fullname="LacViet.Tests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:22Z" duration="1.183475" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1188" name="HaLongMapTests" fullname="LacViet.Tests.HaLongMapTests" classname="LacViet.Tests.HaLongMapTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-12-13 07:17:21Z" end-time="2026-12-13 07:17:22Z" duration="1.179316" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1192" name="Boundary_IsInWater_AndInsideTerrain" fullname="LacViet.Tests.HaLongMapTests.Boundary_IsInWater_AndInsideTerrain" methodname="Boundary_IsInWater_AndInsideTerrain" classname="LacViet.Tests.HaLongMapTests" runstate="Runnable" seed="515355513" result="Passed" start-time="2026-12-13 07:17:22Z" end-time="2026-12-13 07:17:22Z" duration="0.001905" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1200" name="Bridges_AtEveryRoadStreamCrossing" fullname="LacViet.Tests.HaLongMapTests.Bridges_AtEveryRoadStreamCrossing" methodname="Bridges_AtEveryRoadStreamCrossing" classname="LacViet.Tests.HaLongMapTests" runstate="Runnable" seed="92405557" result="Passed" start-time="2026-12-13 07:17:22Z" end-time="2026-12-13 07:17:22Z" duration="0.002467" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1198" name="Buildings_DoNotOverlap" fullname="LacViet.Tests.HaLongMapTests.Buildings_DoNotOverlap" methodname="Buildings_DoNotOverlap" classname="LacViet.Tests.HaLongMapTests" runstate="Runnable" seed="1844608328" result="Passed" start-time="2026-12-13 07:17:22Z" end-time="2026-12-13 07:17:22Z" duration="0.006810" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1197" name="Buildings_OnDryLand_InsideBoundary" fullname="LacViet.Tests.HaLongMapTests.Buildings_OnDryLand_InsideBoundary" methodname="Buildings_OnDryLand_InsideBoundary" classname="LacViet.Tests.HaLongMapTests" runstate="Runnable" seed="696218267" result="Passed" start-time="2026-12-13 07:17:22Z" end-time="2026-12-13 07:17:22Z" duration="0.043603" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1189" name="DefaultSettings_AreValid" fullname="LacViet.Tests.HaLongMapTests.DefaultSettings_AreValid" methodname="DefaultSettings_AreValid" classname="LacViet.Tests.HaLongMapTests" runstate="Runnable" seed="2049987102" result="Passed" start-time="2026-12-13 07:17:22Z" end-time="2026-12-13 07:17:22Z" duration="0.001350" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1190" name="Generation_IsDeterministic" fullname="LacViet.Tests.HaLongMapTests.Generation_IsDeterministic" methodname="Generation_IsDeterministic" classname="LacViet.Tests.HaLongMapTests" runstate="Runnable" seed="7931399" result="Passed" start-time="2026-12-13 07:17:22Z" end-time="2026-12-13 07:17:22Z" duration="0.436522" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1191" name="Island_IsWideEnoughToExplore" fullname="LacViet.Tests.HaLongMapTests.Island_IsWideEnoughToExplore" methodname="Island_IsWideEnoughToExplore" classname="LacViet.Tests.HaLongMapTests" runstate="Runnable" seed="934438169" result="Passed" start-time="2026-12-13 07:17:22Z" end-time="2026-12-13 07:17:22Z" duration="0.003845" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1202" name="Landmarks_AreNamed_AndPlaced" fullname="LacViet.Tests.HaLongMapTests.Landmarks_AreNamed_AndPlaced" methodname="Landmarks_AreNamed_AndPlaced" classname="LacViet.Tests.HaLongMapTests" runstate="Runnable" seed="1361794852" result="Passed" start-time="2026-12-13 07:17:22Z" end-time="2026-12-13 07:17:22Z" duration="0.003955" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1204" name="PaletteSwatches_MatchArtGenerator" fullname="LacViet.Tests.HaLongMapTests.PaletteSwatches_MatchArtGenerator" methodname="PaletteSwatches_MatchArtGenerator" classname="LacViet.Tests.HaLongMapTests" runstate="Runnable" seed="1280759933" result="Passed" start-time="2026-12-13 07:17:22Z" end-time="2026-12-13 07:17:22Z" duration="0.001698" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1199" name="Paths_AreClearOfObstacles" fullname="LacViet.Tests.HaLongMapTests.Paths_AreClearOfObstacles" methodname="Paths_AreClearOfObstacles" classname="LacViet.Tests.HaLongMapTests" runstate="Runnable" seed="944766141" result="Passed" start-time="2026-12-13 07:17:22Z" end-time="2026-12-13 07:17:22Z" duration="0.010244" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1203" name="Roads_AreWalkable" fullname="LacViet.Tests.HaLongMapTests.Roads_AreWalkable" methodname="Roads_AreWalkable" classname="LacViet.Tests.HaLongMapTests" runstate="Runnable" seed="916191999" result="Passed" start-time="2026-12-13 07:17:22Z" end-time="2026-12-13 07:17:22Z" duration="0.064960" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1201" name="Spawns_AreDry_Gentle_AndSpread" fullname="LacViet.Tests.HaLongMapTests.Spawns_AreDry_Gentle_AndSpread" methodname="Spawns_AreDry_Gentle_AndSpread" classname="LacViet.Tests.HaLongMapTests" runstate="Runnable" seed="93647022" result="Passed" start-time="2026-12-13 07:17:22Z" end-time="2026-12-13 07:17:22Z" duration="0.001372" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1196" name="Stream_And_Pond_AreBelowWater" fullname="LacViet.Tests.HaLongMapTests.Stream_And_Pond_AreBelowWater" methodname="Stream_And_Pond_AreBelowWater" classname="LacViet.Tests.HaLongMapTests" runstate="Runnable" seed="1515153882" result="Passed" start-time="2026-12-13 07:17:22Z" end-time="2026-12-13 07:17:22Z" duration="0.001241" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1194" name="Terrain_TriangleBudget" fullname="LacViet.Tests.HaLongMapTests.Terrain_TriangleBudget" methodname="Terrain_TriangleBudget" classname="LacViet.Tests.HaLongMapTests" runstate="Runnable" seed="633349830" result="Passed" start-time="2026-12-13 07:17:22Z" end-time="2026-12-13 07:17:22Z" duration="0.000360" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1193" name="TerrainChunks_AreWatertight_AndFaceUp" fullname="LacViet.Tests.HaLongMapTests.TerrainChunks_AreWatertight_AndFaceUp" methodname="TerrainChunks_AreWatertight_AndFaceUp" classname="LacViet.Tests.HaLongMapTests" runstate="Runnable" seed="627360076" result="Passed" start-time="2026-12-13 07:17:22Z" end-time="2026-12-13 07:17:22Z" duration="0.131517" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1195" name="Village_IsFlat_UnderBuildings" fullname="LacViet.Tests.HaLongMapTests.Village_IsFlat_UnderBuildings" methodname="Village_IsFlat_UnderBuildings" classname="LacViet.Tests.HaLongMapTests" runstate="Runnable" seed="1932373652" result="Passed" start-time="2026-12-13 07:17:22Z" end-time="2026-12-13 07:17:22Z" duration="0.001299" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1205" name="LandmarkTrackerTests" fullname="LacViet.Tests.LandmarkTrackerTests" classname="LacViet.Tests.LandmarkTrackerTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-13 07:17:22Z" end-time="2026-12-13 07:17:22Z" duration="0.003719" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1206" name="Enter_Once_ThenNoRepeatUntilLeft" fullname="LacViet.Tests.LandmarkTrackerTests.Enter_Once_ThenNoRepeatUntilLeft" methodname="Enter_Once_ThenNoRepeatUntilLeft" classname="LacViet.Tests.LandmarkTrackerTests" runstate="Runnable" seed="1570207817" result="Passed" start-time="2026-12-13 07:17:22Z" end-time="2026-12-13 07:17:22Z" duration="0.001876" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1207" name="NestedSmallerLandmark_Wins" fullname="LacViet.Tests.LandmarkTrackerTests.NestedSmallerLandmark_Wins" methodname="NestedSmallerLandmark_Wins" classname="LacViet.Tests.LandmarkTrackerTests" runstate="Runnable" seed="273434178" result="Passed" start-time="2026-12-13 07:17:22Z" end-time="2026-12-13 07:17:22Z" duration="0.000411" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1208" name="Overlapping_PicksSmallest" fullname="LacViet.Tests.LandmarkTrackerTests.Overlapping_PicksSmallest" methodname="Overlapping_PicksSmallest" classname="LacViet.Tests.LandmarkTrackerTests" runstate="Runnable" seed="1302041258" result="Passed" start-time="2026-12-13 07:17:22Z" end-time="2026-12-13 07:17:22Z" duration="0.000286" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/diepv/AppData/LocalLow/HieuDiep/Lac Viet_ Sinh Tu Giang Ho\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

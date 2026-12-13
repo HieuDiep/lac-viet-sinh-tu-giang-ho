@@ -240,3 +240,9 @@ Lý do: chủ dự án xem ảnh bản M1 (capsule xanh, khối trơn) và nhậ
 - Vòng sửa 1: test ngân sách tam giác thiếu mục cho prop mới (Bridge_CauGo) → thêm ngân sách khớp `Tools/artgen/test_artgen.py` (fe60d79).
 - Ảnh: `Docs/Evidence/T-060/m3_*.png` (ảnh tổng quan 450 m bị sương phủ).
 - Chưa làm: build Web/Android với M3, đo FPS thiết bị thật (T-066), NavMesh bot (T-028).
+
+## 2026-12-13 — T-085 Kiểm chứng mô hình mãnh thú trong Unity (nhánh `claude/t085-beast-models-1797139708`)
+- Unity 6000.3.30f1: chạy lại `M2SceneBuilder` (bot mặc trang phục VN), `SurvivalSceneBuilder` (mãnh thú dùng prefab `Prefabs/Beasts` + `BeastRigDriver`, hang rắn thay hươu sao), `M3SceneBuilder` (M3_HaLong: 3160 đối tượng, 12 địa danh, 16 điểm xuất phát). Cả 3 exit 0, 0 lỗi Console.
+- EditMode 169/169, PlayMode 62/62. Không cần sửa code.
+- `SinhTu_Arena`: 7 `BeastRigDriver`, 0 `PH_BeastBody`. Ảnh: `Docs/Evidence/T-085/arena_overview.png` + 6 ảnh từng con.
+- Ghi chú: asset `Config/Beasts/Beast_huou_sao*` cũ vẫn còn (không còn dùng trong scene), giữ lại chờ chủ dự án quyết định xóa.

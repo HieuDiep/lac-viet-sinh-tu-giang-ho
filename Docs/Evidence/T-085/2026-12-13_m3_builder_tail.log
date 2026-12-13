@@ -1,0 +1,40 @@
+Unloading 24 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/_Project/Scenes/Test/M2_Combat.unity'
+	Deserialize:            83.988 ms
+	Integration:            434.864 ms
+	Integration of assets:  1.577 ms
+	Thread Wait Time:       0.045 ms
+	Total Operation Time:   520.474 ms
+Unloading 601 unused Assets / (228.2 KB). Loaded Objects now: 12893.
+Memory consumption went from 225.8 MB to 225.6 MB.
+Total: 13.339000 ms (FindLiveObjects: 1.258400 ms CreateObjectMapping: 0.811300 ms MarkObjects: 10.507200 ms  DeleteObjects: 0.760900 ms)
+
+Start importing Assets/_Project/Scenes/Maps/M3_HaLong.unity using Guid(f4806dfbfc50fed49ae28728979ea772) (DefaultImporter) -> (artifact id: '257b9a456bea9ea16587d405f9579527') in 0.0024818 seconds
+Refreshing native plugins compatible for Editor in 1.54 ms, found 4 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=15dd7932161d0d0448e1c62899be52c9): Total: 0.066 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[M3SceneBuilder] Built Assets/_Project/Scenes/Maps/M3_HaLong.unity: 3160 objects, 12 landmarks, 16 spawn points, boundary 560 m
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+LacViet.EditorTools.M3SceneBuilder:Build () (at Assets/_Project/Editor/World/M3SceneBuilder.cs:84)
+LacViet.EditorTools.M3SceneBuilder:BuildFromCommandLine () (at Assets/_Project/Editor/World/M3SceneBuilder.cs:40)
+
+(Filename: Assets/_Project/Editor/World/M3SceneBuilder.cs Line: 84)
+
+Batchmode quit successfully invoked - shutting down!
+Killing ADB server in 3,1515759 seconds.
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-diepv-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-diepv channel disconnected successfully.
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+Exiting batchmode successfully now!
+Exiting without the bug reporter. Application will terminate with return code 0
