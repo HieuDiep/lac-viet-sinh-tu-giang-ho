@@ -21,6 +21,10 @@ namespace LacViet.CameraSystem
         private float _currentDistance;
         private Vector3 _pivot;
         private bool _initialized;
+        private float _shakeAmplitude;
+        private float _shakeLeft;
+        private float _shakeDuration;
+        private float _shakeSeed;
 
         private readonly RaycastHit[] _hits = new RaycastHit[16];
         private readonly Collider[] _overlaps = new Collider[16];
@@ -31,6 +35,22 @@ namespace LacViet.CameraSystem
         public Vector3 Pivot => _pivot;
         public CameraConfig Config => config;
         public bool AutoTick { get => autoTick; set => autoTick = value; }
+        /// <summary>Current shake strength in degrees (0 when calm).</summary>
+        public float ShakeAmplitude => _shakeLeft > 0f ? _shakeAmplitude * (_shakeLeft / _shakeDuration) : 0f;
+
+        /// <summary>
+        /// Hit feedback (T-092): a short rotational shake that decays to zero. Only the view direction wobbles; the
+        /// camera position (and therefore the collision guarantee) is unchanged. Stronger shakes replace weaker ones.
+        /// </summary>
+        public void AddShake(float amplitudeDegrees, float duration)
+        {
+            if (amplitudeDegrees <= 0f || duration <= 0f) return;
+            if (amplitudeDegrees < ShakeAmplitude) return;
+            _shakeAmplitude = Mathf.Min(amplitudeDegrees, 6f);
+            _shakeDuration = duration;
+            _shakeLeft = duration;
+            _shakeSeed = Random.value * 100f;
+        }
 
         public void Setup(CameraConfig cameraConfig, Transform followTarget, IInputSource input)
         {
@@ -79,6 +99,15 @@ namespace LacViet.CameraSystem
 
             Vector3 pos = _pivot + offsetDir * _currentDistance;
             pos = ResolveOverlap(pos);
+
+            if (_shakeLeft > 0f)
+            {
+                float a = ShakeAmplitude;
+                _shakeLeft -= dt;
+                float t = Time.time * 32f;
+                rot *= Quaternion.Euler((Mathf.PerlinNoise(_shakeSeed, t) - 0.5f) * 2f * a,
+                                        (Mathf.PerlinNoise(t, _shakeSeed) - 0.5f) * 2f * a, 0f);
+            }
 
             transform.SetPositionAndRotation(pos, rot);
         }

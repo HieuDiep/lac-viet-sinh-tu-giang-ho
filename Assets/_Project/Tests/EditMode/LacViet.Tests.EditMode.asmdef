@@ -6,7 +6,8 @@
         "UnityEditor.TestRunner",
         "LacViet.Input",
         "LacViet.Player",
-        "LacViet.CameraSystem"
+        "LacViet.CameraSystem",
+        "LacViet.Presentation"
     ],
     "includePlatforms": [
         "Editor"

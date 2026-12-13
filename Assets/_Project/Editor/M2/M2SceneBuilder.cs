@@ -90,14 +90,11 @@ namespace LacViet.EditorTools
             TouchControls touch = touchGo != null ? touchGo.GetComponent<TouchControls>() : null;
             RectTransform safe = touchGo != null ? touchGo.transform.Find("SafeArea") as RectTransform : null;
             if (touch == null || safe == null) throw new System.InvalidOperationException("M1 touch controls not found");
-            Sprite circle = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
-            // Inter has Vietnamese glyphs (ASSET_REGISTER A-006); built-in LegacyRuntime.ttf does not.
-            Font font = AssetDatabase.LoadAssetAtPath<Font>("Assets/_Project/Art/Fonts/Inter-Regular.ttf");
-            if (font == null) font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            TouchButton attackBtn = MakeButton(safe, "AttackButton", "Đánh", new Vector2(-600f, 170f), 180f, circle, font);
-            TouchButton blockBtn = MakeButton(safe, "BlockButton", "Đỡ", new Vector2(-400f, 330f), 140f, circle, font);
-            TouchButton interactBtn = MakeButton(safe, "InteractButton", "Nhặt", new Vector2(-620f, 400f), 110f, circle, font);
-            TouchButton switchBtn = MakeButton(safe, "SwitchButton", "Đổi", new Vector2(-150f, 560f), 110f, circle, font);
+            // T-091: styled icon buttons; attack is the biggest, the rest ring it (TouchLayout).
+            TouchButton attackBtn = MobileControlsKit.MakeButton(safe, TouchLayout.Attack);
+            TouchButton blockBtn = MobileControlsKit.MakeButton(safe, TouchLayout.Block);
+            TouchButton interactBtn = MobileControlsKit.MakeButton(safe, TouchLayout.Interact);
+            TouchButton switchBtn = MobileControlsKit.MakeButton(safe, TouchLayout.Switch);
 
             // 4. Player: add combat to the M1 character.
             GameObject player = GameObject.Find("Player");
@@ -141,10 +138,58 @@ namespace LacViet.EditorTools
             director.Setup(tracked, 4f);
             EditorUtility.SetDirty(director);
 
+            // 8. Presentation layer (T-091..T-094): HUD, hit feedback, button feedback, graphics options.
+            AddPresentation(player, touch, attackBtn, blockBtn, interactBtn, switchBtn);
+
             EditorSceneManager.SaveScene(scene, ScenePath);
             AddSceneToBuildSettings(ScenePath);
             AssetDatabase.SaveAssets();
             Debug.Log($"[M2SceneBuilder] Built {ScenePath}");
+        }
+
+        // ---------- Presentation ----------
+
+        public const string SparkMaterialPath = "Assets/_Project/Art/Materials/FX_HitSpark.mat";
+
+        private static void AddPresentation(GameObject player, TouchControls touch, TouchButton attack, TouchButton block,
+            TouchButton interact, TouchButton switchWeapon)
+        {
+            var camGo = GameObject.FindWithTag("MainCamera");
+            var orbit = camGo != null ? camGo.GetComponent<LacViet.CameraSystem.ThirdPersonCamera>() : null;
+            GameObject sunGo = GameObject.Find("Sun");
+            Light sun = sunGo != null ? sunGo.GetComponent<Light>() : null;
+            Font font = AssetDatabase.LoadAssetAtPath<Font>("Assets/_Project/Art/Fonts/Inter-Regular.ttf");
+            var rig = new GameObject("Presentation").AddComponent<LacViet.Presentation.PresentationRig>();
+            rig.Setup(player, orbit, sun, touch, attack, block, interact, switchWeapon, EnsureSparkMaterial(), font);
+            EditorUtility.SetDirty(rig);
+        }
+
+        /// <summary>Additive URP particle material for hit sparks (in-house fx_spark sprite).</summary>
+        public static Material EnsureSparkMaterial()
+        {
+            Shader shader = Shader.Find("Universal Render Pipeline/Particles/Unlit");
+            if (shader == null) return null;
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(SparkMaterialPath);
+            if (mat == null)
+            {
+                mat = new Material(shader) { name = "FX_HitSpark" };
+                AssetDatabase.CreateAsset(mat, SparkMaterialPath);
+            }
+            mat.shader = shader;
+            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(MobileControlsKit.SpriteDir + "fx_spark.png");
+            if (tex != null) mat.SetTexture("_BaseMap", tex);
+            mat.SetColor("_BaseColor", Color.white);
+            // Transparent + additive blend (URP particle shader keywords/properties).
+            mat.SetFloat("_Surface", 1f);
+            mat.SetFloat("_Blend", 2f);
+            mat.SetOverrideTag("RenderType", "Transparent");
+            mat.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
+            mat.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.One);
+            mat.SetInt("_ZWrite", 0);
+            mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            mat.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
+            EditorUtility.SetDirty(mat);
+            return mat;
         }
 
         // ---------- Bots & pickups ----------
@@ -296,40 +341,6 @@ namespace LacViet.EditorTools
             var pickup = go.AddComponent<WeaponPickup>();
             pickup.Setup(weapon, 0f);
             EditorUtility.SetDirty(pickup);
-        }
-
-        // ---------- Touch UI ----------
-
-        private static TouchButton MakeButton(RectTransform parent, string name, string label, Vector2 fromBottomRight,
-            float size, Sprite sprite, Font font)
-        {
-            var go = new GameObject(name, typeof(RectTransform));
-            var rt = (RectTransform)go.transform;
-            rt.SetParent(parent, false);
-            rt.anchorMin = new Vector2(1f, 0f);
-            rt.anchorMax = new Vector2(1f, 0f);
-            rt.sizeDelta = new Vector2(size, size);
-            rt.anchoredPosition = fromBottomRight;
-            var img = go.AddComponent<Image>();
-            img.sprite = sprite;
-            var button = go.AddComponent<TouchButton>();
-            button.Setup(img);
-
-            var textGo = new GameObject("Label", typeof(RectTransform));
-            var textRt = (RectTransform)textGo.transform;
-            textRt.SetParent(rt, false);
-            textRt.anchorMin = Vector2.zero;
-            textRt.anchorMax = Vector2.one;
-            textRt.offsetMin = Vector2.zero;
-            textRt.offsetMax = Vector2.zero;
-            var text = textGo.AddComponent<Text>();
-            text.text = label;
-            text.font = font;
-            text.fontSize = Mathf.RoundToInt(size * 0.22f);
-            text.alignment = TextAnchor.MiddleCenter;
-            text.color = Color.white;
-            text.raycastTarget = false;
-            return button;
         }
 
         // ---------- Assets ----------

@@ -101,10 +101,31 @@ namespace LacViet.Survival.UI
             return t;
         }
 
+        /// <summary>
+        /// T-091 look: rounded fill (still tinted by <see cref="Image.color"/>, so state colours keep working) plus a gold
+        /// bevel rim on top. No-op when the in-house sprites are not present (e.g. stripped test builds).
+        /// </summary>
+        public static Image Decorate(Image img, bool rim = true)
+        {
+            Sprite fill = UiSprites.Get("fill_rounded");
+            if (img == null || fill == null) return img;
+            img.sprite = fill;
+            img.type = Image.Type.Sliced;
+            if (rim && UiSprites.Get("rim_gold") != null)
+            {
+                RectTransform r = Rect(img.transform, "Rim", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+                var rimImg = r.gameObject.AddComponent<Image>();
+                rimImg.sprite = UiSprites.Get("rim_gold");
+                rimImg.type = Image.Type.Sliced;
+                rimImg.raycastTarget = false;
+            }
+            return img;
+        }
+
         public static Button MakeButton(Transform parent, string name, string label, Font font, int fontSize, UnityAction onClick,
             Vector2 anchorMin, Vector2 anchorMax, Vector2 offsetMin, Vector2 offsetMax)
         {
-            Image img = Panel(parent, name, Lacquer, anchorMin, anchorMax, offsetMin, offsetMax);
+            Image img = Decorate(Panel(parent, name, Lacquer, anchorMin, anchorMax, offsetMin, offsetMax));
             var b = img.gameObject.AddComponent<Button>();
             b.targetGraphic = img;
             ColorBlock cb = b.colors;
@@ -113,7 +134,10 @@ namespace LacViet.Survival.UI
             cb.pressedColor = new Color(0.8f, 0.7f, 0.6f);
             cb.disabledColor = new Color(0.6f, 0.6f, 0.6f, 0.7f);
             b.colors = cb;
-            Label(img.transform, "Label", label, font, fontSize, TextLight, TextAnchor.MiddleCenter, Vector2.zero, Vector2.one, new Vector2(8f, 4f), new Vector2(-8f, -4f));
+            Text t = Label(img.transform, "Label", label, font, fontSize, TextLight, TextAnchor.MiddleCenter, Vector2.zero, Vector2.one, new Vector2(8f, 4f), new Vector2(-8f, -4f));
+            var sh = t.gameObject.AddComponent<Shadow>();
+            sh.effectColor = new Color(0f, 0f, 0f, 0.6f);
+            sh.effectDistance = new Vector2(1.5f, -2f);
             if (onClick != null) b.onClick.AddListener(onClick);
             return b;
         }

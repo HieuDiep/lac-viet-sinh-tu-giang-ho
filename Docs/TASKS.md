@@ -79,3 +79,14 @@ Cột Vòng sửa: số vòng FIX đã dùng / tối đa 5.
 | T-086 | Chơi thử Sinh Tử 10 phút trên PC + Android: rèn → vào trận → thoát/tử trận → lò rèn | qa | TODO | 0/5 | 0 lỗi Console; ghi cảm nhận cân bằng |
 | T-087 | Đưa Sinh Tử lên bản đồ Hạ Long (M3) + 15 bot + chướng khí (M4): mãnh thú theo vùng, nhiều bến thuyền | gameplay + world | TODO | 0/5 | Sau khi M3/M4 merge |
 
+
+## Nâng cấp đồ họa và UI/UX (nhánh `claude/project-thread-pycd57`, ADR-090)
+Chủ dự án chấm (2026-12-13): đồ họa 5/10, giao diện 3/10, bố cục nút 4/10. Ưu tiên màu môi trường và hệ thống nút. Giữ nguyên gameplay.
+| ID | Nhiệm vụ | Owner | Trạng thái | Vòng sửa | Tiêu chí chấp nhận / Bằng chứng |
+|---|---|---|---|---|---|
+| T-090 | Mặt đất có texture: shader `LacViet/StylizedGround` (cỏ, mảng đất, đường mòn theo mask, đá trên dốc, biến thiên màu lớn chống lặp; chế độ palette cho terrain Hạ Long), 4 texture + detail tự vẽ (`Tools/uigen/ground_textures.py`); giảm bão hòa xanh; nắng chiều thấp, bóng mềm (URP mobile: soft shadow, MSAA 2x, shadowmap 2048), sương 45→320 m | world | IN_TEST | 0/5 | Shader biên dịch Unity 0 lỗi; ảnh trước/sau `Docs/Evidence/T-090/` |
+| T-091 | Nút cảm ứng chuyên nghiệp: icon thay chữ, viền kim loại, nền tối bán trong suốt, hiệu ứng nhấn (co + sáng), vòng hồi chiêu (né), làm mờ khi không dùng được; cụm phải quanh nút Đánh lớn nhất (`TouchLayout`), joystick viền kim loại mờ khi rảnh | mobile-ui | IN_TEST | 0/5 | TC-UI-01, 03, 04; nút vẫn ≥ 88 px; `ConsumePress/Held` không đổi |
+| T-092 | Phản hồi đòn đánh: rung camera (chỉ xoay, không đổi vị trí → không xuyên vật thể), tia lửa, số sát thương | combat | IN_TEST | 0/5 | TC-UI-02; không đổi sát thương/thời gian/timeScale |
+| T-093 | HUD: thanh máu (thanh trễ + số), thể lực, nội lực, viền đỏ khi bị đánh/máu thấp; đồng hồ đếm ngược lớn giữa trên; khung lò rèn/thẻ kết quả viền vàng. Minimap do luồng bản đồ làm (`LacViet.Minimap`) | mobile-ui | IN_TEST | 0/5 | PlayMode Survival vẫn PASS; ảnh `Docs/Evidence/T-090/` |
+| T-094 | Tùy chọn đồ họa Thấp/Trung bình/Cao (render scale theo chiều cao màn hình 540/720/1080, MSAA 1/2/4, bóng 25/40/60 m, bóng mềm, hậu kỳ, 30/60 FPS), nút bánh răng + bộ đếm FPS để đo trên máy thật | optimization | IN_TEST | 0/5 | TC-UI-05; FPS chỉ ghi khi đo trên thiết bị thật |
+| T-095 | Nâng cấp model nhân vật/thú và animation di chuyển/chiến đấu | character | TODO | 0/5 | Chưa làm trong đợt này: cần gói animation CC0 hoặc tự dựng thêm |

@@ -116,10 +116,10 @@ namespace LacViet.Survival.UI
                     new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(20f, top - 110f), new Vector2(330f, top));
             }
 
-            Image content = UiKit.Panel(safe, "Content", UiKit.Paper, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(350f, 90f), new Vector2(-500f, -150f));
+            Image content = UiKit.Decorate(UiKit.Panel(safe, "Content", UiKit.Paper, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(350f, 90f), new Vector2(-500f, -150f)));
             _content = (RectTransform)content.transform;
 
-            Image side = UiKit.Panel(safe, "Loadout", UiKit.Ink, new Vector2(1f, 0f), new Vector2(1f, 1f), new Vector2(-480f, 90f), new Vector2(-20f, -150f));
+            Image side = UiKit.Decorate(UiKit.Panel(safe, "Loadout", UiKit.Ink, new Vector2(1f, 0f), new Vector2(1f, 1f), new Vector2(-480f, 90f), new Vector2(-20f, -150f)));
             UiKit.Label(side.transform, "LoadoutTitle", "HÀNH TRANG", font, 34, UiKit.Gold, TextAnchor.UpperCenter, Vector2.zero, Vector2.one, new Vector2(16f, 16f), new Vector2(-16f, -16f));
             _loadoutText = UiKit.Label(side.transform, "LoadoutText", "", font, 28, UiKit.TextLight, TextAnchor.UpperLeft, Vector2.zero, Vector2.one, new Vector2(24f, 260f), new Vector2(-24f, -70f));
             UiKit.Label(side.transform, "Warning", "MỘT MẠNG: chết là mất hết bạc, nguyên liệu, binh khí, lò rèn và cấp độ.", font, 24,

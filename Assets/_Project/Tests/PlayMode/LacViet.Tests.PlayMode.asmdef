@@ -5,7 +5,8 @@
         "UnityEngine.TestRunner",
         "LacViet.Input",
         "LacViet.Player",
-        "LacViet.CameraSystem"
+        "LacViet.CameraSystem",
+        "UnityEngine.UI"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

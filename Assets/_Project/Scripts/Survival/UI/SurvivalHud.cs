@@ -1,4 +1,5 @@
 using System.Text;
+using LacViet.Input.Touch;
 using LacViet.Progression;
 using UnityEngine;
 using UnityEngine.UI;
@@ -20,6 +21,7 @@ namespace LacViet.Survival.UI
         private Text _lifeText;
         private Text _lootText;
         private Text _boatText;
+        private Text _timerText;
         private Image _holdFill;
         private GameObject _holdBar;
         private GameObject _resultPanel;
@@ -55,13 +57,26 @@ namespace LacViet.Survival.UI
             UiKit.EnsureEventSystem();
             RectTransform safe = UiKit.CreateCanvas(transform, "SurvivalHudCanvas", 20, out _);
 
-            Image left = UiKit.Panel(safe, "LifePanel", new Color(0f, 0f, 0f, 0.45f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(20f, -170f), new Vector2(640f, -20f));
-            _lifeText = UiKit.Label(left.transform, "Life", "", font, 30, UiKit.Gold, TextAnchor.UpperLeft, Vector2.zero, Vector2.one, new Vector2(16f, 8f), new Vector2(-16f, -8f));
-            _lootText = UiKit.Label(left.transform, "Loot", "", font, 26, UiKit.TextLight, TextAnchor.LowerLeft, Vector2.zero, Vector2.one, new Vector2(16f, 10f), new Vector2(-16f, -50f));
+            // T-093: the player vitals panel owns the top-left corner; life/loot sit just below it.
+            Image left = UiKit.Decorate(UiKit.Panel(safe, "LifePanel", new Color(0.08f, 0.06f, 0.05f, 0.72f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(24f, -330f), new Vector2(584f, -190f)));
+            _lifeText = UiKit.Label(left.transform, "Life", "", font, 26, UiKit.Gold, TextAnchor.UpperLeft, Vector2.zero, Vector2.one, new Vector2(18f, 8f), new Vector2(-16f, -10f));
+            _lootText = UiKit.Label(left.transform, "Loot", "", font, 22, UiKit.TextLight, TextAnchor.LowerLeft, Vector2.zero, Vector2.one, new Vector2(18f, 10f), new Vector2(-16f, -48f));
 
-            Image top = UiKit.Panel(safe, "BoatPanel", new Color(0f, 0f, 0f, 0.45f), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(-330f, -120f), new Vector2(330f, -20f));
-            _boatText = UiKit.Label(top.transform, "Boat", "", font, 28, UiKit.TextLight, TextAnchor.UpperCenter, Vector2.zero, Vector2.one, new Vector2(12f, 30f), new Vector2(-12f, -8f));
-            Image barBg = UiKit.Panel(top.transform, "HoldBar", new Color(1f, 1f, 1f, 0.2f), new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(20f, 10f), new Vector2(-20f, 28f));
+            // Countdown ornament at the top centre: big mm:ss, status line under it.
+            Image top = UiKit.Panel(safe, "BoatPanel", new Color(0.08f, 0.06f, 0.05f, 0.72f), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(-300f, -156f), new Vector2(300f, -20f));
+            Sprite frame = UiSprites.Get("timer_frame");
+            if (frame != null) { top.sprite = frame; top.type = Image.Type.Sliced; top.color = Color.white; }
+            Sprite clock = UiSprites.Get("ic_clock");
+            if (clock != null)
+            {
+                Image ic = UiKit.Panel(top.transform, "Clock", Color.white, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(52f, -78f), new Vector2(104f, -26f));
+                ic.sprite = clock;
+                ic.preserveAspect = true;
+                ic.color = UiKit.Gold;
+            }
+            _timerText = UiKit.Label(top.transform, "Timer", "", font, 56, UiKit.TextLight, TextAnchor.UpperCenter, Vector2.zero, Vector2.one, new Vector2(40f, 0f), new Vector2(-40f, -10f));
+            _boatText = UiKit.Label(top.transform, "Boat", "", font, 22, new Color(0.92f, 0.86f, 0.72f), TextAnchor.LowerCenter, Vector2.zero, Vector2.one, new Vector2(30f, 30f), new Vector2(-30f, -8f));
+            Image barBg = UiKit.Panel(top.transform, "HoldBar", new Color(1f, 1f, 1f, 0.2f), new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(40f, 10f), new Vector2(-40f, 26f));
             _holdBar = barBg.gameObject;
             _holdFill = UiKit.Panel(barBg.transform, "Fill", UiKit.Gold, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             _holdFill.type = Image.Type.Filled;
@@ -72,7 +87,7 @@ namespace LacViet.Survival.UI
 
             Image result = UiKit.Panel(safe, "ResultPanel", new Color(0f, 0f, 0f, 0.82f), Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             _resultPanel = result.gameObject;
-            Image card = UiKit.Panel(result.transform, "Card", UiKit.Paper, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-520f, -340f), new Vector2(520f, 340f));
+            Image card = UiKit.Decorate(UiKit.Panel(result.transform, "Card", UiKit.Paper, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-520f, -340f), new Vector2(520f, 340f)));
             _resultTitle = UiKit.Label(card.transform, "Title", "", font, 64, UiKit.Lacquer, TextAnchor.UpperCenter, Vector2.zero, Vector2.one, new Vector2(30f, 30f), new Vector2(-30f, -30f));
             _resultBody = UiKit.Label(card.transform, "Body", "", font, 32, UiKit.TextDark, TextAnchor.MiddleCenter, Vector2.zero, Vector2.one, new Vector2(40f, 150f), new Vector2(-40f, -120f));
             _resultButton = UiKit.MakeButton(card.transform, "ResultButton", "Về lò rèn", font, 36, OnResultButton,
@@ -111,6 +126,24 @@ namespace LacViet.Survival.UI
             if (_statusTimer > 0f) return;
             _statusTimer = statusInterval;
             _boatText.text = BoatStatus();
+            if (_timerText != null) _timerText.text = TimerText();
+        }
+
+        /// <summary>Big countdown line (T-093): time until the boat lands, then the boarding state.</summary>
+        public string TimerText()
+        {
+            ExtractionPoint boat = _session != null ? _session.Extraction : null;
+            if (_session == null || boat == null || _session.Phase != MatchPhase.Playing) return "";
+            switch (boat.State)
+            {
+                case ExtractionState.Closed:
+                    int s = Mathf.CeilToInt(boat.TimeUntilOpen);
+                    return $"{s / 60:00}:{s % 60:00}";
+                case ExtractionState.Extracting:
+                    return Mathf.RoundToInt(boat.HoldProgress * 100f) + "%";
+                default:
+                    return "BẾN MỞ";
+            }
         }
 
         public string BoatStatus()

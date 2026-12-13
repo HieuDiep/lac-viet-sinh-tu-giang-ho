@@ -65,3 +65,9 @@ Quy tắc:
 | X-002 | Quaternius Source packs (UAL1 Source, UAL2 Source, Base Characters Source, Nature MegaKit Source, Modular Character Outfits Fantasy) | quaternius.itch.io | CC0 1.0 | 14.99 / 14.99 / 19.99 / 14.99 / 15 USD (tối thiểu) | PENDING_APPROVAL | Xem D-007 |
 | X-003 | Stylized Water 3 (Staggart Creations) | https://assetstore.unity.com/packages/vfx/shaders/stylized-water-3-287769 | Unity Asset Store EULA | 50 USD | PENDING_APPROVAL | Chỉ cần nếu shader nước tự viết không đạt; không commit khi repo Public |
 | X-004 | POLYGON Samurai Empire (Synty) | https://syntystore.com/products/polygon-samurai-empire | Synty EULA | 199.99 USD (đang hết hàng trên Synty Store) | REJECTED | Phong cách Nhật, trái quy tắc "không trộn trang phục/kiến trúc Nhật"; đắt |
+
+## Đồ họa giao diện và mặt đất tự vẽ (T-090, T-091)
+| ID | Tên | Loại | Nguồn | Tác giả | Giấy phép | Chi phí | Vị trí | Trạng thái | Ghi chú |
+|---|---|---|---|---|---|---|---|---|---|
+| S-012 | Bộ UI: khung nút viền đồng, nút Đánh sơn mài, 13 icon (đánh, đỡ, nhảy, né, chạy, nhặt, đổi, cài đặt, đóng, tim, thể lực, khí, đồng hồ), joystick, khung bảng/thanh/đồng hồ, viền đỏ sát thương, tia lửa | PNG (sprite) | `Tools/uigen/ui_sprites.py` | LẠC VIỆT studio | Độc quyền dự án | 0 đ | `Assets/_Project/Art/UI/Resources/LacVietUI/` | IN_USE | Vẽ thủ tục, siêu lấy mẫu 4x |
+| S-013 | Texture đất: cỏ, đất, đường mòn, đá vôi, detail + mask đường mòn đấu trường | PNG 512 lặp liền mạch | `Tools/uigen/ground_textures.py` | LẠC VIỆT studio | Độc quyền dự án | 0 đ | `Assets/_Project/Art/Textures/Ground/` | IN_USE | Dùng bởi `LacViet/StylizedGround` |

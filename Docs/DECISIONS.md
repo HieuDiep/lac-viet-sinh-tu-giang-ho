@@ -97,6 +97,11 @@ Lựa chọn khác: giữ đồ trong kho khi chết (chỉ mất đồ mang the
 Hệ quả: Build Settings mở đầu bằng `LoRen_Hub`. Lưu trên máy (offline); khi có server (M5) phải chuyển save lên server để chống sửa save. Hình mãnh thú tạm là placeholder.
 Người quyết: Claude theo ủy quyền toàn bộ của chủ dự án.
 
+### ADR-090: Giao diện "sơn mài viền đồng" và mặt đất texture thế giới — ACCEPTED (2026-12-13)
+Bối cảnh: chủ dự án chấm đồ họa 5/10, giao diện 3/10 (nút chữ trắng trên vòng tròn mờ, mặt đất phẳng xanh chói).
+Quyết định: (1) Toàn bộ sprite UI và texture đất do studio tự vẽ bằng code (`Tools/uigen/`), không mua asset: nền tối bán trong suốt, viền đồng/vàng chiếu sáng trên-trái, icon trắng có bóng. (2) Mặt đất dùng shader riêng chiếu texture theo tọa độ thế giới (không cần UV), terrain Hạ Long giữ màu palette và chỉ thêm chi tiết. (3) Lớp trình bày (`LacViet.Presentation`) chỉ đọc sự kiện gameplay, không đổi số liệu, thời gian hay timeScale (không dùng hit-stop). (4) Ba mức đồ họa đặt render scale theo số dòng điểm ảnh mục tiêu thay vì tỉ lệ cố định, vì iPhone có mật độ điểm ảnh 3x.
+Hệ quả: thêm 2 sprite/texture vào LFS (~1 MB). Mobile_RPAsset bật soft shadow + MSAA 2x; mức Thấp tắt cả hai lúc chạy.
+
 ## Mẫu ADR
 ```
 ### ADR-xxx: <tiêu đề> — <trạng thái> (<ngày>)
